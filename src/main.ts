@@ -1,7 +1,7 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/chrome.css';
-import { buildCallHref, buildWhatsAppUrl, content } from './content';
+import { buildCallHref, buildWhatsAppUrl, content, HERO_CROP_SCALE } from './content';
 
 type ThemeMode = 'light' | 'dark';
 const THEME_STORAGE_KEY = 'miracle-theme';
@@ -24,11 +24,6 @@ function syncThemeControl(button: HTMLButtonElement | null): void {
   const next: ThemeMode = active === 'dark' ? 'light' : 'dark';
   button.setAttribute('aria-pressed', String(active === 'dark'));
   button.setAttribute('aria-label', `Switch to ${next} theme`);
-
-  const labelEl = button.querySelector<HTMLElement>('[data-theme-label]');
-  if (labelEl) {
-    labelEl.textContent = active === 'dark' ? 'Light' : 'Dark';
-  }
 }
 
 function initThemeToggle(): void {
@@ -75,6 +70,8 @@ function initCompactHeader(): void {
 function hydrateContactLinks(): void {
   const waHref = buildWhatsAppUrl(content.contact.defaultWhatsAppGreeting);
   const callHref = buildCallHref();
+
+  document.documentElement.style.setProperty('--hero-crop-scale', String(HERO_CROP_SCALE));
 
   document.querySelectorAll<HTMLAnchorElement>('[data-whatsapp-cta]').forEach((anchor) => {
     anchor.href = waHref;

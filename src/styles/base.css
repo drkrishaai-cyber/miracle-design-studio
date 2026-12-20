@@ -1,4 +1,4 @@
-/* Self-hosted font declarations + metric-matched fallbacks to prevent CLS */
+/* Self-hosted Fontsource font declarations + metric-matched fallbacks */
 
 @font-face {
   font-family: 'Fraunces Fallback';
@@ -103,6 +103,8 @@ h4 {
 
 h1 {
   font-size: var(--text-hero);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
 h2 {
@@ -126,7 +128,8 @@ p {
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.24em;
+  transition: opacity var(--duration-fast) var(--ease-calm);
 }
 
 img,
@@ -202,7 +205,7 @@ button {
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.625rem 1.25rem;
+  padding: 0.7rem 1.35rem;
   border-radius: var(--radius-control);
   border: 1px solid transparent;
   font-size: var(--text-sm);
@@ -211,9 +214,10 @@ button {
   text-decoration: none;
   white-space: nowrap;
   transition:
-    background-color var(--duration-fast) var(--ease-calm),
-    border-color var(--duration-fast) var(--ease-calm),
-    color var(--duration-fast) var(--ease-calm);
+    opacity var(--duration-fast) var(--ease-calm),
+    background-color var(--duration-base) var(--ease-calm),
+    border-color var(--duration-base) var(--ease-calm),
+    color var(--duration-base) var(--ease-calm);
 }
 
 .btn--primary {
@@ -227,25 +231,18 @@ button {
   color: var(--color-text);
 }
 
+/* One consistent subtle hover style for buttons and links */
 @media (hover: hover) and (pointer: fine) {
-  .btn--primary:hover {
-    filter: brightness(1.06);
-  }
-
-  .btn--secondary:hover {
-    background-color: var(--color-surface);
-    border-color: var(--color-text);
+  .btn:hover,
+  a:hover {
+    opacity: 0.82;
   }
 }
 
+/* Plain muted placeholder text (no dashed boxes) */
 .placeholder-tag {
-  display: inline-block;
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
-  padding: 0.05em 0.35em;
-  border-radius: 0.25rem;
-  background-color: var(--color-surface);
-  border: 1px dashed var(--color-border-strong);
-  color: var(--color-accent-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -31,53 +31,23 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header" data-header>
+    <header class="site-header" data-header data-scrolled="false">
       <div class="container site-header__inner">
         <a class="brand-link" href="#top" aria-label="Miracle Design Studio home">
-          <svg
-            class="brand-logo"
-            viewBox="0 0 340 120"
-            width="148"
-            height="52"
-            role="img"
-            aria-label="Miracle Design Studio"
-          >
-            <g
-              fill="none"
-              stroke="var(--color-accent)"
-              stroke-width="6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M18 100V62a21 21 0 0 1 42 0V100" />
-              <path d="M60 100V62a21 21 0 0 1 42 0V100" />
-            </g>
-            <path
-              d="M60 14l3.2 8.8L72 26l-8.8 3.2L60 38l-3.2-8.8L48 26l8.8-3.2z"
-              fill="var(--color-accent)"
-            />
-            <text
-              x="126"
-              y="66"
-              font-family="Fraunces, 'Fraunces Fallback', Georgia, serif"
-              font-size="46"
-              font-weight="500"
-              fill="var(--color-text)"
-              letter-spacing="-0.5"
-            >
-              Miracle
-            </text>
-            <text
-              x="128"
-              y="96"
-              font-family="'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif"
-              font-size="15"
-              fill="var(--color-text-muted)"
-              letter-spacing="5.2"
-            >
-              DESIGN STUDIO
-            </text>
-          </svg>
+          <img
+            class="brand-logo brand-logo--light"
+            src="/brand/miracle-logo-compact-light.svg"
+            width="116"
+            height="40"
+            alt="Miracle Design Studio"
+          />
+          <img
+            class="brand-logo brand-logo--dark"
+            src="/brand/miracle-logo-compact.svg"
+            width="116"
+            height="40"
+            alt="Miracle Design Studio"
+          />
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
@@ -97,12 +67,17 @@
             aria-label="Switch colour theme"
             aria-pressed="false"
           >
-            <span aria-hidden="true" data-theme-icon>◐</span>
-            <span class="theme-toggle__label" data-theme-label>Theme</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path
+                d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
           </button>
 
           <a
-            class="btn btn--primary header-whatsapp"
+            class="btn header-whatsapp"
             data-whatsapp-cta
             href="https://wa.me/?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
             target="_blank"
@@ -117,8 +92,8 @@
     <main id="main-content" class="site-main">
       <div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
 
-      <section class="scaffold-hero" id="top" aria-labelledby="hero-heading">
-        <picture class="scaffold-hero__picture">
+      <section class="hero-art" id="top" aria-labelledby="hero-heading">
+        <picture class="hero-art__picture">
           <source
             media="(max-width: 767px) and (orientation: portrait)"
             srcset="/frames/mobile/m_0001.webp"
@@ -126,7 +101,7 @@
             height="960"
           />
           <img
-            class="scaffold-hero__img"
+            class="hero-art__img"
             src="/frames/desktop/d_0001.webp"
             width="1280"
             height="720"
@@ -135,18 +110,22 @@
             alt="Warm contemporary Mumbai living room with curved camel sofa, travertine coffee table, fluted timber wall panelling, and soft cove lighting"
           />
         </picture>
-        <span class="concept-badge">Concept render</span>
 
-        <div class="container scaffold-hero__content">
-          <div class="scaffold-card">
-            <h1 id="hero-heading">Form follows the way you live.</h1>
-            <p class="scaffold-card__sub">
+        <div class="hero-art__scrim" aria-hidden="true"></div>
+
+        <div class="container hero-art__content">
+          <div class="hero-art__copy">
+            <h1 id="hero-heading">
+              Form follows<br />
+              the way you live.
+            </h1>
+            <p class="hero-art__sub">
               Design-and-build interiors for Mumbai homes and workspaces, led by Bhavisha and Paresh
               Kamdar.
             </p>
-            <div class="scaffold-actions">
+            <div class="hero-art__actions">
               <a
-                class="btn btn--primary"
+                class="btn hero-art__primary"
                 data-whatsapp-cta
                 href="https://wa.me/?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
                 target="_blank"
@@ -154,17 +133,13 @@
               >
                 Message us on WhatsApp
               </a>
-              <a class="btn btn--secondary" data-call-cta href="#contact">Call the studio</a>
+              <a class="hero-art__secondary" data-call-cta href="#contact">Call the studio</a>
             </div>
-            <div class="scaffold-meta">
-              <span>5.0 Google rating (44 reviews)</span>
-              <span>Serving Mumbai since <span class="placeholder-tag">[YEAR]</span></span>
-              <span><span class="placeholder-tag">[XX]+</span> projects</span>
-              <span>Phone: <span class="placeholder-tag">[PHONE]</span></span>
-              <span>Address: <span class="placeholder-tag">[ADDRESS]</span></span>
-            </div>
+            <p class="hero-art__fact">5.0 on Google, 44 reviews</p>
           </div>
         </div>
+
+        <span class="hero-concept-note">Concept render</span>
       </section>
     </main>
 
@@ -172,7 +147,22 @@
       <div class="container">
         <div class="site-footer__grid">
           <div>
-            <p class="site-footer__title">Miracle Design Studio</p>
+            <div class="site-footer__brand">
+              <img
+                class="footer-logo footer-logo--dark"
+                src="/brand/miracle-logo.svg"
+                width="136"
+                height="48"
+                alt="Miracle Design Studio"
+              />
+              <img
+                class="footer-logo footer-logo--light"
+                src="/brand/miracle-logo-light.svg"
+                width="136"
+                height="48"
+                alt="Miracle Design Studio"
+              />
+            </div>
             <p class="site-footer__text">
               Residential, commercial, and turnkey interiors in Mumbai, led by Bhavisha Kamdar and
               Paresh Kamdar.

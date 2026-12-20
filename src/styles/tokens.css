@@ -9,22 +9,27 @@
 
   /* Core Brand Tokens (Light Mode Default) */
   --color-bg: #eee6d9;
-  --color-surface: #e4d7c4;
+  --color-surface-sand: #e3d5c0;
+  --color-surface: #e3d5c0;
   --color-surface-elevated: #f5efe5;
   --color-sand: #d9c3a5;
+  --color-cocoa-bg: #1b1613;
+  --color-cocoa-text: #f1e8da;
+  --color-cocoa-accent: #d3ae78;
   --color-text: #2a2420;
-  --color-text-muted: #5a5047;
+  --color-text-muted: #5e534a;
   --color-accent: #8a6a3f;
   --color-accent-text: #6e522d;
   --color-accent-contrast: #fffdf9;
   --color-sage: #8d9b86;
-  --color-sage-surface: #d7ddd3;
   --color-border: rgba(42, 36, 32, 0.14);
   --color-border-strong: rgba(42, 36, 32, 0.28);
-  --color-scrim: rgba(27, 22, 19, 0.56);
-  --color-header-bg: rgba(238, 230, 217, 0.88);
+  --color-header-solid: #eee6d9;
   --color-focus: #6e522d;
-  --color-shadow: rgba(42, 36, 32, 0.08);
+  --hairline: 1px solid var(--color-border);
+
+  /* Shared Hero Framing Constant (reused by Phase 3 frame sequence) */
+  --hero-crop-scale: 1.2;
 
   /* Typography */
   --font-heading: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
@@ -37,34 +42,34 @@
   --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.32rem);
   --text-xl: clamp(1.375rem, 1.2rem + 0.75vw, 1.85rem);
   --text-2xl: clamp(1.75rem, 1.4rem + 1.45vw, 2.6rem);
-  --text-hero: clamp(2.1rem, 1.55rem + 2.5vw, 3.85rem);
+  --text-hero: clamp(3rem, 7vw, 6.5rem);
 
   /* Measure & Layout */
   --measure: 65ch;
   --container-max: 1280px;
-  --gutter: clamp(1rem, 3vw, 2.5rem);
-  --section-space: clamp(3.25rem, 6vw, 6.25rem);
+  --gutter: clamp(1.125rem, 3.5vw, 2.75rem);
+  --section-space: clamp(5rem, 10vw, 9rem);
   --header-height: 4.5rem;
-  --header-height-compact: 3.625rem;
   --mobile-bar-height: 4.25rem;
 
-  /* Purpose-Driven Radii (varied by role, never identical card stacks) */
+  /* Purpose-Driven Radii */
   --radius-control: 0.375rem;
   --radius-pill: 999px;
-  --radius-arch: 999px 999px 1rem 1rem;
+  --radius-arch: 999px 999px 0 0;
   --radius-panel: 1.5rem 0.375rem 1.5rem 0.375rem;
   --radius-media: 0.75rem;
 
   /* Motion */
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 160ms;
-  --duration-base: 260ms;
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --color-bg: #1b1613;
-    --color-surface: #251f1b;
+    --color-surface-sand: #241e1a;
+    --color-surface: #241e1a;
     --color-surface-elevated: #2e2621;
     --color-sand: #44372d;
     --color-text: #f1e8da;
@@ -72,21 +77,18 @@
     --color-accent: #d3ae78;
     --color-accent-text: #d3ae78;
     --color-accent-contrast: #1b1613;
-    --color-sage: #8d9b86;
-    --color-sage-surface: #273026;
     --color-border: rgba(241, 232, 218, 0.14);
     --color-border-strong: rgba(241, 232, 218, 0.28);
-    --color-scrim: rgba(15, 12, 10, 0.66);
-    --color-header-bg: rgba(27, 22, 19, 0.88);
+    --color-header-solid: #1b1613;
     --color-focus: #d3ae78;
-    --color-shadow: rgba(0, 0, 0, 0.28);
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
   --color-bg: #1b1613;
-  --color-surface: #251f1b;
+  --color-surface-sand: #241e1a;
+  --color-surface: #241e1a;
   --color-surface-elevated: #2e2621;
   --color-sand: #44372d;
   --color-text: #f1e8da;
@@ -94,14 +96,10 @@
   --color-accent: #d3ae78;
   --color-accent-text: #d3ae78;
   --color-accent-contrast: #1b1613;
-  --color-sage: #8d9b86;
-  --color-sage-surface: #273026;
   --color-border: rgba(241, 232, 218, 0.14);
   --color-border-strong: rgba(241, 232, 218, 0.28);
-  --color-scrim: rgba(15, 12, 10, 0.66);
-  --color-header-bg: rgba(27, 22, 19, 0.88);
+  --color-header-solid: #1b1613;
   --color-focus: #d3ae78;
-  --color-shadow: rgba(0, 0, 0, 0.28);
 }
 
 :root[data-theme='light'] {

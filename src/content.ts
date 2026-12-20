@@ -1,3 +1,5 @@
+export const HERO_CROP_SCALE = 1.2;
+
 export interface StudioContent {
   brand: {
     name: string;
@@ -11,6 +13,9 @@ export interface StudioContent {
     youtubeHandle: string;
     youtubeUrl: string;
     logoPath: string;
+    logoLightPath: string;
+    logoCompactPath: string;
+    logoCompactLightPath: string;
     faviconPath: string;
   };
   demo: {
@@ -102,6 +107,9 @@ export const content: StudioContent = {
     youtubeHandle: '@MiracleDesignStudio',
     youtubeUrl: 'https://www.youtube.com/@MiracleDesignStudio',
     logoPath: '/brand/miracle-logo.svg',
+    logoLightPath: '/brand/miracle-logo-light.svg',
+    logoCompactPath: '/brand/miracle-logo-compact.svg',
+    logoCompactLightPath: '/brand/miracle-logo-compact-light.svg',
     faviconPath: '/brand/favicon.svg',
   },
   demo: {
