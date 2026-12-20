@@ -64,7 +64,7 @@ html {
 
 section[id],
 footer[id] {
-  scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 0.75rem);
+  scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 24px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -156,6 +156,8 @@ textarea {
 
 button {
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 :focus-visible {
@@ -218,6 +220,8 @@ button {
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
   transition:
     opacity var(--duration-fast) var(--ease-calm),
     background-color var(--duration-base) var(--ease-calm),

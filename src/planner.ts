@@ -9,6 +9,7 @@ import {
 export function initPlanner(): void {
   const form = document.querySelector<HTMLFormElement>('[data-planner-form]');
   const resultBox = document.querySelector<HTMLElement>('[data-planner-result]');
+  const budgetNoteEl = document.querySelector<HTMLElement>('[data-budget-note]');
   const waButton = document.querySelector<HTMLAnchorElement>('[data-planner-whatsapp]');
 
   if (!form || !resultBox || !waButton) return;
@@ -54,6 +55,10 @@ export function initPlanner(): void {
     timelineEl.textContent = content.planner.typicalTimeline;
 
     resultBox!.replaceChildren(headingEl, listEl, bandEl, timelineEl);
+
+    if (budgetNoteEl) {
+      budgetNoteEl.textContent = `${band.id}: ${band.scope}`;
+    }
 
     const waText = content.planner.whatsappTemplate
       .replace('{homeType}', homeType)
