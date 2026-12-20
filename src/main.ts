@@ -1,7 +1,6 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/chrome.css';
-import './styles/sections.css';
 import { buildCallHref, buildWhatsAppUrl, content } from './content';
 
 type ThemeMode = 'light' | 'dark';

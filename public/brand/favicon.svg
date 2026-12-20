@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Miracle Design Studio symbol">
-  <g fill="none" stroke="#8A6A3F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18 98 V62 A21 21 0 0 1 60 62 V98" />
-    <path d="M60 98 V62 A21 21 0 0 1 102 62 V98" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Miracle Design Studio">
+  <g fill="none" stroke="#8A6A3F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 100V62a21 21 0 0 1 42 0V100" />
+    <path d="M60 100V62a21 21 0 0 1 42 0V100" />
   </g>
-  <path
-    fill="#8A6A3F"
-    d="M60 12 L63.8 22.2 L74 26 L63.8 29.8 L60 40 L56.2 29.8 L46 26 L56.2 22.2 Z"
-  />
+  <path d="M60 14l3.2 8.8L72 26l-8.8 3.2L60 38l-3.2-8.8L48 26l8.8-3.2z" fill="#8A6A3F" />
 </svg>

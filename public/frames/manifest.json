@@ -1,0 +1,3 @@
+{"desktop":{"count":120,"width":1280,"height":720,"folder":"/frames/desktop/","prefix":"d_","digits":4,"start":1,"ext":"webp"},
+ "mobile":{"count":120,"width":540,"height":960,"folder":"/frames/mobile/","prefix":"m_","digits":4,"start":1,"ext":"webp"},
+ "fps":15}
