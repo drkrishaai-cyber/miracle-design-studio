@@ -17,6 +17,7 @@
       type="font/woff2"
       crossorigin
     />
+    <link rel="stylesheet" href="/src/styles/sections.css" />
     <script>
       (function () {
         try {
@@ -92,7 +93,7 @@
     <main id="main-content" class="site-main">
       <div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
 
-      <!-- Phase 3: Pinned Hero Walk-Through -->
+      <!-- Section 1: Pinned Hero Walk-Through -->
       <section class="hero-stage" id="top" data-hero-stage data-hero-mode="static" aria-labelledby="hero-heading">
         <div class="hero-sticky">
           <div class="hero-canvas-wrap" data-hero-canvas-wrap>
@@ -190,6 +191,274 @@
           </div>
 
           <span class="hero-concept-note">Concept render</span>
+        </div>
+      </section>
+
+      <!-- Section 2: Trust strip -->
+      <section class="trust-strip" aria-label="Studio credentials">
+        <div class="container">
+          <ul class="trust-list">
+            <li class="trust-item">
+              <span class="trust-item__value">5.0 / 5</span>
+              <span class="trust-item__label">44 Google reviews</span>
+              <a
+                class="trust-item__link"
+                href="https://www.google.com/search?q=Miracle+Design+Studio+Mumbai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google listing
+              </a>
+            </li>
+            <li class="trust-item">
+              <span class="trust-item__value">2011</span>
+              <span class="trust-item__label">Serving Mumbai</span>
+            </li>
+            <li class="trust-item">
+              <span class="trust-item__value">300+</span>
+              <span class="trust-item__label">Projects completed</span>
+            </li>
+            <li class="trust-item">
+              <span class="trust-item__value">End to end</span>
+              <span class="trust-item__label">Residential, commercial &amp; turnkey</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 3: Plan my flat (markup only; wired in Phase 4) -->
+      <section class="section section--linen" id="plan-my-flat" aria-labelledby="planner-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="planner-heading">Plan my flat</h2>
+            <p class="section__lead">
+              Choose your home layout, primary need, and finish tier to prepare a clear brief for
+              the studio.
+            </p>
+          </div>
+
+          <div class="planner-grid">
+            <form class="planner-form" data-planner-form>
+              <fieldset class="planner-fieldset">
+                <legend>Home type</legend>
+                <div class="choice-group">
+                  <div class="choice-pill">
+                    <input type="radio" id="home-1bhk" name="homeType" value="1BHK" />
+                    <label for="home-1bhk">1BHK</label>
+                  </div>
+                  <div class="choice-pill">
+                    <input type="radio" id="home-2bhk" name="homeType" value="2BHK" checked />
+                    <label for="home-2bhk">2BHK</label>
+                  </div>
+                  <div class="choice-pill">
+                    <input type="radio" id="home-3bhk" name="homeType" value="3BHK" />
+                    <label for="home-3bhk">3BHK</label>
+                  </div>
+                  <div class="choice-pill">
+                    <input type="radio" id="home-villa" name="homeType" value="Villa" />
+                    <label for="home-villa">Villa</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="planner-fieldset">
+                <legend>Biggest need</legend>
+                <div class="choice-group">
+                  <div class="choice-pill">
+                    <input type="radio" id="need-storage" name="primaryNeed" value="Storage" checked />
+                    <label for="need-storage">Storage</label>
+                  </div>
+                  <div class="choice-pill">
+                    <input type="radio" id="need-wfh" name="primaryNeed" value="Work from home" />
+                    <label for="need-wfh">Work from home</label>
+                  </div>
+                  <div class="choice-pill">
+                    <input type="radio" id="need-pooja" name="primaryNeed" value="Pooja unit" />
+                    <label for="need-pooja">Pooja unit</label>
+                  </div>
+                  <div class="choice-pill">
+                    <input type="radio" id="need-entertaining" name="primaryNeed" value="Entertaining" />
+                    <label for="need-entertaining">Entertaining</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="planner-fieldset">
+                <legend>Budget band</legend>
+                <div class="choice-group">
+                  <div class="choice-pill">
+                    <input type="radio" id="band-essential" name="budgetBand" value="Essential" />
+                    <label for="band-essential">Essential</label>
+                  </div>
+                  <div class="choice-pill">
+                    <input type="radio" id="band-signature" name="budgetBand" value="Signature" checked />
+                    <label for="band-signature">Signature</label>
+                  </div>
+                  <div class="choice-pill">
+                    <input type="radio" id="band-luxe" name="budgetBand" value="Luxe" />
+                    <label for="band-luxe">Luxe</label>
+                  </div>
+                </div>
+                <div class="budget-notes">
+                  <span>Essential: functional modular cabinetry and durable everyday finishes.</span>
+                  <span>Signature: custom joinery, layered ceiling lighting, and curated surfaces.</span>
+                  <span>Luxe: bespoke architectural millwork, fluted timber, and natural stone.</span>
+                </div>
+              </fieldset>
+            </form>
+
+            <div class="planner-output">
+              <div class="planner-output__result" aria-live="polite" data-planner-result></div>
+              <div>
+                <a
+                  class="btn btn--primary"
+                  data-whatsapp-cta
+                  data-planner-whatsapp
+                  href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Message us on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Finish switcher (markup only; wired in Phase 4) -->
+      <section class="section section--cocoa" id="finish-switcher" aria-labelledby="finishes-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="finishes-heading">Explore room finishes</h2>
+            <p class="section__lead">
+              Compare calm fabric and timber pairings in the same living room before choosing
+              laminates, veneers, and upholstery.
+            </p>
+          </div>
+
+          <div class="finish-layout">
+            <div class="finish-frame">
+              <img
+                src="/img/living-closeup-1600.webp"
+                srcset="/img/living-closeup-1024.webp 1024w, /img/living-closeup-1600.webp 1600w"
+                sizes="(min-width: 1024px) 62vw, 92vw"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                alt="Closer view of the curved camel sofa, travertine coffee table, and fluted timber panelling in warm cove light (concept render)"
+                data-finish-image
+              />
+              <span class="finish-frame__tag">Concept render</span>
+            </div>
+
+            <div class="finish-controls">
+              <div class="swatch-list" role="group" aria-label="Living room finish swatches">
+                <button type="button" class="swatch-btn" aria-pressed="true" data-finish-id="camel">
+                  <span class="swatch-chip" style="background-color: #b6895b" aria-hidden="true"></span>
+                  <span>Camel</span>
+                </button>
+                <button type="button" class="swatch-btn" aria-pressed="false" data-finish-id="ivory">
+                  <span class="swatch-chip" style="background-color: #ede6d8" aria-hidden="true"></span>
+                  <span>Ivory</span>
+                </button>
+                <button type="button" class="swatch-btn" aria-pressed="false" data-finish-id="sage">
+                  <span class="swatch-chip" style="background-color: #8d9b86" aria-hidden="true"></span>
+                  <span>Sage</span>
+                </button>
+                <button type="button" class="swatch-btn" aria-pressed="false" data-finish-id="cocoa">
+                  <span class="swatch-chip" style="background-color: #463a32" aria-hidden="true"></span>
+                  <span>Cocoa</span>
+                </button>
+              </div>
+              <p class="finish-note" data-finish-note>
+                Camel boucle seating with fluted timber panelling and warm travertine.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Process timeline -->
+      <section class="section section--sand" id="process" aria-labelledby="process-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="process-heading">From first brief to handover</h2>
+            <p class="section__lead">
+              One Mumbai studio team manages design drawings, material sign-offs, site execution,
+              and finishing.
+            </p>
+          </div>
+
+          <ol class="process-list">
+            <li class="process-step">
+              <div class="process-step__head">
+                <span class="process-step__num">01</span>
+                <span class="process-step__weeks">Week 1</span>
+              </div>
+              <h3>Consultation and brief</h3>
+              <p class="process-step__detail">
+                Site visit, measurements, lifestyle mapping, and scope alignment.
+              </p>
+            </li>
+
+            <li class="process-step">
+              <div class="process-step__head">
+                <span class="process-step__num">02</span>
+                <span class="process-step__weeks">Weeks 2 to 4</span>
+              </div>
+              <h3>Layout and 3D design</h3>
+              <p class="process-step__detail">
+                Furniture zoning, circulation planning, lighting layouts, and 3D views.
+              </p>
+            </li>
+
+            <li class="process-step">
+              <div class="process-step__head">
+                <span class="process-step__num">03</span>
+                <span class="process-step__weeks">Weeks 5 to 6</span>
+              </div>
+              <h3>Approvals and materials</h3>
+              <p class="process-step__detail">
+                Final working drawings, veneer and laminate samples, stone selection, and BOQ
+                sign-off.
+              </p>
+            </li>
+
+            <li class="process-step">
+              <div class="process-step__head">
+                <span class="process-step__num">04</span>
+                <span class="process-step__weeks">Weeks 7 to 12</span>
+              </div>
+              <h3>Civil and carpentry</h3>
+              <p class="process-step__detail">
+                Electrical, plumbing, false ceiling, flooring, and custom woodwork on site.
+              </p>
+            </li>
+
+            <li class="process-step">
+              <div class="process-step__head">
+                <span class="process-step__num">05</span>
+                <span class="process-step__weeks">Weeks 13 to 15</span>
+              </div>
+              <h3>Finishing and styling</h3>
+              <p class="process-step__detail">
+                Paint, polish, lighting fixtures, soft furnishings, and snag-list checks.
+              </p>
+            </li>
+
+            <li class="process-step">
+              <div class="process-step__head">
+                <span class="process-step__num">06</span>
+                <span class="process-step__weeks">Week 16</span>
+              </div>
+              <h3>Handover</h3>
+              <p class="process-step__detail">
+                Final walkthrough, cleaning, and move-in readiness.
+              </p>
+            </li>
+          </ol>
         </div>
       </section>
     </main>

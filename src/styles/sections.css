@@ -1,0 +1,351 @@
+/* Phase 2a sections: Trust strip, Plan my flat, Finish switcher, Process timeline */
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--linen {
+  background-color: var(--color-bg);
+  border-bottom: var(--hairline);
+}
+
+.section--sand {
+  background-color: var(--color-surface-sand);
+  border-top: var(--hairline);
+  border-bottom: var(--hairline);
+}
+
+.section--cocoa {
+  background-color: var(--color-cocoa-bg);
+  color: var(--color-cocoa-text);
+}
+
+.section--cocoa h2,
+.section--cocoa h3 {
+  color: var(--color-cocoa-text);
+}
+
+.section__header {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section__lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+.section--cocoa .section__lead {
+  color: rgba(241, 232, 218, 0.8);
+}
+
+/* Section 2: Quiet Trust Strip (2x2 on phones, single row on desktop) */
+.trust-strip {
+  background-color: var(--color-surface-sand);
+  border-top: var(--hairline);
+  border-bottom: var(--hairline);
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.trust-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .trust-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+  }
+}
+
+.trust-item {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding-left: 0.9rem;
+  border-left: var(--hairline);
+}
+
+.trust-item__value {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.trust-item__label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.trust-item__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-xs);
+  color: var(--color-accent-text);
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .trust-item__link {
+    min-height: 28px;
+  }
+}
+
+/* Section 3: Plan My Flat */
+.planner-grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 1024px) {
+  .planner-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+}
+
+.planner-form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.planner-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.planner-fieldset legend {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.choice-pill {
+  position: relative;
+}
+
+.choice-pill input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.choice-pill label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface-elevated);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-calm);
+}
+
+.choice-pill input:checked + label {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.choice-pill input:focus-visible + label {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choice-pill label:hover {
+    opacity: 0.82;
+  }
+}
+
+.budget-notes {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.planner-output {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: var(--color-surface-elevated);
+  border: var(--hairline);
+  border-radius: var(--radius-panel);
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.planner-output__result {
+  min-height: 4.5rem;
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+}
+
+/* Section 4: Finish Switcher (Dark Cocoa signature section) */
+.finish-layout {
+  display: grid;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+@media (min-width: 1024px) {
+  .finish-layout {
+    grid-template-columns: 1.4fr 0.6fr;
+    align-items: center;
+  }
+}
+
+.finish-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  aspect-ratio: 16 / 9;
+  background-color: #251f1b;
+  border: 1px solid rgba(241, 232, 218, 0.14);
+}
+
+.finish-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.finish-frame__tag {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.7rem;
+  font-size: 0.75rem;
+  color: rgba(247, 241, 231, 0.78);
+  text-shadow: 0 1px 6px rgba(27, 22, 19, 0.7);
+}
+
+.finish-controls {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.swatch-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-control);
+  border: 1px solid rgba(241, 232, 218, 0.24);
+  background-color: rgba(241, 232, 218, 0.05);
+  color: var(--color-cocoa-text);
+  text-align: left;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: opacity var(--duration-fast) var(--ease-calm);
+}
+
+.swatch-btn[aria-pressed='true'] {
+  border-color: var(--color-cocoa-accent);
+  background-color: rgba(211, 174, 120, 0.14);
+}
+
+.swatch-btn:focus-visible {
+  outline: 2px solid var(--color-cocoa-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .swatch-btn:hover {
+    opacity: 0.82;
+  }
+}
+
+.swatch-chip {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(241, 232, 218, 0.35);
+  flex-shrink: 0;
+}
+
+.finish-note {
+  font-size: var(--text-sm);
+  color: rgba(241, 232, 218, 0.78);
+}
+
+/* Section 5: Process Timeline (real ordered list) */
+.process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .process-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .process-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.process-step {
+  padding-top: 1.25rem;
+  border-top: var(--hairline);
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.process-step__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.process-step__num {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.process-step__weeks {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.process-step__detail {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

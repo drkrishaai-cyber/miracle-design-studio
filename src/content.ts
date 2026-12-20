@@ -2,11 +2,22 @@ export const DEMO_MODE = true;
 export const DEMO_LINK_NUMBER = '910000000000';
 export const HERO_CROP_SCALE = 1;
 
+export type HomeType = '1BHK' | '2BHK' | '3BHK' | 'Villa';
+export type PrimaryNeed = 'Storage' | 'Work from home' | 'Pooja unit' | 'Entertaining';
+export type BudgetBand = 'Essential' | 'Signature' | 'Luxe';
+
 export interface ProcessStepItem {
   number: string;
   title: string;
   duration: string;
   detail: string;
+}
+
+export interface FinishSwatchItem {
+  id: 'camel' | 'ivory' | 'sage' | 'cocoa';
+  label: string;
+  swatchHex: string;
+  note: string;
 }
 
 export interface StudioContent {
@@ -77,12 +88,40 @@ export interface StudioContent {
   trust: {
     googleRating: string;
     googleReviewCount: number;
+    googleListingLabel: string;
     foundingYear: string;
+    foundingLabel: string;
     projectCount: string;
+    projectsLabel: string;
+    servicesValue: string;
+    servicesLabel: string;
     onTimeHandoverConfirmed: boolean;
     onTimeHandoverLabel: string;
   };
+  planner: {
+    heading: string;
+    intro: string;
+    homeTypes: readonly HomeType[];
+    needs: readonly PrimaryNeed[];
+    budgetBands: readonly {
+      id: BudgetBand;
+      scope: string;
+    }[];
+    resultPrompt: string;
+  };
+  finishes: {
+    heading: string;
+    intro: string;
+    image1600: string;
+    image1024: string;
+    imageWidth: number;
+    imageHeight: number;
+    imageAlt: string;
+    swatches: readonly FinishSwatchItem[];
+  };
   process: {
+    heading: string;
+    intro: string;
     steps: readonly ProcessStepItem[];
   };
   navigation: {
@@ -200,14 +239,81 @@ export const content: StudioContent = {
     },
   },
   trust: {
-    googleRating: '5.0',
+    googleRating: '5.0 / 5',
     googleReviewCount: 44,
+    googleListingLabel: '44 Google reviews',
     foundingYear: '2011',
+    foundingLabel: 'Serving Mumbai',
     projectCount: '300+',
+    projectsLabel: 'Projects completed',
+    servicesValue: 'End to end',
+    servicesLabel: 'Residential, commercial & turnkey',
     onTimeHandoverConfirmed: false,
     onTimeHandoverLabel: 'On-time handover',
   },
+  planner: {
+    heading: 'Plan my flat',
+    intro:
+      'Choose your home layout, primary need, and finish tier to prepare a clear brief for the studio.',
+    homeTypes: ['1BHK', '2BHK', '3BHK', 'Villa'],
+    needs: ['Storage', 'Work from home', 'Pooja unit', 'Entertaining'],
+    budgetBands: [
+      {
+        id: 'Essential',
+        scope: 'Functional modular cabinetry, clean finishes, and durable everyday hardware.',
+      },
+      {
+        id: 'Signature',
+        scope: 'Custom joinery, layered ceiling and cove lighting, and curated stone surfaces.',
+      },
+      {
+        id: 'Luxe',
+        scope: 'Bespoke architectural millwork, fluted timber, natural marble, and turnkey styling.',
+      },
+    ],
+    resultPrompt: 'Select your options to prepare a starting layout brief for WhatsApp.',
+  },
+  finishes: {
+    heading: 'Explore room finishes',
+    intro:
+      'Compare calm fabric and timber pairings in the same living room before choosing laminates, veneers, and upholstery.',
+    image1600: '/img/living-closeup-1600.webp',
+    image1024: '/img/living-closeup-1024.webp',
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt:
+      'Closer view of the curved camel sofa, travertine coffee table, and fluted timber panelling in warm cove light (concept render)',
+    swatches: [
+      {
+        id: 'camel',
+        label: 'Camel',
+        swatchHex: '#B6895B',
+        note: 'Camel boucle seating with fluted timber panelling and warm travertine.',
+      },
+      {
+        id: 'ivory',
+        label: 'Ivory',
+        swatchHex: '#EDE6D8',
+        note: 'Ivory boucle seating paired with warm plaster and soft oak tones.',
+      },
+      {
+        id: 'sage',
+        label: 'Sage',
+        swatchHex: '#8D9B86',
+        note: 'Muted sage upholstery softened by sheer linen and matte bronze.',
+      },
+      {
+        id: 'cocoa',
+        label: 'Cocoa',
+        swatchHex: '#463A32',
+        note: 'Deep cocoa timber and textured upholstery lit by 2700K cove light.',
+      },
+    ],
+  },
   process: {
+    heading: 'From first brief to handover',
+    intro:
+      'One Mumbai studio team manages design drawings, material sign-offs, site execution, and finishing.',
     steps: [
       {
         number: '01',
