@@ -1,7 +1,8 @@
 /**
  * Trust strip one-time count-up animation when scrolled into view.
- * Under prefers-reduced-motion: reduce, keeps final values immediately.
+ * Under reduced motion (`isReducedMotion()`), keeps final values immediately.
  */
+import { isReducedMotion, onMotionChange } from './motion';
 
 interface CounterTarget {
   el: HTMLElement;
@@ -42,21 +43,40 @@ export function initTrustCounters(): void {
 
   if (counters.length === 0) return;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const setFinalValues = () => {
     counters.forEach(({ el, target, decimals, suffix }) => {
       el.textContent = formatCounter(target, decimals, suffix);
     });
+  };
+
+  if (isReducedMotion()) {
+    setFinalValues();
     return;
   }
 
   let hasRun = false;
 
+  onMotionChange((reduced) => {
+    if (reduced) {
+      hasRun = true;
+      setFinalValues();
+    }
+  });
+
   const runAnimation = () => {
     if (hasRun) return;
     hasRun = true;
+    if (isReducedMotion()) {
+      setFinalValues();
+      return;
+    }
 
     const start = performance.now();
     const step = (now: number) => {
+      if (isReducedMotion()) {
+        setFinalValues();
+        return;
+      }
       const elapsed = now - start;
       const t = Math.min(1, elapsed / DURATION_MS);
       const eased = 1 - Math.pow(1 - t, 3);
@@ -69,9 +89,7 @@ export function initTrustCounters(): void {
       if (t < 1) {
         requestAnimationFrame(step);
       } else {
-        counters.forEach(({ el, target, decimals, suffix }) => {
-          el.textContent = formatCounter(target, decimals, suffix);
-        });
+        setFinalValues();
       }
     };
 

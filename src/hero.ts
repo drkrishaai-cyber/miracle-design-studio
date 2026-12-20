@@ -1,4 +1,5 @@
 import { HERO_CROP_SCALE } from './content';
+import { isReducedMotion, onMotionChange } from './motion';
 
 /**
  * Sticky-pinned Hero frame-sequence engine (Phase 3).
@@ -8,7 +9,7 @@ import { HERO_CROP_SCALE } from './content';
  * - LRU cache capped at ~40 decoded frames (~24 on low-memory devices).
  * - Keeps d_0001/m_0001 poster over canvas until frame 0 paints (zero jump).
  * - FPS watchdog drops to static fallback if FPS < 30 for 2 seconds.
- * - Respects prefers-reduced-motion, Save-Data, slow connections, visibility, and offscreen state.
+ * - Respects Save-Data, slow connections, visibility, offscreen state, and single motion helper (data-motion).
  */
 
 interface SequenceSpec {
@@ -42,9 +43,6 @@ const FPS_DROP_DURATION_MS = 2000;
 const MAX_PARALLAX_PX = 8; // Strictly under 10 px
 
 function shouldUseStaticFallback(): boolean {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return true;
-  }
   const nav = navigator as Navigator & { connection?: NetworkInfoLike };
   const conn = nav.connection;
   if (conn?.saveData) {
@@ -396,12 +394,17 @@ export function initHeroSequence(): void {
     lastRafTime = now;
 
     const clampedDt = Math.min(Math.max(dt, 1), 64);
-    const alpha = 1 - Math.exp(-LERP_SPEED * (clampedDt / 1000));
     const diff = targetProgress - smoothProgress;
-    if (Math.abs(diff) > 0.001) {
-      smoothProgress += diff * alpha;
-    } else {
+    if (isReducedMotion()) {
+      // Direct 1:1 scroll-to-frame step with zero lerp inertia
       smoothProgress = targetProgress;
+    } else {
+      const alpha = 1 - Math.exp(-LERP_SPEED * (clampedDt / 1000));
+      if (Math.abs(diff) > 0.001) {
+        smoothProgress += diff * alpha;
+      } else {
+        smoothProgress = targetProgress;
+      }
     }
 
     setProgressVisuals(smoothProgress);
@@ -450,9 +453,17 @@ export function initHeroSequence(): void {
   }
 
   function initDesktopParallax(): void {
-    if (!canvasWrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
+    if (!canvasWrap) return;
+
+    const resetParallax = () => {
+      canvasWrap.style.setProperty('--hero-px', '0px');
+      canvasWrap.style.setProperty('--hero-py', '0px');
+    };
+
+    onMotionChange((reduced) => {
+      if (reduced) resetParallax();
+    });
+
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       return;
     }
@@ -460,6 +471,10 @@ export function initHeroSequence(): void {
     stage?.addEventListener(
       'pointermove',
       (ev) => {
+        if (isReducedMotion()) {
+          resetParallax();
+          return;
+        }
         const rect = stage.getBoundingClientRect();
         const nx = ((ev.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
         const ny = ((ev.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
@@ -471,14 +486,7 @@ export function initHeroSequence(): void {
       { passive: true },
     );
 
-    stage?.addEventListener(
-      'pointerleave',
-      () => {
-        canvasWrap.style.setProperty('--hero-px', '0px');
-        canvasWrap.style.setProperty('--hero-py', '0px');
-      },
-      { passive: true },
-    );
+    stage?.addEventListener('pointerleave', resetParallax, { passive: true });
   }
 
   initDesktopParallax();

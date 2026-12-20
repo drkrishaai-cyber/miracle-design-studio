@@ -517,10 +517,8 @@
   animation: wordSlideUp 540ms var(--ease-calm) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .redress-wordmark[data-animating='true'] {
-    animation: none;
-  }
+:root[data-motion='reduced'] .redress-wordmark[data-animating='true'] {
+  animation: none;
 }
 
 .finish-frame {
@@ -567,10 +565,8 @@
   transition: opacity 420ms var(--ease-calm);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .finish-layer--instant {
-    transition: none;
-  }
+:root[data-motion='reduced'] .finish-layer--instant {
+  transition: none;
 }
 
 /* Warm radial bloom overlay during Day / Evening switch */
@@ -765,15 +761,13 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .disc-parallax {
-    transform: none;
-    will-change: auto;
-  }
+:root[data-motion='reduced'] .disc-parallax {
+  transform: none;
+  will-change: auto;
+}
 
-  .material-disc {
-    animation: none;
-  }
+:root[data-motion='reduced'] .material-disc {
+  animation: none;
 }
 
 .material-card {

@@ -1,3 +1,4 @@
+import { isReducedMotion, onMotionChange } from './motion';
 import {
   content,
   getFinishImageSrc,
@@ -46,7 +47,6 @@ export function initFinishSwitcher(): void {
   const availableSwatches = content.finishes.swatches.filter((s) => s.hasImage);
   if (availableSwatches.length === 0) return;
 
-  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeIndex = 0;
   let activeLighting: 'evening' | 'day' = 'evening';
   let activeLayer: 'a' | 'b' = 'a';
@@ -171,7 +171,7 @@ export function initFinishSwitcher(): void {
   function animateWordmark(label: string): void {
     if (!wordmarkEl) return;
     wordmarkEl.textContent = label;
-    if (reducedMotionQuery.matches) return;
+    if (isReducedMotion()) return;
     wordmarkEl.removeAttribute('data-animating');
     void wordmarkEl.offsetWidth;
     wordmarkEl.setAttribute('data-animating', 'true');
@@ -200,7 +200,7 @@ export function initFinishSwitcher(): void {
     const reveal = () => {
       if (currentToken !== switchToken) return;
 
-      const reduced = reducedMotionQuery.matches;
+      const reduced = isReducedMotion();
       incoming.classList.toggle('finish-layer--instant', reduced || mode === 'bloom');
       outgoing.classList.toggle('finish-layer--instant', reduced || mode === 'bloom');
 
@@ -330,13 +330,24 @@ export function initFinishSwitcher(): void {
   });
 
   // Desktop-only depth-weighted pointer parallax + gentle scroll drift on discs
-  if (!reducedMotionQuery.matches) {
+  {
     let pointerX = 0;
     let pointerY = 0;
     let scrollYOffset = 0;
     let inView = false;
 
+    const resetDiscTransforms = () => {
+      discWrappers.forEach((wrap) => {
+        wrap.style.setProperty('--disc-tx', '0px');
+        wrap.style.setProperty('--disc-ty', '0px');
+      });
+    };
+
     const applyDiscTransforms = () => {
+      if (isReducedMotion()) {
+        resetDiscTransforms();
+        return;
+      }
       discWrappers.forEach((wrap) => {
         const weight = Number(wrap.getAttribute('data-depth') || '0.6');
         const tx = pointerX * 14 * weight;
@@ -346,10 +357,19 @@ export function initFinishSwitcher(): void {
       });
     };
 
+    onMotionChange((reduced) => {
+      if (reduced) {
+        pointerX = 0;
+        pointerY = 0;
+        resetDiscTransforms();
+      }
+    });
+
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       section.addEventListener(
         'pointermove',
         (ev) => {
+          if (isReducedMotion()) return;
           const rect = section.getBoundingClientRect();
           pointerX = ((ev.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
           pointerY = ((ev.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
@@ -379,7 +399,7 @@ export function initFinishSwitcher(): void {
     window.addEventListener(
       'scroll',
       () => {
-        if (!inView) return;
+        if (!inView || isReducedMotion()) return;
         const rect = section.getBoundingClientRect();
         const centerOffset =
           (rect.top + rect.height / 2 - window.innerHeight / 2) / Math.max(1, window.innerHeight);

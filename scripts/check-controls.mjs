@@ -95,7 +95,7 @@ try {
       mobile,
     });
     await send('Runtime.evaluate', {
-      expression: "localStorage.removeItem('miracle-theme');",
+      expression: "localStorage.removeItem('miracle-theme'); sessionStorage.removeItem('miracle-motion');",
     });
     await send('Page.reload', { ignoreCache: true });
     await delay(1100);
@@ -143,6 +143,10 @@ try {
             btn.hasAttribute('data-material-id');
           if (!changed) {
             failures.push('Button click had no observable effect: ' + (btn.getAttribute('aria-label') || btn.textContent?.trim()));
+          }
+          if (btn.hasAttribute('data-motion-toggle') && document.documentElement.getAttribute('data-motion') === 'reduced') {
+            btn.click();
+            sessionStorage.removeItem('miracle-motion');
           }
         });
 

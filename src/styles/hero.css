@@ -36,17 +36,15 @@
   will-change: transform;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-canvas-wrap {
+@media (hover: hover) and (pointer: fine) {
+  :root:not([data-motion='reduced']) .hero-canvas-wrap {
     --hero-parallax-bleed: 1.018;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-canvas-wrap {
-    transform: none;
-    will-change: auto;
-  }
+:root[data-motion='reduced'] .hero-canvas-wrap {
+  transform: none;
+  will-change: auto;
 }
 
 .hero-canvas,
@@ -97,16 +95,16 @@
   opacity: calc(1 - var(--hero-progress, 0) * 0.65);
 }
 
-/* Localized soft scrim only behind bottom-left text (max 0.50 opacity) */
+/* Localized soft scrim only behind bottom-left text (strong enough for >= 4.5:1 contrast) */
 .hero-art__scrim {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 66% 52% at 24% 82%,
-    rgba(27, 22, 19, 0.5) 0%,
-    rgba(27, 22, 19, 0.42) 52%,
+    ellipse 70% 58% at 24% 80%,
+    rgba(27, 22, 19, 0.74) 0%,
+    rgba(27, 22, 19, 0.62) 52%,
     rgba(27, 22, 19, 0) 88%
   );
 }
@@ -114,9 +112,9 @@
 @media (max-width: 767px) {
   .hero-art__scrim {
     background: radial-gradient(
-      ellipse 115% 56% at 45% 78%,
-      rgba(27, 22, 19, 0.5) 0%,
-      rgba(27, 22, 19, 0.42) 58%,
+      ellipse 120% 62% at 45% 76%,
+      rgba(27, 22, 19, 0.76) 0%,
+      rgba(27, 22, 19, 0.64) 58%,
       rgba(27, 22, 19, 0) 92%
     );
   }
@@ -183,10 +181,8 @@
   animation-delay: 110ms;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-line-inner {
-    animation: none;
-  }
+:root[data-motion='reduced'] .hero-line-inner {
+  animation: none;
 }
 
 .hero-moment h1,
@@ -208,16 +204,17 @@
 
 .hero-art__sub {
   max-width: 46ch;
-  font-size: var(--text-base);
+  font-size: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
   line-height: 1.5;
-  color: rgba(238, 230, 217, 0.92);
+  color: #f7f1e7;
   margin-bottom: 1rem;
 }
 
 .hero-art__fact {
   width: fit-content;
-  font-size: var(--text-xs);
-  color: rgba(247, 241, 231, 0.9);
+  font-size: clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+  font-weight: 500;
+  color: #f7f1e7;
 }
 
 .hero-art__actions {
@@ -304,10 +301,10 @@
   opacity: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-scroll-cue {
-    display: none;
-  }
+:root[data-motion='reduced'] .hero-scroll-cue__line {
+  animation: none;
+  opacity: 0.7;
+  transform: none;
 }
 
 /* Thin vertical progress line on the right edge */

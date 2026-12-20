@@ -5,6 +5,7 @@ import './styles/hero.css';
 import { buildCallHref, buildWhatsAppUrl, content, HERO_CROP_SCALE } from './content';
 import { initFinishSwitcher } from './finishes';
 import { initHeroSequence } from './hero';
+import { initMotionToggle, isReducedMotion } from './motion';
 import { initPlanner } from './planner';
 import { initTrustCounters } from './trust';
 
@@ -72,6 +73,90 @@ function initCompactHeader(): void {
   observer.observe(sentinel);
 }
 
+function initActiveNav(): void {
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"]'));
+  if (navLinks.length === 0) return;
+
+  const targetIds = navLinks
+    .map((a) => a.getAttribute('href')?.slice(1) ?? '')
+    .filter((id) => id.length > 0 && document.getElementById(id));
+  if (targetIds.length === 0) return;
+
+  const ratios = new Map<string, number>();
+
+  const setActive = (activeId: string) => {
+    navLinks.forEach((link) => {
+      const hrefId = link.getAttribute('href')?.slice(1);
+      if (hrefId === activeId) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  const syncFromObservations = () => {
+    if (window.scrollY < 40 && targetIds.includes('top')) {
+      setActive('top');
+      return;
+    }
+
+    const nearBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (nearBottom && targetIds.includes('contact')) {
+      setActive('contact');
+      return;
+    }
+
+    let bestId = targetIds[0];
+    let bestScore = -1;
+    for (const id of targetIds) {
+      const ratio = ratios.get(id) ?? 0;
+      if (ratio > bestScore) {
+        bestScore = ratio;
+        bestId = id;
+      }
+    }
+    if (bestScore > 0) {
+      setActive(bestId);
+    }
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const id = entry.target.getAttribute('id');
+        if (id) {
+          ratios.set(id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+      });
+      syncFromObservations();
+    },
+    {
+      rootMargin: '-22% 0px -35% 0px',
+      threshold: [0, 0.15, 0.35, 0.6],
+    },
+  );
+
+  targetIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+
+  // Top-of-page & logo links guarantee scrolling smoothly back to frame 0
+  document
+    .querySelectorAll<HTMLAnchorElement>('.brand-link[href="#top"], .site-nav a[href="#top"]')
+    .forEach((anchor) => {
+      anchor.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        window.scrollTo({ top: 0, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+        setActive('top');
+      });
+    });
+
+  syncFromObservations();
+}
+
 function hydrateContactLinks(): void {
   const waHref = buildWhatsAppUrl(content.contact.defaultWhatsAppGreeting);
   const callHref = buildCallHref();
@@ -88,8 +173,10 @@ function hydrateContactLinks(): void {
 }
 
 function init(): void {
+  initMotionToggle();
   hydrateContactLinks();
   initCompactHeader();
+  initActiveNav();
   initThemeToggle();
   initHeroSequence();
   initTrustCounters();

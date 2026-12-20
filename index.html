@@ -26,6 +26,23 @@
             document.documentElement.setAttribute('data-theme', saved);
           }
         } catch (_e) {}
+        try {
+          var savedMotion = sessionStorage.getItem('miracle-motion');
+          var initialMotion =
+            savedMotion === 'full' || savedMotion === 'reduced'
+              ? savedMotion
+              : window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'reduced'
+                : 'full';
+          document.documentElement.setAttribute('data-motion', initialMotion);
+        } catch (_e) {
+          document.documentElement.setAttribute(
+            'data-motion',
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              ? 'reduced'
+              : 'full'
+          );
+        }
       })();
     </script>
   </head>
@@ -52,6 +69,7 @@
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#top" aria-current="location">Home</a>
           <a href="#plan-my-flat">Plan my flat</a>
           <a href="#finish-switcher">Finishes</a>
           <a href="#process">Process</a>
@@ -610,6 +628,14 @@
 
         <div class="site-footer__bottom">
           <span>Miracle Design Studio, Mumbai</span>
+          <button
+            type="button"
+            class="motion-toggle"
+            data-motion-toggle
+            aria-pressed="false"
+          >
+            Motion: <span data-motion-state>Full</span>
+          </button>
           <span class="demo-note">
             Concept demo. Contact details, project count and timelines are sample values.
           </span>
