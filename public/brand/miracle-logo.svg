@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120" role="img" aria-label="Miracle Design Studio">
+  <g fill="none" stroke="#8A6A3F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 98 V62 A21 21 0 0 1 60 62 V98" />
+    <path d="M60 98 V62 A21 21 0 0 1 102 62 V98" />
+  </g>
+  <path
+    fill="#8A6A3F"
+    d="M60 12 L63.8 22.2 L74 26 L63.8 29.8 L60 40 L56.2 29.8 L46 26 L56.2 22.2 Z"
+  />
+  <text
+    x="134"
+    y="66"
+    fill="#2A2420"
+    font-family="Fraunces, Georgia, 'Times New Roman', serif"
+    font-size="44"
+    font-weight="500"
+    letter-spacing="-0.01em"
+  >Miracle</text>
+  <text
+    x="136"
+    y="96"
+    fill="#5E534A"
+    font-family="'Instrument Sans', system-ui, -apple-system, sans-serif"
+    font-size="14.5"
+    font-weight="400"
+    letter-spacing="0.34em"
+  >DESIGN STUDIO</text>
+</svg>
