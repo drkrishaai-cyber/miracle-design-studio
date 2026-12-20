@@ -160,7 +160,49 @@ try {
           failures.push('Light switch should be visible for ivory');
         }
 
-        // Verify Plan My Flat radio changes
+        // Verify Plan My Flat: all 16 home x need combinations, 4 distinct SVGs >= 11px labels, 3 budget cards, 6-step timeline
+        const homeIds = ['home-1bhk', 'home-2bhk', 'home-3bhk', 'home-villa'];
+        const needIds = ['need-storage', 'need-wfh', 'need-pooja', 'need-entertaining'];
+        const bulletSets = new Set();
+        const planSignatures = new Set();
+        let minLabelPx = Infinity;
+
+        for (const hid of homeIds) {
+          const hEl = document.getElementById(hid);
+          hEl.checked = true;
+          hEl.dispatchEvent(new Event('change', { bubbles: true }));
+          const svg = document.querySelector('[data-plan-svg]');
+          const wallSig = Array.from(svg?.querySelectorAll('.plan-wall') || [])
+            .map((p) => p.getAttribute('d'))
+            .join('|');
+          planSignatures.add(wallSig);
+
+          const ctmA = svg?.getScreenCTM()?.a || 1;
+          svg?.querySelectorAll('.plan-label').forEach((lbl) => {
+            const fs = parseFloat(lbl.getAttribute('font-size') || '12');
+            minLabelPx = Math.min(minLabelPx, fs * ctmA);
+          });
+
+          for (const nid of needIds) {
+            const nEl = document.getElementById(nid);
+            nEl.checked = true;
+            nEl.dispatchEvent(new Event('change', { bubbles: true }));
+            const tips = Array.from(document.querySelectorAll('.planner-output__list li'))
+              .map((li) => li.textContent?.trim())
+              .join(' || ');
+            bulletSets.add(tips);
+          }
+        }
+        if (bulletSets.size !== 16) {
+          failures.push('Expected 16 unique bullet combinations, got ' + bulletSets.size);
+        }
+        if (planSignatures.size !== 4) {
+          failures.push('Expected 4 distinct floor plan layouts, got ' + planSignatures.size);
+        }
+        if (minLabelPx < 11) {
+          failures.push('Floor plan SVG label rendered below 11px: ' + minLabelPx.toFixed(2));
+        }
+
         const villa = document.getElementById('home-villa');
         const wfh = document.getElementById('need-wfh');
         const luxe = document.getElementById('band-luxe');
@@ -172,12 +214,22 @@ try {
         luxe.dispatchEvent(new Event('change', { bubbles: true }));
 
         const resultText = document.querySelector('[data-planner-result]')?.textContent || '';
+        const summaryText = document.querySelector('.planner-output__summary')?.textContent?.trim() || '';
         const plannerHref = document.querySelector('[data-planner-whatsapp]')?.getAttribute('href') || '';
+        const timelineCount = document.querySelectorAll('[data-planner-timeline] li').length;
+        const selectedCard = document.querySelector('[data-tier-card][data-selected="true"]')?.getAttribute('data-tier-card');
+
         if (!resultText.includes('Starting point for your Villa')) {
           failures.push('Planner title did not update for Villa');
         }
         if (!plannerHref.includes('Villa') || !plannerHref.includes('Work%20from%20home') || !plannerHref.includes('Luxe')) {
           failures.push('Planner WhatsApp href missing selected values: ' + plannerHref);
+        }
+        if (plannerHref.includes('multi-level%20villa')) {
+          failures.push('Planner WhatsApp href should stay short without home summary');
+        }
+        if (!summaryText.toLowerCase().includes('villa') || timelineCount !== 6 || selectedCard !== 'Luxe') {
+          failures.push('Missing planner summary/timeline/tier selection');
         }
 
         // Verify Finish Switcher arrow key navigation across all 4 swatches

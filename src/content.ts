@@ -8,6 +8,26 @@ export type BudgetBand = 'Essential' | 'Signature' | 'Luxe';
 export type FinishId = 'camel' | 'ivory' | 'sage' | 'cocoa';
 export type MaterialId = 'sofa' | 'wall' | 'marble' | 'rug' | 'brass' | 'curtain';
 
+export interface PlannerMeters {
+  joinery: number;
+  lighting: number;
+  stoneAndMaterials: number;
+}
+
+export interface BudgetBandItem {
+  id: BudgetBand;
+  promise: string;
+  inclusions: readonly [string, string, string];
+  meters: PlannerMeters;
+  scope: string;
+  typicalIncludes: string;
+}
+
+export interface PlannerHomePlan {
+  summary: string;
+  needAdvice: Record<PrimaryNeed, readonly [string, string, string]>;
+}
+
 export interface ProcessStepItem {
   number: string;
   title: string;
@@ -127,12 +147,9 @@ export interface StudioContent {
     titleTemplate: string;
     typicalTimeline: string;
     whatsappTemplate: string;
-    needSuggestions: Record<PrimaryNeed, readonly [string, string, string]>;
-    budgetBands: readonly {
-      id: BudgetBand;
-      scope: string;
-      typicalIncludes: string;
-    }[];
+    byHome: Record<HomeType, PlannerHomePlan>;
+    needZoneLabels: Record<PrimaryNeed, string>;
+    budgetBands: readonly BudgetBandItem[];
   };
   finishes: {
     heading: string;
@@ -287,43 +304,154 @@ export const content: StudioContent = {
     typicalTimeline: 'Typical turnkey timeline: 16 weeks (Week 1 consultation to Week 16 handover).',
     whatsappTemplate:
       'Hello Bhavisha and Paresh, I would like to discuss a {homeType} interior project in Mumbai focused on {primaryNeed} ({budgetBand} finish tier).',
-    needSuggestions: {
-      Storage: [
-        'Run wardrobes full-height to the beam line with flush loft shutters so bedrooms feel taller.',
-        'Add hydraulic under-bed storage and a recessed foyer shoe-and-utility cabinet near the entry.',
-        'Use drawer-heavy lower kitchen units and tall pantry pull-outs instead of deep corner shelves.',
-      ],
-      'Work from home': [
-        'Carve a dedicated 4-foot desk alcove with concealed power and router routing out of sight.',
-        'Position the desk perpendicular to window daylight and pair it with acoustic fluted timber backing.',
-        'Use warm 3000K task lighting separate from living-room ambient circuits for evening calls.',
-      ],
-      'Pooja unit': [
-        'Place the pooja alcove in a calm low-traffic corner away from kitchen grease and bathroom walls.',
-        'Pair backlit stone or fluted timber shutters with concealed drawer storage for diyas and samagri.',
-        'Include subtle ceiling ventilation and heat-safe quartz or stone ledge detailing.',
-      ],
-      Entertaining: [
-        'Keep sightlines unobstructed from the entry through the sofa seating to window daylight.',
-        'Choose a curved sofa and round coffee table to ease circulation during family gatherings.',
-        'Layer dimmable 2700K cove, accent, and dining pendants to shift from daytime to evening hosting.',
-      ],
+    needZoneLabels: {
+      Storage: 'Wardrobe wall in Master Bedroom',
+      'Work from home': 'Dedicated desk nook',
+      'Pooja unit': 'Calm entry or living wall niche',
+      Entertaining: 'Living and dining gathering zone',
+    },
+    byHome: {
+      '1BHK': {
+        summary:
+          'In a compact 1BHK, every inch must do double duty without crowding walking clearance. Built-in wall storage, slim profiles, and shared daytime zones keep the rooms open.',
+        needAdvice: {
+          Storage: [
+            'Take wardrobes right up to the ceiling beam with flush push-latch lofts for suitcases and bedding.',
+            'Build a hydraulic lift-up platform bed and recess a shallow 9-inch entry cabinet for shoes and daily keys.',
+            'Use deep drawer stacks and tall sliding pantry pull-outs in the galley kitchen instead of deep corner shelves.',
+          ],
+          'Work from home': [
+            'Tuck a fold-down or slim 18-inch cantilever desk into the living window wall or bedroom alcove.',
+            'Route the router, UPS, and monitor wiring inside a ventilated side channel so work gear disappears at night.',
+            'Put warm 3000K task lighting on a dedicated desk switch separate from main room ambient lights.',
+          ],
+          'Pooja unit': [
+            'Recess a compact floating mandir into a calm living wall away from direct kitchen grease and bath doors.',
+            'Use perforated timber or brass-inlay shutters that fold flat against the cabinet sides during prayers.',
+            'Add a pull-out quartz diya tray and a concealed base drawer for incense and prayer books.',
+          ],
+          Entertaining: [
+            'Pair a compact curved sofa with stackable ottomans that tuck neatly under the console when guests leave.',
+            'Choose a drop-leaf or wall-mounted extendable dining table so seating grows only when hosting.',
+            'Keep clear sightlines from the front door through to the window sheers so the single main room feels wide.',
+          ],
+        },
+      },
+      '2BHK': {
+        summary:
+          'A Mumbai 2BHK balances family routines across two bedrooms and a shared living-dining spine. Keeping corridors clear and aligning tall storage walls early preserves light across the plan.',
+        needAdvice: {
+          Storage: [
+            'Run full-height wardrobes with linen-textured or fluted shutters along one continuous wall in both bedrooms.',
+            'Add a full-depth crockery and linen sideboard along the dining edge to keep everyday clutter out of the sofa zone.',
+            'Use tandem box drawers, bottle pull-outs, and clean overhead lofts in the kitchen without crowding counter space.',
+          ],
+          'Work from home': [
+            'Shape a permanent 4-foot study wall inside Bedroom 2 opposite a slender daybed for visiting family.',
+            'Set the desk perpendicular to window daylight to cut glare while framing a neat fluted timber backdrop.',
+            'Include overhead closed book cabinets for files and printers so bedroom walkways stay completely open.',
+          ],
+          'Pooja unit': [
+            'Carve an entry foyer or passage niche framed in softly backlit travertine with low-glare cove light.',
+            'Detail bi-fold fluted glass or wood doors that sit flush with adjacent passage panelling when closed.',
+            'Provide subtle top ventilation into the false ceiling pocket and a heat-safe stone diya ledge.',
+          ],
+          Entertaining: [
+            'Anchor a curved or L-shaped sofa facing the media wall with comfortable walking flow toward both bedrooms.',
+            'Place a four-to-six seater dining setting on a dedicated dimmer circuit to shift cleanly from meals to hosting.',
+            'Integrate a pocket-door tea and bar niche within the dining crockery unit with warm concealed lighting.',
+          ],
+        },
+      },
+      '3BHK': {
+        summary:
+          'With three bedrooms and a distinct entry foyer, a 3BHK lets you separate lively hosting zones from quiet sleeping wings. Consistent timber, stone, and cove details tie the broader footprint together.',
+        needAdvice: {
+          Storage: [
+            'Create a double-run dressing wall inside the master suite while giving secondary bedrooms streamlined closets.',
+            'Allocate a dedicated utility and housekeeping cupboard near the service passage for laundry, luggage, and bulk stores.',
+            'Pair tall dry pantry towers inside the kitchen with a clean serving peninsula toward the dining table.',
+          ],
+          'Work from home': [
+            'Convert the third bedroom or study bay into a calm dual-desk room with sliding glazed pocket doors.',
+            'Integrate concealed floor or dado trunking, closed file drawers, and acoustic pinboards inside custom millwork.',
+            'Layer architectural downlights with double-track sheer and blackout curtains for glare-free daytime calls.',
+          ],
+          'Pooja unit': [
+            'Establish a serene foyer shrine alcove intentionally stepped away from kitchen utilities and powder rooms.',
+            'Frame the backdrop in honed stone or carved marble with warm grazing light and discrete brass bell hooks.',
+            'Build deep lower plinth drawers and a subtle stone border inlay on the floor to mark the quiet threshold.',
+          ],
+          Entertaining: [
+            'Define separate conversation living and eight-seater dining areas using area rugs and ceiling cove geometry instead of walls.',
+            'Connect the dining sideboard and kitchen pass smoothly so catering stays effortless during large gatherings.',
+            'Combine tactile fluted panelling, dimmed art washers, and motorized layered drapery for warm evening light.',
+          ],
+        },
+      },
+      Villa: {
+        summary:
+          'A multi-level villa connects ground-floor entertaining, internal staircases, upper bedroom suites, and terrace or garden edges. Careful zoning across floors keeps service areas discreet and indoor-outdoor living effortless.',
+        needAdvice: {
+          Storage: [
+            'Turn the deep under-stair volume into walk-in luggage, sports gear, and festive decor storage behind flush timber doors.',
+            'Plan generous walk-in wardrobes in upper suites alongside a ground-floor mudroom cabinet near the entry.',
+            'Add weather-sealed outdoor bench storage and cushion chests along the covered veranda or terrace edge.',
+          ],
+          'Work from home': [
+            'Set up a quiet private home office upstairs looking out onto the garden or terrace away from downstairs family noise.',
+            'Spec long solid timber worktables, library shelving, and recessed floor sockets for clean video-conference wiring.',
+            'Use acoustic wall panelling and layered solar-control linen sheers across wide garden-facing windows.',
+          ],
+          'Pooja unit': [
+            'Locate a tranquil prayer room or bright landing courtyard alcove catching soft morning daylight.',
+            'Detail stone plinths, ventilated brass-jaali double doors, and recessed wooden ceiling panels suited to daily rituals.',
+            'Conceal festival lamps, brass vessels, and reserve supplies inside matched wall cabinetry along the side wall.',
+          ],
+          Entertaining: [
+            'Open ground-floor living and formal dining directly onto the veranda and garden using slip-resistant stone transitions.',
+            'Pair a hosting bar counter and prep pantry near the garden doors so gatherings flow without kitchen congestion.',
+            'Layer garden bollard uplighting, stair tread grazing lights, and dimmable ceiling scenes across both levels.',
+          ],
+        },
+      },
     },
     budgetBands: [
       {
         id: 'Essential',
+        promise: 'Clean, durable modular cabinetry with warm everyday lighting.',
+        inclusions: [
+          'Marine-ply carcasses in matte & textured laminates',
+          'Clean false ceiling with warm functional LED grids',
+          'Quartz counters & reliable soft-close hardware',
+        ],
+        meters: { joinery: 2, lighting: 2, stoneAndMaterials: 2 },
         scope: 'Functional modular cabinetry and durable everyday finishes.',
         typicalIncludes:
-          'Essential typically includes marine-ply modular carcasses, crisp matte laminates, standard soft-close hardware, and clean false-ceiling lighting.',
+          'Essential typically includes marine-ply modular carcasses, crisp matte laminates, soft-close hardware, and clean ceiling lighting.',
       },
       {
         id: 'Signature',
+        promise: 'Tailored woodwork, layered ambient glow, and richer stone textures.',
+        inclusions: [
+          'Custom veneer cabinetry & fluted wall panelling',
+          'Dimmable cove, profile & accent lighting scenes',
+          'Curated engineered marble, brass accents & custom drapes',
+        ],
+        meters: { joinery: 4, lighting: 4, stoneAndMaterials: 3 },
         scope: 'Custom joinery, layered ceiling lighting, and curated surfaces.',
         typicalIncludes:
           'Signature typically includes custom veneer and fluted panelling, layered cove lighting, engineered stone counters, and tailored soft furnishings.',
       },
       {
         id: 'Luxe',
+        promise: 'Full architectural millwork with natural stone and studio styling.',
+        inclusions: [
+          'Bespoke curved architectural joinery & solid timber details',
+          'Automated multi-scene architectural lighting design',
+          'Book-matched natural travertine, marble & curated decor',
+        ],
+        meters: { joinery: 5, lighting: 5, stoneAndMaterials: 5 },
         scope: 'Bespoke architectural millwork, fluted timber, and natural stone.',
         typicalIncludes:
           'Luxe typically includes bespoke architectural carpentry, natural marble or travertine surfaces, concealed profile lighting, and full turnkey styling.',
