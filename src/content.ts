@@ -5,6 +5,7 @@ export const HERO_CROP_SCALE = 1;
 export type HomeType = '1BHK' | '2BHK' | '3BHK' | 'Villa';
 export type PrimaryNeed = 'Storage' | 'Work from home' | 'Pooja unit' | 'Entertaining';
 export type BudgetBand = 'Essential' | 'Signature' | 'Luxe';
+export type FinishId = 'camel' | 'ivory' | 'sage' | 'cocoa';
 
 export interface ProcessStepItem {
   number: string;
@@ -14,10 +15,11 @@ export interface ProcessStepItem {
 }
 
 export interface FinishSwatchItem {
-  id: 'camel' | 'ivory' | 'sage' | 'cocoa';
+  id: FinishId;
   label: string;
   swatchHex: string;
-  note: string;
+  hasImage: boolean;
+  description: string;
 }
 
 export interface StudioContent {
@@ -103,20 +105,21 @@ export interface StudioContent {
     intro: string;
     homeTypes: readonly HomeType[];
     needs: readonly PrimaryNeed[];
+    titleTemplate: string;
+    typicalTimeline: string;
+    whatsappTemplate: string;
+    needSuggestions: Record<PrimaryNeed, readonly [string, string, string]>;
     budgetBands: readonly {
       id: BudgetBand;
       scope: string;
+      typicalIncludes: string;
     }[];
-    resultPrompt: string;
   };
   finishes: {
     heading: string;
     intro: string;
-    image1600: string;
-    image1024: string;
     imageWidth: number;
     imageHeight: number;
-    imageAlt: string;
     swatches: readonly FinishSwatchItem[];
   };
   process: {
@@ -239,9 +242,9 @@ export const content: StudioContent = {
     },
   },
   trust: {
-    googleRating: '5.0 / 5',
+    googleRating: '5.0',
     googleReviewCount: 44,
-    googleListingLabel: '44 Google reviews',
+    googleListingLabel: 'Google reviews (44)',
     foundingYear: '2011',
     foundingLabel: 'Serving Mumbai',
     projectCount: '300+',
@@ -257,56 +260,87 @@ export const content: StudioContent = {
       'Choose your home layout, primary need, and finish tier to prepare a clear brief for the studio.',
     homeTypes: ['1BHK', '2BHK', '3BHK', 'Villa'],
     needs: ['Storage', 'Work from home', 'Pooja unit', 'Entertaining'],
+    titleTemplate: 'Starting point for your {homeType}',
+    typicalTimeline: 'Typical turnkey timeline: 16 weeks (Week 1 consultation to Week 16 handover).',
+    whatsappTemplate:
+      'Hello Bhavisha and Paresh, I would like to discuss a {homeType} interior project in Mumbai focused on {primaryNeed} ({budgetBand} finish tier).',
+    needSuggestions: {
+      Storage: [
+        'Run wardrobes full-height to the beam line with flush loft shutters so bedrooms feel taller.',
+        'Add hydraulic under-bed storage and a recessed foyer shoe-and-utility cabinet near the entry.',
+        'Use drawer-heavy lower kitchen units and tall pantry pull-outs instead of deep corner shelves.',
+      ],
+      'Work from home': [
+        'Carve a dedicated 4-foot desk alcove with concealed power and router routing out of sight.',
+        'Position the desk perpendicular to window daylight and pair it with acoustic fluted timber backing.',
+        'Use warm 3000K task lighting separate from living-room ambient circuits for evening calls.',
+      ],
+      'Pooja unit': [
+        'Place the pooja alcove in a calm low-traffic corner away from kitchen grease and bathroom walls.',
+        'Pair backlit stone or fluted timber shutters with concealed drawer storage for diyas and samagri.',
+        'Include subtle ceiling ventilation and heat-safe quartz or stone ledge detailing.',
+      ],
+      Entertaining: [
+        'Keep sightlines unobstructed from the entry through the sofa seating to window daylight.',
+        'Choose a curved sofa and round coffee table to ease circulation during family gatherings.',
+        'Layer dimmable 2700K cove, accent, and dining pendants to shift from daytime to evening hosting.',
+      ],
+    },
     budgetBands: [
       {
         id: 'Essential',
-        scope: 'Functional modular cabinetry, clean finishes, and durable everyday hardware.',
+        scope: 'Functional modular cabinetry and durable everyday finishes.',
+        typicalIncludes:
+          'Essential typically includes marine-ply modular carcasses, crisp matte laminates, standard soft-close hardware, and clean false-ceiling lighting.',
       },
       {
         id: 'Signature',
-        scope: 'Custom joinery, layered ceiling and cove lighting, and curated stone surfaces.',
+        scope: 'Custom joinery, layered ceiling lighting, and curated surfaces.',
+        typicalIncludes:
+          'Signature typically includes custom veneer and fluted panelling, layered cove lighting, engineered stone counters, and tailored soft furnishings.',
       },
       {
         id: 'Luxe',
-        scope: 'Bespoke architectural millwork, fluted timber, natural marble, and turnkey styling.',
+        scope: 'Bespoke architectural millwork, fluted timber, and natural stone.',
+        typicalIncludes:
+          'Luxe typically includes bespoke architectural carpentry, natural marble or travertine surfaces, concealed profile lighting, and full turnkey styling.',
       },
     ],
-    resultPrompt: 'Select your options to prepare a starting layout brief for WhatsApp.',
   },
   finishes: {
     heading: 'Explore room finishes',
     intro:
       'Compare calm fabric and timber pairings in the same living room before choosing laminates, veneers, and upholstery.',
-    image1600: '/img/living-closeup-1600.webp',
-    image1024: '/img/living-closeup-1024.webp',
-    imageWidth: 1600,
-    imageHeight: 900,
-    imageAlt:
-      'Closer view of the curved camel sofa, travertine coffee table, and fluted timber panelling in warm cove light (concept render)',
+    imageWidth: 941,
+    imageHeight: 1672,
     swatches: [
       {
         id: 'camel',
         label: 'Camel',
         swatchHex: '#B6895B',
-        note: 'Camel boucle seating with fluted timber panelling and warm travertine.',
+        hasImage: true,
+        description: 'Camel boucle seating with fluted timber panelling and warm travertine.',
       },
       {
         id: 'ivory',
         label: 'Ivory',
         swatchHex: '#EDE6D8',
-        note: 'Ivory boucle seating paired with warm plaster and soft oak tones.',
+        hasImage: false,
+        description: 'Ivory boucle seating paired with warm plaster and soft oak tones.',
       },
       {
         id: 'sage',
         label: 'Sage',
         swatchHex: '#8D9B86',
-        note: 'Muted sage upholstery softened by sheer linen and matte bronze.',
+        hasImage: true,
+        description: 'Muted sage upholstery softened by sheer linen and matte bronze.',
       },
       {
         id: 'cocoa',
         label: 'Cocoa',
         swatchHex: '#463A32',
-        note: 'Deep cocoa timber and textured upholstery lit by 2700K cove light.',
+        hasImage: true,
+        description: 'Deep cocoa timber and textured upholstery lit by 2700K cove light.',
       },
     ],
   },
@@ -360,8 +394,6 @@ export const content: StudioContent = {
       { label: 'Plan my flat', href: '#plan-my-flat' },
       { label: 'Finishes', href: '#finish-switcher' },
       { label: 'Process', href: '#process' },
-      { label: 'Projects', href: '#projects' },
-      { label: 'Founders', href: '#founders' },
       { label: 'Contact', href: '#contact' },
     ],
   },
@@ -400,13 +432,21 @@ export const content: StudioContent = {
       notes: '120 desktop (1600x900) and 120 mobile (608x1080) WebP frames + /video/hero.mp4 fallback',
     },
     {
-      id: 'living-stills',
-      source: 'Supplied AI concept stills (/public/img/living-*.webp)',
+      id: 'finish-variants',
+      source: 'Supplied AI concept finish portraits (/public/img/finish-*-{640,941}.webp)',
       licence: 'Own AI outputs per tool terms; labelled Concept render',
-      notes: 'living-landscape, living-portrait, living-closeup responsive WebP variants',
+      notes: 'Portrait 941x1672 finish variants for camel, sage, cocoa',
     },
   ],
 };
+
+export function getFinishImageSrc(id: FinishId): string {
+  return `/img/finish-${id}-941.webp`;
+}
+
+export function getFinishImageSrcSet(id: FinishId): string {
+  return `/img/finish-${id}-640.webp 640w, /img/finish-${id}-941.webp 941w`;
+}
 
 export function buildWhatsAppUrl(message: string = content.contact.defaultWhatsAppGreeting): string {
   const digits = DEMO_LINK_NUMBER.replace(/[^\d]/g, '');

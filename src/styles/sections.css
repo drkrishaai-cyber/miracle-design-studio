@@ -1,4 +1,4 @@
-/* Phase 2a sections: Trust strip, Plan my flat, Finish switcher, Process timeline */
+/* Phase 2a + W1 sections: Trust strip, Plan my flat, Finish switcher (941:1672), Process timeline */
 
 .section {
   padding-block: var(--section-space);
@@ -77,6 +77,7 @@
   font-size: var(--text-xl);
   font-weight: 500;
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .trust-item__label {
@@ -99,7 +100,7 @@
   }
 }
 
-/* Section 3: Plan My Flat */
+/* Section 3: Plan My Flat — Result panel is the visual focal point */
 .planner-grid {
   display: grid;
   gap: clamp(2rem, 4vw, 3.5rem);
@@ -107,7 +108,7 @@
 
 @media (min-width: 1024px) {
   .planner-grid {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 0.95fr 1.05fr;
     align-items: start;
   }
 }
@@ -188,66 +189,127 @@
 }
 
 .planner-output {
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.6rem, 3.5vw, 2.5rem);
   background-color: var(--color-surface-elevated);
-  border: var(--hairline);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-panel);
   display: grid;
-  gap: 1.25rem;
+  gap: 1.35rem;
   align-content: start;
 }
 
 .planner-output__result {
-  min-height: 4.5rem;
-  font-size: var(--text-base);
-  color: var(--color-text-muted);
+  display: grid;
+  gap: 1rem;
 }
 
-/* Section 4: Finish Switcher (Dark Cocoa signature section) */
+.planner-output__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+.planner-output__list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.55rem;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.planner-output__band {
+  padding-top: 0.9rem;
+  border-top: var(--hairline);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.planner-output__timeline {
+  font-size: var(--text-sm);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+
+/* Section 4: Finish Switcher (Dark Cocoa signature section, tall 941:1672 portrait frame) */
 .finish-layout {
   display: grid;
-  gap: clamp(1.5rem, 3.5vw, 3rem);
+  gap: clamp(2rem, 4vw, 3.5rem);
 }
 
 @media (min-width: 1024px) {
   .finish-layout {
-    grid-template-columns: 1.4fr 0.6fr;
+    grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
   }
+}
+
+.finish-frame-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 .finish-frame {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-media);
-  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-arch);
+  aspect-ratio: 941 / 1672;
+  width: 100%;
   background-color: #251f1b;
-  border: 1px solid rgba(241, 232, 218, 0.14);
+  border: 1px solid rgba(241, 232, 218, 0.16);
 }
 
-.finish-frame img {
+@media (min-width: 1024px) {
+  .finish-frame {
+    width: auto;
+    height: 78svh;
+    max-height: 78svh;
+    max-width: 100%;
+  }
+}
+
+.finish-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-calm);
+}
+
+.finish-layer[data-active='true'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finish-layer {
+    transition: none;
+  }
 }
 
 .finish-frame__tag {
   position: absolute;
-  right: 0.85rem;
-  bottom: 0.7rem;
+  right: 0.9rem;
+  bottom: 0.75rem;
+  z-index: 2;
   font-size: 0.75rem;
-  color: rgba(247, 241, 231, 0.78);
-  text-shadow: 0 1px 6px rgba(27, 22, 19, 0.7);
+  color: rgba(247, 241, 231, 0.84);
+  text-shadow: 0 1px 6px rgba(27, 22, 19, 0.75);
 }
 
 .finish-controls {
   display: grid;
   gap: 1.25rem;
+  align-content: start;
 }
 
 .swatch-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
   gap: 0.75rem;
 }
 
@@ -269,7 +331,7 @@
 
 .swatch-btn[aria-pressed='true'] {
   border-color: var(--color-cocoa-accent);
-  background-color: rgba(211, 174, 120, 0.14);
+  background-color: rgba(211, 174, 120, 0.16);
 }
 
 .swatch-btn:focus-visible {
@@ -292,8 +354,8 @@
 }
 
 .finish-note {
-  font-size: var(--text-sm);
-  color: rgba(241, 232, 218, 0.78);
+  font-size: var(--text-base);
+  color: rgba(241, 232, 218, 0.86);
 }
 
 /* Section 5: Process Timeline (real ordered list) */

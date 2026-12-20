@@ -3,7 +3,10 @@ import './styles/base.css';
 import './styles/chrome.css';
 import './styles/hero.css';
 import { buildCallHref, buildWhatsAppUrl, content, HERO_CROP_SCALE } from './content';
+import { initFinishSwitcher } from './finishes';
 import { initHeroSequence } from './hero';
+import { initPlanner } from './planner';
+import { initTrustCounters } from './trust';
 
 type ThemeMode = 'light' | 'dark';
 const THEME_STORAGE_KEY = 'miracle-theme';
@@ -89,6 +92,9 @@ function init(): void {
   initCompactHeader();
   initThemeToggle();
   initHeroSequence();
+  initTrustCounters();
+  initPlanner();
+  initFinishSwitcher();
 }
 
 init();

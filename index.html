@@ -55,8 +55,6 @@
           <a href="#plan-my-flat">Plan my flat</a>
           <a href="#finish-switcher">Finishes</a>
           <a href="#process">Process</a>
-          <a href="#projects">Projects</a>
-          <a href="#founders">Founders</a>
           <a href="#contact">Contact</a>
         </nav>
 
@@ -195,12 +193,12 @@
       </section>
 
       <!-- Section 2: Trust strip -->
-      <section class="trust-strip" aria-label="Studio credentials">
+      <section class="trust-strip" data-trust-strip aria-label="Studio credentials">
         <div class="container">
           <ul class="trust-list">
             <li class="trust-item">
-              <span class="trust-item__value">5.0 / 5</span>
-              <span class="trust-item__label">44 Google reviews</span>
+              <span class="trust-item__value"><span data-count-target="5.0">5.0</span> / 5</span>
+              <span class="trust-item__label"><span data-count-target="44">44</span> Google reviews</span>
               <a
                 class="trust-item__link"
                 href="https://www.google.com/search?q=Miracle+Design+Studio+Mumbai"
@@ -211,11 +209,11 @@
               </a>
             </li>
             <li class="trust-item">
-              <span class="trust-item__value">2011</span>
+              <span class="trust-item__value" data-count-target="2011">2011</span>
               <span class="trust-item__label">Serving Mumbai</span>
             </li>
             <li class="trust-item">
-              <span class="trust-item__value">300+</span>
+              <span class="trust-item__value" data-count-target="300+">300+</span>
               <span class="trust-item__label">Projects completed</span>
             </li>
             <li class="trust-item">
@@ -226,7 +224,7 @@
         </div>
       </section>
 
-      <!-- Section 3: Plan my flat (markup only; wired in Phase 4) -->
+      <!-- Section 3: Plan my flat -->
       <section class="section section--linen" id="plan-my-flat" aria-labelledby="planner-heading">
         <div class="container">
           <div class="section__header">
@@ -308,13 +306,26 @@
             </form>
 
             <div class="planner-output">
-              <div class="planner-output__result" aria-live="polite" data-planner-result></div>
+              <div class="planner-output__result" aria-live="polite" data-planner-result>
+                <h3 class="planner-output__title">Starting point for your 2BHK</h3>
+                <ul class="planner-output__list">
+                  <li>Run wardrobes full-height to the beam line with flush loft shutters so bedrooms feel taller.</li>
+                  <li>Add hydraulic under-bed storage and a recessed foyer shoe-and-utility cabinet near the entry.</li>
+                  <li>Use drawer-heavy lower kitchen units and tall pantry pull-outs instead of deep corner shelves.</li>
+                </ul>
+                <p class="planner-output__band">
+                  Signature typically includes custom veneer and fluted panelling, layered cove
+                  lighting, engineered stone counters, and tailored soft furnishings.
+                </p>
+                <p class="planner-output__timeline">
+                  Typical turnkey timeline: 16 weeks (Week 1 consultation to Week 16 handover).
+                </p>
+              </div>
               <div>
                 <a
                   class="btn btn--primary"
-                  data-whatsapp-cta
                   data-planner-whatsapp
-                  href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
+                  href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20a%202BHK%20interior%20project%20in%20Mumbai%20focused%20on%20Storage%20(Signature%20finish%20tier)."
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -326,7 +337,7 @@
         </div>
       </section>
 
-      <!-- Section 4: Finish switcher (markup only; wired in Phase 4) -->
+      <!-- Section 4: Finish switcher (941:1672 portrait frame; only variants with hasImage: true) -->
       <section class="section section--cocoa" id="finish-switcher" aria-labelledby="finishes-heading">
         <div class="container">
           <div class="section__header">
@@ -338,30 +349,49 @@
           </div>
 
           <div class="finish-layout">
-            <div class="finish-frame">
-              <img
-                src="/img/living-closeup-1600.webp"
-                srcset="/img/living-closeup-1024.webp 1024w, /img/living-closeup-1600.webp 1600w"
-                sizes="(min-width: 1024px) 62vw, 92vw"
-                width="1600"
-                height="900"
-                loading="lazy"
-                decoding="async"
-                alt="Closer view of the curved camel sofa, travertine coffee table, and fluted timber panelling in warm cove light (concept render)"
-                data-finish-image
-              />
-              <span class="finish-frame__tag">Concept render</span>
+            <div class="finish-frame-wrap">
+              <div class="finish-frame">
+                <img
+                  class="finish-layer"
+                  data-finish-layer="a"
+                  data-active="true"
+                  src="/img/finish-camel-941.webp"
+                  srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
+                  sizes="(min-width: 1024px) 44svh, 92vw"
+                  width="941"
+                  height="1672"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Camel finish — Camel boucle seating with fluted timber panelling and warm travertine. (Concept render)"
+                />
+                <img
+                  class="finish-layer"
+                  data-finish-layer="b"
+                  data-active="false"
+                  src="/img/finish-camel-941.webp"
+                  srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
+                  sizes="(min-width: 1024px) 44svh, 92vw"
+                  width="941"
+                  height="1672"
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span class="finish-frame__tag">Concept render</span>
+              </div>
             </div>
 
             <div class="finish-controls">
-              <div class="swatch-list" role="group" aria-label="Living room finish swatches">
+              <div
+                class="swatch-list"
+                role="group"
+                aria-label="Living room finish swatches"
+                data-finish-swatches
+              >
                 <button type="button" class="swatch-btn" aria-pressed="true" data-finish-id="camel">
                   <span class="swatch-chip" style="background-color: #b6895b" aria-hidden="true"></span>
                   <span>Camel</span>
-                </button>
-                <button type="button" class="swatch-btn" aria-pressed="false" data-finish-id="ivory">
-                  <span class="swatch-chip" style="background-color: #ede6d8" aria-hidden="true"></span>
-                  <span>Ivory</span>
                 </button>
                 <button type="button" class="swatch-btn" aria-pressed="false" data-finish-id="sage">
                   <span class="swatch-chip" style="background-color: #8d9b86" aria-hidden="true"></span>
@@ -372,8 +402,9 @@
                   <span>Cocoa</span>
                 </button>
               </div>
-              <p class="finish-note" data-finish-note>
-                Camel boucle seating with fluted timber panelling and warm travertine.
+              <p class="finish-note" data-finish-caption aria-live="polite">
+                <strong>Camel</strong> — Camel boucle seating with fluted timber panelling and
+                warm travertine.
               </p>
             </div>
           </div>

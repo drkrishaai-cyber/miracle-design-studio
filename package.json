@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:prod": "node scripts/build-prod.mjs",
+    "check:controls": "node scripts/check-controls.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {
