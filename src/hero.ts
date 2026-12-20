@@ -36,8 +36,8 @@ interface NetworkInfoLike {
 
 const FOCAL_X = 0.5;
 const FOCAL_Y = 0.54;
-const LERP_FACTOR = 0.14;
-const FPS_DROP_THRESHOLD = 30;
+const LERP_SPEED = 14; // Exponential smoothing rate (1/s), frame-rate independent
+const FPS_DROP_THRESHOLD = 24;
 const FPS_DROP_DURATION_MS = 2000;
 const MAX_PARALLAX_PX = 8; // Strictly under 10 px
 
@@ -278,6 +278,7 @@ export function initHeroSequence(): void {
         if (index === 0 && stage?.getAttribute('data-hero-ready') !== 'true') {
           drawCover(asset);
           lastDrawnFrame = 0;
+          stage?.setAttribute('data-hero-frame', '0');
           stage?.setAttribute('data-hero-ready', 'true');
         }
 
@@ -373,9 +374,10 @@ export function initHeroSequence(): void {
       return;
     }
 
+    let dt = 16.67;
     if (lastRafTime > 0) {
-      const dt = now - lastRafTime;
-      // Ignore single long pauses (e.g. tab wake / GC) and require sustained < 30 fps
+      dt = now - lastRafTime;
+      // Ignore single long pauses (e.g. tab wake / GC) and require sustained low fps
       if (dt > 0 && dt < 500) {
         const fps = 1000 / dt;
         if (fps < FPS_DROP_THRESHOLD) {
@@ -393,9 +395,11 @@ export function initHeroSequence(): void {
     }
     lastRafTime = now;
 
+    const clampedDt = Math.min(Math.max(dt, 1), 64);
+    const alpha = 1 - Math.exp(-LERP_SPEED * (clampedDt / 1000));
     const diff = targetProgress - smoothProgress;
-    if (Math.abs(diff) > 0.0005) {
-      smoothProgress += diff * LERP_FACTOR;
+    if (Math.abs(diff) > 0.001) {
+      smoothProgress += diff * alpha;
     } else {
       smoothProgress = targetProgress;
     }
@@ -414,12 +418,16 @@ export function initHeroSequence(): void {
         const nearest = findNearestCached(targetFrame, activeSpec.count);
         if (nearest) {
           drawCover(nearest.asset);
-          lastDrawnFrame = targetFrame;
+          lastDrawnFrame = nearest.idx;
+          stage?.setAttribute('data-hero-frame', String(nearest.idx));
+          if (stage?.getAttribute('data-hero-ready') !== 'true') {
+            stage?.setAttribute('data-hero-ready', 'true');
+          }
         }
       }
     }
 
-    if (Math.abs(targetProgress - smoothProgress) > 0.0005) {
+    if (Math.abs(targetProgress - smoothProgress) > 0.001) {
       rafId = requestAnimationFrame(tick);
     } else {
       lastRafTime = 0;
