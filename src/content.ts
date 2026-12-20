@@ -1,11 +1,19 @@
-export const HERO_CROP_SCALE = 1.2;
+export const DEMO_MODE = true;
+export const DEMO_LINK_NUMBER = '910000000000';
+export const HERO_CROP_SCALE = 1;
+
+export interface ProcessStepItem {
+  number: string;
+  title: string;
+  duration: string;
+  detail: string;
+}
 
 export interface StudioContent {
   brand: {
     name: string;
     shortName: string;
     city: string;
-    localityHint: string;
     founders: readonly string[];
     philosophy: string;
     services: readonly string[];
@@ -25,7 +33,7 @@ export interface StudioContent {
   };
   contact: {
     phoneDisplay: string;
-    whatsappNumberWithCountryCode: string;
+    linkNumber: string;
     address: string;
     hours: string;
     googleMapsUrl: string;
@@ -42,8 +50,10 @@ export interface StudioContent {
     planReadySuccess: string;
   };
   hero: {
-    heading: string;
+    headingLine1: string;
+    headingLine2: string;
     subheading: string;
+    scrollCue: string;
     posterDesktop: string;
     posterDesktopWidth: number;
     posterDesktopHeight: number;
@@ -53,7 +63,7 @@ export interface StudioContent {
     posterAlt: string;
     manifestPath: string;
     videoFallbackPath: string;
-    states: readonly {
+    moments: readonly {
       progress: number;
       title: string;
       caption: string;
@@ -71,6 +81,9 @@ export interface StudioContent {
     projectCount: string;
     onTimeHandoverConfirmed: boolean;
     onTimeHandoverLabel: string;
+  };
+  process: {
+    steps: readonly ProcessStepItem[];
   };
   navigation: {
     skipToContent: string;
@@ -95,7 +108,6 @@ export const content: StudioContent = {
     name: 'Miracle Design Studio',
     shortName: 'Miracle',
     city: 'Mumbai',
-    localityHint: 'Kandivali West, Mumbai',
     founders: ['Bhavisha Kamdar', 'Paresh Kamdar'],
     philosophy: 'let the function of a space regulate its form',
     services: ['Residential interiors', 'Commercial interiors', 'Turnkey interiors'],
@@ -113,15 +125,15 @@ export const content: StudioContent = {
     faviconPath: '/brand/favicon.svg',
   },
   demo: {
-    isConceptDemo: true,
-    footerNote: 'Concept demo — bracketed details await confirmation from Miracle Design Studio.',
+    isConceptDemo: DEMO_MODE,
+    footerNote: 'Concept demo. Contact details, project count and timelines are sample values.',
     conceptRenderLabel: 'Concept render',
   },
   contact: {
-    phoneDisplay: '[PHONE]',
-    whatsappNumberWithCountryCode: '[PHONE]',
-    address: '[ADDRESS]',
-    hours: '[HOURS]',
+    phoneDisplay: '+91 90000 00000',
+    linkNumber: DEMO_LINK_NUMBER,
+    address: 'Unit 12, Demo Plaza, Mahavir Nagar, Kandivali West, Mumbai 400067',
+    hours: 'Mon to Sat, 10 am to 7 pm',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Miracle+Design+Studio+Kandivali+West+Mumbai',
     googleListingUrl: 'https://www.google.com/search?q=Miracle+Design+Studio+Mumbai',
@@ -138,20 +150,22 @@ export const content: StudioContent = {
     planReadySuccess: 'Plan ready. Send it to the studio on WhatsApp.',
   },
   hero: {
-    heading: 'Form follows the way you live.',
+    headingLine1: 'Form follows',
+    headingLine2: 'the way you live.',
     subheading:
       'Design-and-build interiors for Mumbai homes and workspaces, led by Bhavisha and Paresh Kamdar.',
+    scrollCue: 'Scroll to step inside',
     posterDesktop: '/frames/desktop/d_0001.webp',
-    posterDesktopWidth: 1280,
-    posterDesktopHeight: 720,
+    posterDesktopWidth: 1600,
+    posterDesktopHeight: 900,
     posterMobile: '/frames/mobile/m_0001.webp',
-    posterMobileWidth: 540,
-    posterMobileHeight: 960,
+    posterMobileWidth: 608,
+    posterMobileHeight: 1080,
     posterAlt:
       'Warm contemporary Mumbai living room with curved camel sofa, travertine coffee table, fluted timber wall panelling, and soft cove lighting (concept render)',
     manifestPath: '/frames/manifest.json',
     videoFallbackPath: '/video/hero.mp4',
-    states: [
+    moments: [
       {
         progress: 0,
         title: 'Form follows the way you live.',
@@ -160,15 +174,13 @@ export const content: StudioContent = {
       },
       {
         progress: 0.4,
-        title: 'Let the function of a space regulate its form.',
-        caption:
-          'Residential, commercial, and turnkey interiors planned around daily movement, storage, and light.',
+        title: 'Planned around how you live.',
+        caption: 'Residential, commercial, and turnkey interiors in Mumbai.',
       },
       {
-        progress: 0.8,
-        title: 'The miracle is in the detail.',
-        caption:
-          'From layout planning to civil work, carpentry, and handover — managed under one studio team.',
+        progress: 0.75,
+        title: 'Finished down to the detail.',
+        caption: 'One studio team from layout and 3D design to carpentry and handover.',
       },
     ],
   },
@@ -190,10 +202,50 @@ export const content: StudioContent = {
   trust: {
     googleRating: '5.0',
     googleReviewCount: 44,
-    foundingYear: '[YEAR]',
-    projectCount: '[XX]+',
+    foundingYear: '2011',
+    projectCount: '300+',
     onTimeHandoverConfirmed: false,
     onTimeHandoverLabel: 'On-time handover',
+  },
+  process: {
+    steps: [
+      {
+        number: '01',
+        title: 'Consultation and brief',
+        duration: 'Week 1',
+        detail: 'Site visit, measurements, lifestyle mapping, and scope alignment.',
+      },
+      {
+        number: '02',
+        title: 'Layout and 3D design',
+        duration: 'Weeks 2 to 4',
+        detail: 'Furniture zoning, circulation planning, lighting layouts, and 3D views.',
+      },
+      {
+        number: '03',
+        title: 'Approvals and materials',
+        duration: 'Weeks 5 to 6',
+        detail: 'Final working drawings, veneer and laminate samples, stone selection, and BOQ sign-off.',
+      },
+      {
+        number: '04',
+        title: 'Civil and carpentry',
+        duration: 'Weeks 7 to 12',
+        detail: 'Electrical, plumbing, false ceiling, flooring, and custom woodwork on site.',
+      },
+      {
+        number: '05',
+        title: 'Finishing and styling',
+        duration: 'Weeks 13 to 15',
+        detail: 'Paint, polish, lighting fixtures, soft furnishings, and snag-list checks.',
+      },
+      {
+        number: '06',
+        title: 'Handover',
+        duration: 'Week 16',
+        detail: 'Final walkthrough, cleaning, and move-in readiness.',
+      },
+    ],
   },
   navigation: {
     skipToContent: 'Skip to main content',
@@ -231,15 +283,15 @@ export const content: StudioContent = {
     },
     {
       id: 'miracle-logo',
-      source: 'Supplied demo logo (/public/brand/miracle-logo.svg)',
+      source: 'Supplied demo logo (/public/brand/miracle-logo*.svg)',
       licence: 'Miracle Design Studio demo asset',
-      notes: 'Wordmark + symbol in /public/brand/miracle-logo.svg; symbol-only favicon in /public/brand/favicon.svg',
+      notes: 'Full and compact light/dark variants in /public/brand/; symbol favicon in /public/brand/favicon.svg',
     },
     {
       id: 'hero-frames',
       source: 'Supplied AI concept sequence (/public/frames/desktop & mobile)',
       licence: 'Own AI outputs per tool terms; labelled Concept render',
-      notes: '120 desktop (1280x720) and 120 mobile (540x960) WebP frames + /video/hero.mp4 fallback',
+      notes: '120 desktop (1600x900) and 120 mobile (608x1080) WebP frames + /video/hero.mp4 fallback',
     },
     {
       id: 'living-stills',
@@ -251,18 +303,12 @@ export const content: StudioContent = {
 };
 
 export function buildWhatsAppUrl(message: string = content.contact.defaultWhatsAppGreeting): string {
-  const digits = content.contact.whatsappNumberWithCountryCode.replace(/[^\d]/g, '');
+  const digits = DEMO_LINK_NUMBER.replace(/[^\d]/g, '');
   const encoded = encodeURIComponent(message);
-  if (digits.length >= 10) {
-    return `https://wa.me/${digits}?text=${encoded}`;
-  }
-  return `https://wa.me/?text=${encoded}`;
+  return `https://wa.me/${digits}?text=${encoded}`;
 }
 
 export function buildCallHref(): string {
-  const digits = content.contact.phoneDisplay.replace(/[^\d+]/g, '');
-  if (digits.replace(/\+/g, '').length >= 10) {
-    return `tel:${digits}`;
-  }
-  return '#contact';
+  const digits = DEMO_LINK_NUMBER.replace(/[^\d]/g, '');
+  return `tel:+${digits}`;
 }

@@ -1,0 +1,374 @@
+/* Phase 3: Sticky-pinned hero walk-through canvas, 3 scroll moments, cue, edge progress, and vignette */
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: 350svh;
+  background-color: #1b1613;
+}
+
+.hero-stage[data-hero-mode='static'] {
+  min-height: 100svh;
+}
+
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 36rem;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+}
+
+.hero-stage[data-hero-mode='static'] .hero-sticky {
+  position: relative;
+}
+
+.hero-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0)
+    scale(var(--hero-parallax-bleed, 1));
+  transition: transform 200ms var(--ease-calm);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-canvas-wrap {
+    --hero-parallax-bleed: 1.018;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-canvas-wrap {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+.hero-canvas,
+.hero-poster-picture,
+.hero-poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-canvas {
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* Poster sits above canvas until frame 0 is painted, then fades cleanly with zero jump */
+.hero-poster-picture {
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 220ms var(--ease-calm);
+}
+
+.hero-poster-img {
+  object-fit: cover;
+  object-position: 50% 54%;
+  transform: scale(var(--hero-crop-scale, 1));
+  transform-origin: 50% 54%;
+}
+
+.hero-stage[data-hero-ready='true'][data-hero-mode='sequence'] .hero-poster-picture {
+  opacity: 0;
+}
+
+/* CSS-only warm vignette that slowly brightens as scroll progress rises */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 48%,
+    rgba(27, 22, 19, 0) 40%,
+    rgba(27, 22, 19, 0.56) 100%
+  );
+  opacity: calc(1 - var(--hero-progress, 0) * 0.65);
+}
+
+/* Soft bottom-left dark cocoa scrim for >= 4.5:1 text contrast */
+.hero-art__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 62% 58% at 16% 80%,
+      rgba(27, 22, 19, 0.5) 0%,
+      rgba(27, 22, 19, 0) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(27, 22, 19, 0.88) 0%,
+      rgba(27, 22, 19, 0.56) 34%,
+      rgba(27, 22, 19, 0) 62%
+    );
+}
+
+.hero-art__content {
+  position: relative;
+  z-index: 4;
+  padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 1rem);
+  padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px) + 4.5rem);
+}
+
+@media (min-width: 768px) {
+  .hero-art__content {
+    padding-bottom: clamp(3rem, 7svh, 5rem);
+  }
+}
+
+.hero-moments {
+  display: grid;
+  max-width: min(64rem, 100%);
+  color: #eee6d9;
+}
+
+.hero-moment {
+  grid-area: 1 / 1;
+  align-self: end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-calm);
+}
+
+.hero-moment[data-active='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* One-time 0.8s slide-up on heading lines at page load */
+@keyframes heroLineSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-line-inner {
+  display: block;
+  animation: heroLineSlideUp 800ms var(--ease-calm) both;
+}
+
+.hero-line-mask:nth-child(2) .hero-line-inner {
+  animation-delay: 110ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line-inner {
+    animation: none;
+  }
+}
+
+.hero-moment h1,
+.hero-moment__heading {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-variation-settings: 'SOFT' 50;
+  color: #eee6d9;
+  font-size: var(--text-hero);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+.hero-moment__heading--mid {
+  font-size: clamp(2.1rem, 4.5vw, 4.25rem);
+  max-width: 18ch;
+}
+
+.hero-art__sub {
+  max-width: 46ch;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: rgba(238, 230, 217, 0.92);
+  margin-bottom: 1rem;
+}
+
+.hero-art__fact {
+  font-size: var(--text-xs);
+  color: rgba(238, 230, 217, 0.84);
+}
+
+.hero-art__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.35rem;
+  margin-top: 1.25rem;
+}
+
+.hero-art__primary {
+  background-color: #8a6a3f;
+  color: #fffdf9;
+}
+
+.hero-art__secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #eee6d9;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* In static/no-JS fallback mode, show end CTAs immediately with Moment 1 */
+.hero-static-actions {
+  display: none;
+}
+
+.hero-stage[data-hero-mode='static'] .hero-static-actions {
+  display: flex;
+}
+
+/* Bottom-center scroll cue, fading out once scrolling starts */
+@keyframes heroCuePulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleY(0.7);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleY(1);
+  }
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px) + 0.65rem);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  color: rgba(238, 230, 217, 0.84);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-calm);
+}
+
+@media (min-width: 768px) {
+  .hero-scroll-cue {
+    bottom: clamp(1.1rem, 2.8svh, 1.85rem);
+  }
+}
+
+.hero-scroll-cue__line {
+  width: 1px;
+  height: 1.5rem;
+  background-color: rgba(238, 230, 217, 0.8);
+  transform-origin: top center;
+  animation: heroCuePulse 1.8s ease-in-out infinite;
+}
+
+.hero-stage[data-has-scrolled='true'] .hero-scroll-cue,
+.hero-stage[data-hero-mode='static'] .hero-scroll-cue {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue {
+    display: none;
+  }
+}
+
+/* Thin vertical progress line on the right edge */
+.hero-edge-progress {
+  position: absolute;
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 2px;
+  height: clamp(5.5rem, 20svh, 11rem);
+  background-color: rgba(238, 230, 217, 0.22);
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hero-edge-progress {
+    right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  }
+}
+
+.hero-edge-progress__fill {
+  width: 100%;
+  height: 100%;
+  background-color: #d3ae78;
+  transform-origin: top center;
+  transform: scaleY(var(--hero-progress, 0));
+}
+
+.hero-stage[data-hero-mode='static'] .hero-edge-progress {
+  display: none;
+}
+
+.hero-concept-note {
+  position: absolute;
+  right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px) + 0.75rem);
+  z-index: 4;
+  font-size: 0.75rem;
+  color: rgba(238, 230, 217, 0.68);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hero-concept-note {
+    bottom: clamp(1.25rem, 3svh, 2rem);
+  }
+}
+
+/* Landscape phone height guard */
+@media (max-height: 460px) and (orientation: landscape) {
+  .hero-sticky {
+    min-height: 100svh;
+  }
+
+  .hero-moment h1,
+  .hero-moment__heading {
+    font-size: clamp(2rem, 5.2vw, 3.1rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-art__sub {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-art__actions {
+    margin-top: 0.75rem;
+  }
+
+  .hero-scroll-cue {
+    display: none;
+  }
+}

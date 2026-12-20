@@ -1,7 +1,9 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/chrome.css';
+import './styles/hero.css';
 import { buildCallHref, buildWhatsAppUrl, content, HERO_CROP_SCALE } from './content';
+import { initHeroSequence } from './hero';
 
 type ThemeMode = 'light' | 'dark';
 const THEME_STORAGE_KEY = 'miracle-theme';
@@ -86,6 +88,7 @@ function init(): void {
   hydrateContactLinks();
   initCompactHeader();
   initThemeToggle();
+  initHeroSequence();
 }
 
 init();

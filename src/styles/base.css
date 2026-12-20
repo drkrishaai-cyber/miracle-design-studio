@@ -239,12 +239,6 @@ button {
   }
 }
 
-/* Plain muted placeholder text (no dashed boxes) */
-.placeholder-tag {
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

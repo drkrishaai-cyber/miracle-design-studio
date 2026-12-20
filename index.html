@@ -79,7 +79,7 @@
           <a
             class="btn header-whatsapp"
             data-whatsapp-cta
-            href="https://wa.me/?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
+            href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -92,54 +92,105 @@
     <main id="main-content" class="site-main">
       <div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
 
-      <section class="hero-art" id="top" aria-labelledby="hero-heading">
-        <picture class="hero-art__picture">
-          <source
-            media="(max-width: 767px) and (orientation: portrait)"
-            srcset="/frames/mobile/m_0001.webp"
-            width="540"
-            height="960"
-          />
-          <img
-            class="hero-art__img"
-            src="/frames/desktop/d_0001.webp"
-            width="1280"
-            height="720"
-            fetchpriority="high"
-            decoding="async"
-            alt="Warm contemporary Mumbai living room with curved camel sofa, travertine coffee table, fluted timber wall panelling, and soft cove lighting"
-          />
-        </picture>
-
-        <div class="hero-art__scrim" aria-hidden="true"></div>
-
-        <div class="container hero-art__content">
-          <div class="hero-art__copy">
-            <h1 id="hero-heading">
-              Form follows<br />
-              the way you live.
-            </h1>
-            <p class="hero-art__sub">
-              Design-and-build interiors for Mumbai homes and workspaces, led by Bhavisha and Paresh
-              Kamdar.
-            </p>
-            <div class="hero-art__actions">
-              <a
-                class="btn hero-art__primary"
-                data-whatsapp-cta
-                href="https://wa.me/?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Message us on WhatsApp
-              </a>
-              <a class="hero-art__secondary" data-call-cta href="#contact">Call the studio</a>
-            </div>
-            <p class="hero-art__fact">5.0 on Google, 44 reviews</p>
+      <!-- Phase 3: Pinned Hero Walk-Through -->
+      <section class="hero-stage" id="top" data-hero-stage data-hero-mode="static" aria-labelledby="hero-heading">
+        <div class="hero-sticky">
+          <div class="hero-canvas-wrap" data-hero-canvas-wrap>
+            <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+            <picture class="hero-poster-picture" data-hero-poster>
+              <source
+                media="(max-width: 767px) and (orientation: portrait)"
+                srcset="/frames/mobile/m_0001.webp"
+                width="608"
+                height="1080"
+              />
+              <img
+                class="hero-poster-img"
+                src="/frames/desktop/d_0001.webp"
+                width="1600"
+                height="900"
+                fetchpriority="high"
+                decoding="async"
+                alt="Warm contemporary Mumbai living room with curved camel sofa, travertine coffee table, fluted timber wall panelling, and soft cove lighting"
+              />
+            </picture>
           </div>
-        </div>
 
-        <span class="hero-concept-note">Concept render</span>
+          <div class="hero-vignette" aria-hidden="true"></div>
+          <div class="hero-art__scrim" aria-hidden="true"></div>
+
+          <div class="container hero-art__content">
+            <div class="hero-moments">
+              <!-- Moment 1 (0%) -->
+              <div class="hero-moment" data-hero-moment data-active="true">
+                <h1 id="hero-heading">
+                  <span class="hero-line-mask"><span class="hero-line-inner">Form follows</span></span>
+                  <span class="hero-line-mask"><span class="hero-line-inner">the way you live.</span></span>
+                </h1>
+                <p class="hero-art__sub">
+                  Design-and-build interiors for Mumbai homes and workspaces, led by Bhavisha and
+                  Paresh Kamdar.
+                </p>
+                <p class="hero-art__fact">5.0 on Google, 44 reviews</p>
+                <div class="hero-art__actions hero-static-actions">
+                  <a
+                    class="btn hero-art__primary"
+                    data-whatsapp-cta
+                    href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Message us on WhatsApp
+                  </a>
+                  <a class="hero-art__secondary" href="#plan-my-flat">Plan my flat</a>
+                </div>
+              </div>
+
+              <!-- Moment 2 (~40%) -->
+              <div class="hero-moment" data-hero-moment data-active="false" aria-hidden="true">
+                <p class="hero-moment__heading hero-moment__heading--mid">
+                  Planned around how you live.
+                </p>
+                <p class="hero-art__sub">
+                  Residential, commercial, and turnkey interiors in Mumbai.
+                </p>
+              </div>
+
+              <!-- Moment 3 (~75% to end) -->
+              <div class="hero-moment" data-hero-moment data-active="false" aria-hidden="true">
+                <p class="hero-moment__heading hero-moment__heading--mid">
+                  Finished down to the detail.
+                </p>
+                <p class="hero-art__sub">
+                  One studio team from layout and 3D design to carpentry and handover.
+                </p>
+                <div class="hero-art__actions">
+                  <a
+                    class="btn hero-art__primary"
+                    data-whatsapp-cta
+                    href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Message us on WhatsApp
+                  </a>
+                  <a class="hero-art__secondary" href="#plan-my-flat">Plan my flat</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-scroll-cue" aria-hidden="true">
+            <span>Scroll to step inside</span>
+            <span class="hero-scroll-cue__line"></span>
+          </div>
+
+          <div class="hero-edge-progress" aria-hidden="true">
+            <div class="hero-edge-progress__fill"></div>
+          </div>
+
+          <span class="hero-concept-note">Concept render</span>
+        </div>
       </section>
     </main>
 
@@ -165,7 +216,7 @@
             </div>
             <p class="site-footer__text">
               Residential, commercial, and turnkey interiors in Mumbai, led by Bhavisha Kamdar and
-              Paresh Kamdar.
+              Paresh Kamdar. Serving Mumbai since 2011 · 300+ projects.
             </p>
             <p class="site-footer__text" style="margin-top: 0.75rem">
               Philosophy: “Let the function of a space regulate its form.”
@@ -175,9 +226,11 @@
           <div>
             <p class="site-footer__title">Studio contact</p>
             <ul class="site-footer__list">
-              <li>Phone &amp; WhatsApp: <span class="placeholder-tag">[PHONE]</span></li>
-              <li>Studio: <span class="placeholder-tag">[ADDRESS]</span> (Kandivali West listing)</li>
-              <li>Hours: <span class="placeholder-tag">[HOURS]</span></li>
+              <li>
+                Phone &amp; WhatsApp: <a data-call-cta href="tel:+910000000000">+91 90000 00000</a>
+              </li>
+              <li>Studio: Unit 12, Demo Plaza, Mahavir Nagar, Kandivali West, Mumbai 400067</li>
+              <li>Hours: Mon to Sat, 10 am to 7 pm</li>
             </ul>
           </div>
 
@@ -212,7 +265,9 @@
 
         <div class="site-footer__bottom">
           <span>Miracle Design Studio, Mumbai</span>
-          <span class="demo-note">Concept demo — bracketed details await confirmation</span>
+          <span class="demo-note">
+            Concept demo. Contact details, project count and timelines are sample values.
+          </span>
         </div>
       </div>
     </footer>
@@ -221,13 +276,13 @@
       <a
         class="btn btn--primary"
         data-whatsapp-cta
-        href="https://wa.me/?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
+        href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project%20in%20Mumbai."
         target="_blank"
         rel="noopener noreferrer"
       >
         WhatsApp
       </a>
-      <a class="btn btn--secondary" data-call-cta href="#contact">Call</a>
+      <a class="btn btn--secondary" data-call-cta href="tel:+910000000000">Call</a>
     </div>
 
     <script type="module" src="/src/main.ts"></script>

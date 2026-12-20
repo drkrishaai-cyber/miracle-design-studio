@@ -29,7 +29,7 @@
   --hairline: 1px solid var(--color-border);
 
   /* Shared Hero Framing Constant (reused by Phase 3 frame sequence) */
-  --hero-crop-scale: 1.2;
+  --hero-crop-scale: 1;
 
   /* Typography */
   --font-heading: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
