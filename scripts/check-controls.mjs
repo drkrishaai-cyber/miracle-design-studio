@@ -94,10 +94,15 @@ try {
       deviceScaleFactor: 1,
       mobile,
     });
+    await send('Runtime.evaluate', {
+      expression: "localStorage.removeItem('miracle-theme');",
+    });
     await send('Page.reload', { ignoreCache: true });
     await delay(1100);
+    await send('Runtime.evaluate', {
+      expression: "document.documentElement.setAttribute('data-theme', 'light');",
+    });
 
-    // 1. Audit all <a> links and <button> elements
     const auditRes = await send('Runtime.evaluate', {
       expression: `(() => {
         const failures = [];
@@ -112,21 +117,46 @@ try {
           }
         });
 
+        // Test interactive controls (theme toggle, 4 finish swatches, ivory rocker switch, 6 material discs)
         const buttons = Array.from(document.querySelectorAll('button'));
         buttons.forEach((btn) => {
           if (btn.disabled) failures.push('Disabled button: ' + btn.textContent?.trim());
+          if (btn.hasAttribute('data-rocker-switch')) {
+            // Activate ivory so rocker switch becomes visible and active before clicking
+            document.querySelector('[data-finish-id="ivory"]')?.click();
+          }
           const beforeTheme = document.documentElement.getAttribute('data-theme');
           const beforePressed = btn.getAttribute('aria-pressed');
+          const beforeChecked = btn.getAttribute('aria-checked');
+          const beforeTitle = document.querySelector('[data-material-title]')?.textContent;
           btn.click();
           const afterTheme = document.documentElement.getAttribute('data-theme');
           const afterPressed = btn.getAttribute('aria-pressed');
-          const changed = beforeTheme !== afterTheme || beforePressed !== afterPressed || btn.hasAttribute('data-finish-id');
+          const afterChecked = btn.getAttribute('aria-checked');
+          const afterTitle = document.querySelector('[data-material-title]')?.textContent;
+          const changed =
+            beforeTheme !== afterTheme ||
+            beforePressed !== afterPressed ||
+            beforeChecked !== afterChecked ||
+            beforeTitle !== afterTitle ||
+            btn.hasAttribute('data-finish-id') ||
+            btn.hasAttribute('data-material-id');
           if (!changed) {
             failures.push('Button click had no observable effect: ' + (btn.getAttribute('aria-label') || btn.textContent?.trim()));
           }
         });
 
-        // Verify Plan My Flat radio changes update title, suggestions, and WhatsApp href
+        // Verify rocker switch hides on non-ivory finishes and shows on ivory
+        document.querySelector('[data-finish-id="camel"]')?.click();
+        if (document.querySelector('[data-light-switch-wrap]')?.getAttribute('data-visible') !== 'false') {
+          failures.push('Light switch should be hidden for camel');
+        }
+        document.querySelector('[data-finish-id="ivory"]')?.click();
+        if (document.querySelector('[data-light-switch-wrap]')?.getAttribute('data-visible') !== 'true') {
+          failures.push('Light switch should be visible for ivory');
+        }
+
+        // Verify Plan My Flat radio changes
         const villa = document.getElementById('home-villa');
         const wfh = document.getElementById('need-wfh');
         const luxe = document.getElementById('band-luxe');
@@ -146,10 +176,10 @@ try {
           failures.push('Planner WhatsApp href missing selected values: ' + plannerHref);
         }
 
-        // Verify Finish Switcher arrow key navigation + no ivory dead swatch
+        // Verify Finish Switcher arrow key navigation across all 4 swatches
         const swatches = Array.from(document.querySelectorAll('[data-finish-swatches] button'));
-        if (swatches.some((s) => s.getAttribute('data-finish-id') === 'ivory')) {
-          failures.push('Ivory swatch should not render when hasImage is false');
+        if (swatches.length !== 4) {
+          failures.push('Expected 4 finish swatches, got ' + swatches.length);
         }
         swatches[0].click();
         swatches[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
@@ -157,7 +187,11 @@ try {
           failures.push('ArrowRight did not activate next finish swatch');
         }
 
-        // Scroll to trust strip and process to trigger lazy loading & count-up
+        // Contrast check is evaluated asynchronously below after CSS transitions settle
+        document.documentElement.setAttribute('data-theme', 'light');
+        swatches[0].click();
+
+        // Scroll to trust strip and finishes to trigger lazy loading & count-up
         document.querySelector('[data-trust-strip]')?.scrollIntoView({ behavior: 'instant' });
         document.querySelector('#finish-switcher')?.scrollIntoView({ behavior: 'instant' });
 
@@ -167,11 +201,53 @@ try {
           anchorCount: anchors.length,
           buttonCount: buttons.length,
           swatchCount: swatches.length,
+          discCount: document.querySelectorAll('.material-disc').length,
           failures
         };
       })()`,
       returnByValue: true,
     });
+
+    // Verify settled contrast across all 4 palettes after 480-520ms CSS transitions complete
+    const contrastRes = await send('Runtime.evaluate', {
+      awaitPromise: true,
+      expression: `(async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const parseRgb = (s) => s.match(/\\d+/g).slice(0, 3).map(Number);
+        const relLum = ([r, g, b]) => {
+          const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+          return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+        };
+        const contrastRatio = (a, b) => {
+          const la = relLum(a), lb = relLum(b);
+          return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+        };
+        const contrastFailures = [];
+        const swatches = Array.from(document.querySelectorAll('[data-finish-swatches] button'));
+        document.documentElement.setAttribute('data-theme', 'light');
+        for (const sw of swatches) {
+          sw.click();
+          await sleep(600);
+          const btnStyle = getComputedStyle(document.querySelector('#plan-my-flat .btn--primary'));
+          const linkStyle = getComputedStyle(document.querySelector('.trust-item__link'));
+          const sectionStyle = getComputedStyle(document.querySelector('[data-finish-section]'));
+          const btnContrast = contrastRatio(parseRgb(btnStyle.color), parseRgb(btnStyle.backgroundColor));
+          const linkContrast = contrastRatio(parseRgb(linkStyle.color), [238, 230, 217]);
+          const secContrast = contrastRatio(parseRgb(sectionStyle.color), parseRgb(sectionStyle.backgroundColor));
+          if (btnContrast < 4.5 || linkContrast < 4.5 || secContrast < 4.5) {
+            contrastFailures.push({ id: sw.getAttribute('data-finish-id'), btnContrast, linkContrast, secContrast });
+          }
+        }
+        swatches[0].click();
+        await sleep(600);
+        return contrastFailures;
+      })()`,
+      returnByValue: true,
+    });
+    if (!auditRes?.result?.result?.value) {
+      throw new Error(`auditRes unexpected at ${w}x${h}: ${JSON.stringify(auditRes)}`);
+    }
+    auditRes.result.result.value.contrastFailures = contrastRes?.result?.result?.value ?? [{ error: contrastRes }];
 
     await delay(1100);
 
@@ -179,9 +255,12 @@ try {
       expression: `(() => {
         const trustValues = Array.from(document.querySelectorAll('[data-count-target]')).map((el) => el.textContent?.trim());
         const activeLayer = document.querySelector('.finish-layer[data-active="true"]');
+        const discImgs = Array.from(document.querySelectorAll('.material-disc img')).filter((i) => getComputedStyle(i.closest('.disc-parallax')).display !== 'none');
         return {
           trustValues,
-          finishImgOk: activeLayer ? (activeLayer.complete && activeLayer.naturalWidth > 0) : false
+          finishImgOk: activeLayer ? (activeLayer.complete && activeLayer.naturalWidth > 0) : false,
+          discImgsOk: discImgs.every((i) => i.complete && i.naturalWidth > 0),
+          visibleDiscs: discImgs.length
         };
       })()`,
       returnByValue: true,
@@ -203,7 +282,9 @@ try {
     if (
       data.sw > data.vw ||
       data.failures.length > 0 ||
+      data.contrastFailures.length > 0 ||
       !post.finishImgOk ||
+      !post.discImgsOk ||
       netFailures.length > 0 ||
       consoleErrors.length > 0
     ) {

@@ -335,52 +335,24 @@
         </div>
       </section>
 
-      <!-- Section 4: Finish switcher (941:1672 portrait frame; only variants with hasImage: true) -->
-      <section class="section section--cocoa" id="finish-switcher" aria-labelledby="finishes-heading">
+      <!-- Section 4: Redress the Room (S1) -->
+      <section
+        class="section section--cocoa redress-section"
+        id="finish-switcher"
+        data-finish-section
+        aria-labelledby="finishes-heading"
+      >
         <div class="container">
-          <div class="section__header">
-            <h2 id="finishes-heading">Explore room finishes</h2>
-            <p class="section__lead">
-              Compare calm fabric and timber pairings in the same living room before choosing
-              laminates, veneers, and upholstery.
-            </p>
-          </div>
-
-          <div class="finish-layout">
-            <div class="finish-frame-wrap">
-              <div class="finish-frame">
-                <img
-                  class="finish-layer"
-                  data-finish-layer="a"
-                  data-active="true"
-                  src="/img/finish-camel-941.webp"
-                  srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
-                  sizes="(min-width: 1024px) 44svh, 92vw"
-                  width="941"
-                  height="1672"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Camel finish — Camel boucle seating with fluted timber panelling and warm travertine. (Concept render)"
-                />
-                <img
-                  class="finish-layer"
-                  data-finish-layer="b"
-                  data-active="false"
-                  src="/img/finish-camel-941.webp"
-                  srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
-                  sizes="(min-width: 1024px) 44svh, 92vw"
-                  width="941"
-                  height="1672"
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  aria-hidden="true"
-                />
-                <span class="finish-frame__tag">Concept render</span>
+          <div class="redress-stage">
+            <div class="redress-left">
+              <div class="section__header">
+                <h2 id="finishes-heading">Redress the room</h2>
+                <p class="section__lead">
+                  Step through four calm material palettes on the same Mumbai living room — tap any
+                  finish or material chip.
+                </p>
               </div>
-            </div>
 
-            <div class="finish-controls">
               <div
                 class="swatch-list"
                 role="group"
@@ -388,22 +360,97 @@
                 data-finish-swatches
               >
                 <button type="button" class="swatch-btn" aria-pressed="true" data-finish-id="camel">
-                  <span class="swatch-chip" style="background-color: #b6895b" aria-hidden="true"></span>
+                  <span class="swatch-chip" style="background-color: #d3ae78" aria-hidden="true"></span>
                   <span>Camel</span>
                 </button>
+                <button type="button" class="swatch-btn" aria-pressed="false" data-finish-id="ivory">
+                  <span class="swatch-chip" style="background-color: #e9dcc6" aria-hidden="true"></span>
+                  <span>Ivory</span>
+                </button>
                 <button type="button" class="swatch-btn" aria-pressed="false" data-finish-id="sage">
-                  <span class="swatch-chip" style="background-color: #8d9b86" aria-hidden="true"></span>
+                  <span class="swatch-chip" style="background-color: #a9bba0" aria-hidden="true"></span>
                   <span>Sage</span>
                 </button>
                 <button type="button" class="swatch-btn" aria-pressed="false" data-finish-id="cocoa">
-                  <span class="swatch-chip" style="background-color: #463a32" aria-hidden="true"></span>
+                  <span class="swatch-chip" style="background-color: #c48a63" aria-hidden="true"></span>
                   <span>Cocoa</span>
                 </button>
               </div>
+
               <p class="finish-note" data-finish-caption aria-live="polite">
                 <strong>Camel</strong> — Camel boucle seating with fluted timber panelling and
                 warm travertine.
               </p>
+
+              <div class="light-switch-wrap" data-light-switch-wrap data-visible="false">
+                <button
+                  type="button"
+                  class="rocker-switch"
+                  role="switch"
+                  aria-checked="false"
+                  aria-label="Room lighting: toggle between Evening and Day"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-rocker-switch
+                >
+                  <span class="rocker-switch__paddle" aria-hidden="true">
+                    <span class="rocker-switch__face rocker-switch__face--day">Day</span>
+                    <span class="rocker-switch__face rocker-switch__face--evening">Eve</span>
+                  </span>
+                </button>
+                <div class="light-switch-meta">
+                  <span>Room lighting</span>
+                  <strong data-light-state-label>Evening</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="redress-center">
+              <div class="redress-wordmark-mask" aria-hidden="true">
+                <span class="redress-wordmark" data-finish-wordmark>Camel</span>
+              </div>
+
+              <div class="finish-frame" data-finish-frame>
+                <img
+                  class="finish-layer"
+                  data-finish-layer="a"
+                  data-active="true"
+                  src="/img/finish-camel-941.webp"
+                  srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
+                  sizes="(min-width: 1024px) 44svh, 85vw"
+                  width="941"
+                  height="1672"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Camel finish in evening light — Camel boucle seating with fluted timber panelling and warm travertine. (Concept render)"
+                />
+                <img
+                  class="finish-layer"
+                  data-finish-layer="b"
+                  data-active="false"
+                  src="/img/finish-camel-941.webp"
+                  srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
+                  sizes="(min-width: 1024px) 44svh, 85vw"
+                  width="941"
+                  height="1672"
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <div class="finish-bloom" data-finish-bloom aria-hidden="true"></div>
+                <span class="finish-frame__tag">Concept render</span>
+              </div>
+            </div>
+
+            <div class="redress-right">
+              <div class="disc-cloud" data-disc-cloud></div>
+              <div class="material-card" aria-live="polite">
+                <strong class="material-card__title" data-material-title>Sofa upholstery</strong>
+                <p class="material-card__note" data-material-note>
+                  Textured camel boucle upholstery shaped for deep, soft-edged seating.
+                </p>
+              </div>
             </div>
           </div>
         </div>

@@ -224,13 +224,14 @@ button {
   user-select: none;
   transition:
     opacity var(--duration-fast) var(--ease-calm),
-    background-color var(--duration-base) var(--ease-calm),
-    border-color var(--duration-base) var(--ease-calm),
-    color var(--duration-base) var(--ease-calm);
+    background-color 480ms var(--ease-calm),
+    border-color 480ms var(--ease-calm),
+    color 480ms var(--ease-calm);
 }
 
 .btn--primary {
   background-color: var(--color-accent);
+  border-color: rgba(42, 36, 32, 0.22);
   color: var(--color-accent-contrast);
 }
 

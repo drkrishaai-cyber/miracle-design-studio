@@ -6,6 +6,7 @@ export type HomeType = '1BHK' | '2BHK' | '3BHK' | 'Villa';
 export type PrimaryNeed = 'Storage' | 'Work from home' | 'Pooja unit' | 'Entertaining';
 export type BudgetBand = 'Essential' | 'Signature' | 'Luxe';
 export type FinishId = 'camel' | 'ivory' | 'sage' | 'cocoa';
+export type MaterialId = 'sofa' | 'wall' | 'marble' | 'rug' | 'brass' | 'curtain';
 
 export interface ProcessStepItem {
   number: string;
@@ -18,8 +19,26 @@ export interface FinishSwatchItem {
   id: FinishId;
   label: string;
   swatchHex: string;
+  accent: string;
+  accentInk: string;
+  sectionTint: string;
   hasImage: boolean;
+  dayImage?: string;
+  dayImage640?: string;
   description: string;
+  sofaNote: string;
+  wallNote: string;
+}
+
+export interface MaterialChipItem {
+  id: MaterialId;
+  name: string;
+  note: string;
+  perFinish: boolean;
+  sizePx: number;
+  blurPx: number;
+  depthWeight: number;
+  mobileVisible: boolean;
 }
 
 export interface StudioContent {
@@ -120,7 +139,11 @@ export interface StudioContent {
     intro: string;
     imageWidth: number;
     imageHeight: number;
+    lightSwitchLabel: string;
+    eveningLabel: string;
+    dayLabel: string;
     swatches: readonly FinishSwatchItem[];
+    materials: readonly MaterialChipItem[];
   };
   process: {
     heading: string;
@@ -308,39 +331,126 @@ export const content: StudioContent = {
     ],
   },
   finishes: {
-    heading: 'Explore room finishes',
+    heading: 'Redress the room',
     intro:
-      'Compare calm fabric and timber pairings in the same living room before choosing laminates, veneers, and upholstery.',
+      'Step through four calm material palettes on the same Mumbai living room — tap any finish or material chip.',
     imageWidth: 941,
     imageHeight: 1672,
+    lightSwitchLabel: 'Room lighting',
+    eveningLabel: 'Evening',
+    dayLabel: 'Day',
     swatches: [
       {
         id: 'camel',
         label: 'Camel',
-        swatchHex: '#B6895B',
+        swatchHex: '#D3AE78',
+        accent: '#D3AE78',
+        accentInk: '#6E522D',
+        sectionTint: '#1B1613',
         hasImage: true,
         description: 'Camel boucle seating with fluted timber panelling and warm travertine.',
+        sofaNote: 'Textured camel boucle upholstery shaped for deep, soft-edged seating.',
+        wallNote: 'Warm walnut-toned fluted timber panelling with concealed 2700K light.',
       },
       {
         id: 'ivory',
         label: 'Ivory',
-        swatchHex: '#EDE6D8',
-        hasImage: false,
-        description: 'Ivory boucle seating paired with warm plaster and soft oak tones.',
+        swatchHex: '#E9DCC6',
+        accent: '#E9DCC6',
+        accentInk: '#4A4036',
+        sectionTint: '#1F1B17',
+        hasImage: true,
+        dayImage: '/img/finish-ivory-day-941.webp',
+        dayImage640: '/img/finish-ivory-day-640.webp',
+        description: 'Ivory boucle seating paired with honeyed oak panelling and daylight warmth.',
+        sofaNote: 'Soft ivory boucle fabric that catches natural window light cleanly.',
+        wallNote: 'Pale oak fluted wall panelling that opens up compact apartment widths.',
       },
       {
         id: 'sage',
         label: 'Sage',
-        swatchHex: '#8D9B86',
+        swatchHex: '#A9BBA0',
+        accent: '#A9BBA0',
+        accentInk: '#465940',
+        sectionTint: '#171C17',
         hasImage: true,
         description: 'Muted sage upholstery softened by sheer linen and matte bronze.',
+        sofaNote: 'Woven sage upholstery offering calm visual relief against warm marble.',
+        wallNote: 'Sage-washed fluted panelling balanced by warm bronze cove reflections.',
       },
       {
         id: 'cocoa',
         label: 'Cocoa',
-        swatchHex: '#463A32',
+        swatchHex: '#C48A63',
+        accent: '#C48A63',
+        accentInk: '#734225',
+        sectionTint: '#211612',
         hasImage: true,
         description: 'Deep cocoa timber and textured upholstery lit by 2700K cove light.',
+        sofaNote: 'Deep espresso-cocoa woven fabric grounded for evening entertaining.',
+        wallNote: 'Rich smoked-cocoa fluted timber contrasting with travertine and brass.',
+      },
+    ],
+    materials: [
+      {
+        id: 'sofa',
+        name: 'Sofa upholstery',
+        note: 'Textured boucle upholstery shaped for deep, soft-edged seating.',
+        perFinish: true,
+        sizePx: 132,
+        blurPx: 0,
+        depthWeight: 1,
+        mobileVisible: true,
+      },
+      {
+        id: 'wall',
+        name: 'Fluted panelling',
+        note: 'Warm walnut-toned fluted timber panelling with concealed 2700K light.',
+        perFinish: true,
+        sizePx: 118,
+        blurPx: 1,
+        depthWeight: 0.72,
+        mobileVisible: true,
+      },
+      {
+        id: 'marble',
+        name: 'Travertine tabletop',
+        note: 'Honed natural travertine with subtle warm veining on a rounded plinth.',
+        perFinish: false,
+        sizePx: 108,
+        blurPx: 0.5,
+        depthWeight: 0.85,
+        mobileVisible: true,
+      },
+      {
+        id: 'rug',
+        name: 'Hand-tufted rug',
+        note: 'Low-pile carved wool-blend rug anchoring the seating curve.',
+        perFinish: false,
+        sizePx: 100,
+        blurPx: 2,
+        depthWeight: 0.5,
+        mobileVisible: false,
+      },
+      {
+        id: 'brass',
+        name: 'Brushed brass side table',
+        note: 'Turned brushed-brass pedestal catching warm ambient ceiling glow.',
+        perFinish: false,
+        sizePx: 94,
+        blurPx: 1.5,
+        depthWeight: 0.62,
+        mobileVisible: false,
+      },
+      {
+        id: 'curtain',
+        name: 'Sheer linen drapery',
+        note: 'Floor-to-ceiling natural linen sheers diffusing harsh Mumbai daylight.',
+        perFinish: false,
+        sizePx: 124,
+        blurPx: 2.5,
+        depthWeight: 0.4,
+        mobileVisible: false,
       },
     ],
   },
@@ -433,19 +543,36 @@ export const content: StudioContent = {
     },
     {
       id: 'finish-variants',
-      source: 'Supplied AI concept finish portraits (/public/img/finish-*-{640,941}.webp)',
+      source: 'Supplied AI concept finish portraits & cropped material chips (/public/img/)',
       licence: 'Own AI outputs per tool terms; labelled Concept render',
-      notes: 'Portrait 941x1672 finish variants for camel, sage, cocoa',
+      notes: 'Portrait 941x1672 finish variants for camel, ivory (+ day), sage, cocoa + 12 square 280x280 material crops',
     },
   ],
 };
 
-export function getFinishImageSrc(id: FinishId): string {
+export function getFinishImageSrc(id: FinishId, lighting: 'evening' | 'day' = 'evening'): string {
+  if (lighting === 'day') {
+    const swatch = content.finishes.swatches.find((s) => s.id === id);
+    if (swatch?.dayImage) return swatch.dayImage;
+  }
   return `/img/finish-${id}-941.webp`;
 }
 
-export function getFinishImageSrcSet(id: FinishId): string {
+export function getFinishImageSrcSet(id: FinishId, lighting: 'evening' | 'day' = 'evening'): string {
+  if (lighting === 'day') {
+    const swatch = content.finishes.swatches.find((s) => s.id === id);
+    if (swatch?.dayImage && swatch.dayImage640) {
+      return `${swatch.dayImage640} 640w, ${swatch.dayImage} 941w`;
+    }
+  }
   return `/img/finish-${id}-640.webp 640w, /img/finish-${id}-941.webp 941w`;
+}
+
+export function getMaterialChipSrc(materialId: MaterialId, finishId: FinishId): string {
+  if (materialId === 'sofa' || materialId === 'wall') {
+    return `/img/material-${materialId}-${finishId}.webp`;
+  }
+  return `/img/material-${materialId}.webp`;
 }
 
 export function buildWhatsAppUrl(message: string = content.contact.defaultWhatsAppGreeting): string {
