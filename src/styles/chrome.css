@@ -207,6 +207,16 @@
   color: var(--color-accent-contrast);
 }
 
+@media (max-height: 500px) and (orientation: landscape) {
+  .site-header__inner {
+    min-height: 3.15rem;
+  }
+
+  .brand-logo {
+    height: 28px;
+  }
+}
+
 @media (max-width: 359px) {
   .header-whatsapp {
     padding-inline: 0.75rem;
@@ -335,7 +345,7 @@
   color: var(--color-text);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) and (pointer: fine) {
   .site-footer__list a {
     min-height: 32px;
   }
@@ -381,4 +391,12 @@
 
 .demo-note {
   color: var(--color-text-muted);
+}
+
+@media (max-width: 1023px) {
+  .site-footer__bottom,
+  .motion-toggle,
+  .demo-note {
+    font-size: 0.875rem;
+  }
 }

@@ -36,7 +36,7 @@
   will-change: transform;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   :root:not([data-motion='reduced']) .hero-canvas-wrap {
     --hero-parallax-bleed: 1.018;
   }
@@ -357,15 +357,27 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .hero-scroll-cue,
+  .hero-concept-note {
+    font-size: 0.875rem;
+  }
+}
+
 /* Landscape phone height guard */
-@media (max-height: 460px) and (orientation: landscape) {
+@media (max-height: 500px) and (orientation: landscape) {
   .hero-sticky {
     min-height: 100svh;
   }
 
+  .hero-art__content {
+    padding-top: calc(3.25rem + env(safe-area-inset-top, 0px) + 0.5rem);
+    padding-bottom: clamp(1.5rem, 5svh, 2.5rem);
+  }
+
   .hero-moment h1,
   .hero-moment__heading {
-    font-size: clamp(2rem, 5.2vw, 3.1rem);
+    font-size: clamp(1.9rem, 5vw, 3rem);
     margin-bottom: 0.5rem;
   }
 
