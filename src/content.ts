@@ -56,8 +56,12 @@ export interface MaterialChipItem {
   note: string;
   perFinish: boolean;
   sizePx: number;
+  scale: number;
   blurPx: number;
   depthWeight: number;
+  orbitRxPx: number;
+  orbitRyPx: number;
+  orbitDurSec: number;
   mobileVisible: boolean;
 }
 
@@ -159,6 +163,8 @@ export interface StudioContent {
     lightSwitchLabel: string;
     eveningLabel: string;
     dayLabel: string;
+    goldenLabel: string;
+    morningLabel: string;
     swatches: readonly FinishSwatchItem[];
     materials: readonly MaterialChipItem[];
   };
@@ -464,9 +470,11 @@ export const content: StudioContent = {
       'Step through four calm material palettes on the same Mumbai living room — tap any finish or material chip.',
     imageWidth: 941,
     imageHeight: 1672,
-    lightSwitchLabel: 'Room lighting',
+    lightSwitchLabel: 'Time of day',
     eveningLabel: 'Evening',
-    dayLabel: 'Day',
+    dayLabel: 'Morning light',
+    goldenLabel: 'Golden hour',
+    morningLabel: 'Morning light',
     swatches: [
       {
         id: 'camel',
@@ -525,9 +533,13 @@ export const content: StudioContent = {
         name: 'Sofa upholstery',
         note: 'Textured boucle upholstery shaped for deep, soft-edged seating.',
         perFinish: true,
-        sizePx: 132,
+        sizePx: 110,
+        scale: 1.18,
         blurPx: 0,
-        depthWeight: 1,
+        depthWeight: 1.0,
+        orbitRxPx: 14,
+        orbitRyPx: 10,
+        orbitDurSec: 13.5,
         mobileVisible: true,
       },
       {
@@ -535,9 +547,13 @@ export const content: StudioContent = {
         name: 'Fluted panelling',
         note: 'Warm walnut-toned fluted timber panelling with concealed 2700K light.',
         perFinish: true,
-        sizePx: 118,
+        sizePx: 106,
+        scale: 1.0,
         blurPx: 1,
         depthWeight: 0.72,
+        orbitRxPx: 11,
+        orbitRyPx: 15,
+        orbitDurSec: 15.2,
         mobileVisible: true,
       },
       {
@@ -545,9 +561,13 @@ export const content: StudioContent = {
         name: 'Travertine tabletop',
         note: 'Honed natural travertine with subtle warm veining on a rounded plinth.',
         perFinish: false,
-        sizePx: 108,
-        blurPx: 0.5,
-        depthWeight: 0.85,
+        sizePx: 104,
+        scale: 1.1,
+        blurPx: 0.4,
+        depthWeight: 0.88,
+        orbitRxPx: 16,
+        orbitRyPx: 8,
+        orbitDurSec: 11.8,
         mobileVisible: true,
       },
       {
@@ -555,9 +575,13 @@ export const content: StudioContent = {
         name: 'Hand-tufted rug',
         note: 'Low-pile carved wool-blend rug anchoring the seating curve.',
         perFinish: false,
-        sizePx: 100,
-        blurPx: 2,
+        sizePx: 102,
+        scale: 0.82,
+        blurPx: 2.2,
         depthWeight: 0.5,
+        orbitRxPx: 9,
+        orbitRyPx: 12,
+        orbitDurSec: 16.8,
         mobileVisible: false,
       },
       {
@@ -565,9 +589,13 @@ export const content: StudioContent = {
         name: 'Brushed brass side table',
         note: 'Turned brushed-brass pedestal catching warm ambient ceiling glow.',
         perFinish: false,
-        sizePx: 94,
-        blurPx: 1.5,
-        depthWeight: 0.62,
+        sizePx: 100,
+        scale: 0.92,
+        blurPx: 1.4,
+        depthWeight: 0.65,
+        orbitRxPx: 12,
+        orbitRyPx: 9,
+        orbitDurSec: 14.0,
         mobileVisible: false,
       },
       {
@@ -575,9 +603,13 @@ export const content: StudioContent = {
         name: 'Sheer linen drapery',
         note: 'Floor-to-ceiling natural linen sheers diffusing harsh Mumbai daylight.',
         perFinish: false,
-        sizePx: 124,
-        blurPx: 2.5,
+        sizePx: 106,
+        scale: 0.72,
+        blurPx: 3.0,
         depthWeight: 0.4,
+        orbitRxPx: 8,
+        orbitRyPx: 14,
+        orbitDurSec: 18.0,
         mobileVisible: false,
       },
     ],

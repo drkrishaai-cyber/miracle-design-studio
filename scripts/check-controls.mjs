@@ -117,14 +117,10 @@ try {
           }
         });
 
-        // Test interactive controls (theme toggle, 4 finish swatches, ivory rocker switch, 6 material discs)
+        // Test interactive controls (theme toggle, 4 finish swatches, 6 material discs, motion toggle)
         const buttons = Array.from(document.querySelectorAll('button'));
         buttons.forEach((btn) => {
           if (btn.disabled) failures.push('Disabled button: ' + btn.textContent?.trim());
-          if (btn.hasAttribute('data-rocker-switch')) {
-            // Activate ivory so rocker switch becomes visible and active before clicking
-            document.querySelector('[data-finish-id="ivory"]')?.click();
-          }
           const beforeTheme = document.documentElement.getAttribute('data-theme');
           const beforePressed = btn.getAttribute('aria-pressed');
           const beforeChecked = btn.getAttribute('aria-checked');
@@ -132,7 +128,7 @@ try {
           btn.click();
           const afterTheme = document.documentElement.getAttribute('data-theme');
           const afterPressed = btn.getAttribute('aria-pressed');
-          const afterChecked = btn.getAttribute('aria-checked');
+          const afterChecked = document.querySelector('[data-material-title]') && btn.getAttribute('aria-checked');
           const afterTitle = document.querySelector('[data-material-title]')?.textContent;
           const changed =
             beforeTheme !== afterTheme ||
@@ -150,14 +146,54 @@ try {
           }
         });
 
-        // Verify rocker switch hides on non-ivory finishes and shows on ivory
+        // Verify Time of Day dial hides on non-ivory finishes and shows & scrubs on ivory
         document.querySelector('[data-finish-id="camel"]')?.click();
-        if (document.querySelector('[data-light-switch-wrap]')?.getAttribute('data-visible') !== 'false') {
-          failures.push('Light switch should be hidden for camel');
+        if (document.querySelector('[data-time-dial-wrap]')?.getAttribute('data-visible') !== 'false') {
+          failures.push('Time-of-day dial should be hidden for camel');
         }
         document.querySelector('[data-finish-id="ivory"]')?.click();
-        if (document.querySelector('[data-light-switch-wrap]')?.getAttribute('data-visible') !== 'true') {
-          failures.push('Light switch should be visible for ivory');
+        const dialWrap = document.querySelector('[data-time-dial-wrap]');
+        const timeRange = document.querySelector('[data-time-range]');
+        const timeLabel = document.querySelector('[data-time-label]');
+        if (dialWrap?.getAttribute('data-visible') !== 'true') {
+          failures.push('Time-of-day dial should be visible for ivory');
+        }
+        if (timeRange && timeLabel) {
+          timeRange.value = '0';
+          timeRange.dispatchEvent(new Event('input', { bubbles: true }));
+          if (timeLabel.textContent?.trim() !== 'Morning light') {
+            failures.push('Time label mismatch at 0: ' + timeLabel.textContent);
+          }
+          timeRange.value = '50';
+          timeRange.dispatchEvent(new Event('input', { bubbles: true }));
+          if (timeLabel.textContent?.trim() !== 'Golden hour') {
+            failures.push('Time label mismatch at 50: ' + timeLabel.textContent);
+          }
+          timeRange.value = '100';
+          timeRange.dispatchEvent(new Event('input', { bubbles: true }));
+          if (timeLabel.textContent?.trim() !== 'Evening') {
+            failures.push('Time label mismatch at 100: ' + timeLabel.textContent);
+          }
+        }
+
+        // Verify wordmark fits inside viewport and never overlaps left controls or time dial
+        const wordEl = document.querySelector('[data-finish-wordmark]');
+        const leftCol = document.querySelector('.redress-left');
+        if (wordEl && dialWrap) {
+          const wr = wordEl.getBoundingClientRect();
+          const dr = dialWrap.getBoundingClientRect();
+          if (wr.left < 0 || wr.right > window.innerWidth) {
+            failures.push('Finish wordmark clipped outside viewport: ' + Math.round(wr.left) + '..' + Math.round(wr.right));
+          }
+          if (dr.top < wr.bottom - 2) {
+            failures.push('Time dial (' + Math.round(dr.top) + ') overlaps finish wordmark (' + Math.round(wr.bottom) + ')');
+          }
+          if (leftCol && window.innerWidth >= 1024) {
+            const lr = leftCol.getBoundingClientRect();
+            if (wr.left < lr.right - 2) {
+              failures.push('Finish wordmark (' + Math.round(wr.left) + ') overlaps left column (' + Math.round(lr.right) + ')');
+            }
+          }
         }
 
         // Verify Plan My Flat: all 16 home x need combinations, 4 distinct SVGs >= 11px labels, 3 budget cards, 6-step timeline

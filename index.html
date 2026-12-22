@@ -552,7 +552,7 @@
         </div>
       </section>
 
-      <!-- Section 4: Redress the Room (S1) -->
+      <!-- Section 4: Redress the Room (F3) -->
       <section
         class="section section--cocoa redress-section"
         id="finish-switcher"
@@ -599,74 +599,117 @@
                 warm travertine.
               </p>
 
-              <div class="light-switch-wrap" data-light-switch-wrap data-visible="false">
-                <button
-                  type="button"
-                  class="rocker-switch"
-                  role="switch"
-                  aria-checked="false"
-                  aria-label="Room lighting: toggle between Evening and Day"
-                  tabindex="-1"
-                  aria-hidden="true"
-                  data-rocker-switch
-                >
-                  <span class="rocker-switch__paddle" aria-hidden="true">
-                    <span class="rocker-switch__face rocker-switch__face--day">Day</span>
-                    <span class="rocker-switch__face rocker-switch__face--evening">Eve</span>
-                  </span>
-                </button>
-                <div class="light-switch-meta">
-                  <span>Room lighting</span>
-                  <strong data-light-state-label>Evening</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="redress-center">
-              <div class="redress-wordmark-mask" aria-hidden="true">
-                <span class="redress-wordmark" data-finish-wordmark>Camel</span>
-              </div>
-
-              <div class="finish-frame" data-finish-frame>
-                <img
-                  class="finish-layer"
-                  data-finish-layer="a"
-                  data-active="true"
-                  src="/img/finish-camel-941.webp"
-                  srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
-                  sizes="(min-width: 1024px) 44svh, 85vw"
-                  width="941"
-                  height="1672"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Camel finish in evening light — Camel boucle seating with fluted timber panelling and warm travertine. (Concept render)"
-                />
-                <img
-                  class="finish-layer"
-                  data-finish-layer="b"
-                  data-active="false"
-                  src="/img/finish-camel-941.webp"
-                  srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
-                  sizes="(min-width: 1024px) 44svh, 85vw"
-                  width="941"
-                  height="1672"
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  aria-hidden="true"
-                />
-                <div class="finish-bloom" data-finish-bloom aria-hidden="true"></div>
-                <span class="finish-frame__tag">Concept render</span>
-              </div>
-            </div>
-
-            <div class="redress-right">
-              <div class="disc-cloud" data-disc-cloud></div>
               <div class="material-card" aria-live="polite">
                 <strong class="material-card__title" data-material-title>Sofa upholstery</strong>
                 <p class="material-card__note" data-material-note>
                   Textured camel boucle upholstery shaped for deep, soft-edged seating.
                 </p>
+              </div>
+            </div>
+
+            <div class="redress-center">
+              <div class="redress-arch-stage">
+                <div class="finish-frame" data-finish-frame>
+                  <img
+                    class="finish-layer"
+                    data-finish-layer="a"
+                    data-active="true"
+                    src="/img/finish-camel-941.webp"
+                    srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
+                    sizes="(min-width: 1024px) 46svh, 85vw"
+                    width="941"
+                    height="1672"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Camel finish in evening light — Camel boucle seating with fluted timber panelling and warm travertine. (Concept render)"
+                  />
+                  <img
+                    class="finish-layer"
+                    data-finish-layer="b"
+                    data-active="false"
+                    src="/img/finish-camel-941.webp"
+                    srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
+                    sizes="(min-width: 1024px) 46svh, 85vw"
+                    width="941"
+                    height="1672"
+                    loading="lazy"
+                    decoding="async"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <img
+                    class="finish-layer finish-layer--day"
+                    data-finish-day-layer
+                    src="/img/finish-ivory-day-941.webp"
+                    srcset="/img/finish-ivory-day-640.webp 640w, /img/finish-ivory-day-941.webp 941w"
+                    sizes="(min-width: 1024px) 46svh, 85vw"
+                    width="941"
+                    height="1671"
+                    loading="lazy"
+                    decoding="async"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <div class="finish-day-beams" aria-hidden="true"></div>
+                  <div class="finish-golden-tint" aria-hidden="true"></div>
+                  <div class="finish-cove-bloom" aria-hidden="true"></div>
+                  <span class="finish-frame__tag">Concept render</span>
+                </div>
+
+                <!-- Outlined wordmark positioned in front of the lower marble floor (78-92% height) -->
+                <div class="redress-wordmark-mask" aria-hidden="true">
+                  <span class="redress-wordmark" data-finish-wordmark>Camel</span>
+                </div>
+
+                <!-- 6 material chips orbiting all sides of the arch (3 on mobile) -->
+                <div class="disc-cloud" data-disc-cloud></div>
+              </div>
+
+              <!-- Ivory-only Time of day glass pill dial centered below the arch -->
+              <div class="time-dial-wrap" data-time-dial-wrap data-visible="false" aria-hidden="true">
+                <div class="time-dial-pill">
+                  <span class="time-dial__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="12" cy="12" r="4" />
+                      <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <div class="time-dial__slider-box">
+                    <div class="time-dial__track" aria-hidden="true">
+                      <span class="time-dial__fill"></span>
+                      <span class="time-dial__knob">
+                        <span class="time-dial__knob-dot"></span>
+                      </span>
+                    </div>
+                    <input
+                      id="ivory-time-range"
+                      class="time-dial__range"
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="100"
+                      tabindex="-1"
+                      aria-label="Time of day"
+                      data-time-range
+                    />
+                  </div>
+                  <span class="time-dial__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path
+                        d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+                <div class="time-dial__meta">
+                  <label class="time-dial__field-label" for="ivory-time-range">Time of day</label>
+                  <strong class="time-dial__state" data-time-label aria-live="polite">Evening</strong>
+                </div>
               </div>
             </div>
           </div>

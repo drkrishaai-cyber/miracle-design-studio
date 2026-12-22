@@ -24,10 +24,10 @@ export function initFinishSwitcher(): void {
   const wordmarkEl = document.querySelector<HTMLElement>('[data-finish-wordmark]');
   const layerA = document.querySelector<HTMLImageElement>('[data-finish-layer="a"]');
   const layerB = document.querySelector<HTMLImageElement>('[data-finish-layer="b"]');
-  const bloomEl = document.querySelector<HTMLElement>('[data-finish-bloom]');
-  const lightWrap = document.querySelector<HTMLElement>('[data-light-switch-wrap]');
-  const rockerBtn = document.querySelector<HTMLButtonElement>('[data-rocker-switch]');
-  const lightStateLabel = document.querySelector<HTMLElement>('[data-light-state-label]');
+  const dayLayer = document.querySelector<HTMLImageElement>('[data-finish-day-layer]');
+  const timeDialWrap = document.querySelector<HTMLElement>('[data-time-dial-wrap]');
+  const timeRange = document.querySelector<HTMLInputElement>('[data-time-range]');
+  const timeStateLabel = document.querySelector<HTMLElement>('[data-time-label]');
   const discContainer = document.querySelector<HTMLElement>('[data-disc-cloud]');
   const materialCardTitle = document.querySelector<HTMLElement>('[data-material-title]');
   const materialCardNote = document.querySelector<HTMLElement>('[data-material-note]');
@@ -48,7 +48,7 @@ export function initFinishSwitcher(): void {
   if (availableSwatches.length === 0) return;
 
   let activeIndex = 0;
-  let activeLighting: 'evening' | 'day' = 'evening';
+  let timeOfDayValue = 100; // 0 = Morning light, 50 = Golden hour, 100 = Evening
   let activeLayer: 'a' | 'b' = 'a';
   let activeMaterialId: MaterialId = 'sofa';
   let switchToken = 0;
@@ -75,7 +75,7 @@ export function initFinishSwitcher(): void {
   });
   swatchContainer.replaceChildren(...swatchButtons);
 
-  // Build 6 floating material discs
+  // Build 6 orbital material discs around all sides of the arch
   const discWrappers: HTMLElement[] = [];
   const discButtons: HTMLButtonElement[] = [];
 
@@ -92,8 +92,12 @@ export function initFinishSwitcher(): void {
     btn.setAttribute('aria-label', mat.name);
     btn.setAttribute('aria-pressed', String(mat.id === activeMaterialId));
     btn.style.setProperty('--disc-size', `${mat.sizePx}px`);
+    btn.style.setProperty('--disc-scale', String(mat.scale));
     btn.style.setProperty('--disc-blur', `${mat.blurPx}px`);
-    btn.style.setProperty('--disc-dur', `${7.6 + idx * 0.75}s`);
+    btn.style.setProperty('--orbit-rx', `${mat.orbitRxPx}px`);
+    btn.style.setProperty('--orbit-ry', `${mat.orbitRyPx}px`);
+    btn.style.setProperty('--orbit-dur', `${mat.orbitDurSec}s`);
+    btn.style.setProperty('--orbit-delay', `${(-idx * 2.1).toFixed(1)}s`);
 
     const img = document.createElement('img');
     img.src = getMaterialChipSrc(mat.id, availableSwatches[0].id);
@@ -143,28 +147,66 @@ export function initFinishSwitcher(): void {
     });
   }
 
-  function syncLightSwitchVisibility(swatch: FinishSwatchItem): void {
-    if (!lightWrap || !rockerBtn) return;
+  function resolveTimeLabel(val: number): string {
+    if (val <= 33) return content.finishes.morningLabel;
+    if (val <= 68) return content.finishes.goldenLabel;
+    return content.finishes.eveningLabel;
+  }
+
+  function applyTimeOfDay(val: number): void {
+    const clamped = Math.max(0, Math.min(100, Math.round(val)));
+    timeOfDayValue = clamped;
+    const t = clamped / 100; // 0 = morning, 0.5 = golden, 1 = evening
+
+    const dayOpacity = 1 - t;
+    const goldenOpacity = Math.sin(Math.PI * t) * 0.92;
+    const coveOpacity = Math.sin(Math.PI * t) * 0.65 + t * 0.28;
+    const beamOpacity = Math.max(0, 1 - t * 1.85) * 0.95;
+
+    frameEl!.style.setProperty('--tod-day', dayOpacity.toFixed(3));
+    frameEl!.style.setProperty('--tod-golden', goldenOpacity.toFixed(3));
+    frameEl!.style.setProperty('--tod-cove', coveOpacity.toFixed(3));
+    frameEl!.style.setProperty('--tod-beams', beamOpacity.toFixed(3));
+
+    if (timeDialWrap) {
+      timeDialWrap.style.setProperty('--tod-pct', String(clamped));
+      const dotColor = clamped <= 33 ? '#e8c47a' : clamped <= 68 ? '#d98a4a' : '#8a6a3f';
+      timeDialWrap.style.setProperty('--tod-knob-color', dotColor);
+    }
+
+    if (timeRange) {
+      timeRange.value = String(clamped);
+    }
+
+    if (timeStateLabel) {
+      timeStateLabel.textContent = resolveTimeLabel(clamped);
+    }
+  }
+
+  function syncTimeDialVisibility(swatch: FinishSwatchItem): void {
     const hasDay = Boolean(swatch.dayImage);
-    lightWrap.setAttribute('data-visible', String(hasDay));
+    frameEl!.setAttribute('data-ivory-active', String(hasDay));
+
+    if (hasDay && dayLayer && swatch.dayImage) {
+      if (dayLayer.getAttribute('src') !== swatch.dayImage) {
+        dayLayer.src = swatch.dayImage;
+      }
+      if (swatch.dayImage640) {
+        dayLayer.srcset = `${swatch.dayImage640} 640w, ${swatch.dayImage} 941w`;
+      }
+    }
+
+    if (!timeDialWrap || !timeRange) return;
+    timeDialWrap.setAttribute('data-visible', String(hasDay));
     if (hasDay) {
-      rockerBtn.tabIndex = 0;
-      rockerBtn.removeAttribute('aria-hidden');
-      const isDay = activeLighting === 'day';
-      rockerBtn.setAttribute('aria-checked', String(isDay));
-      if (lightStateLabel) {
-        lightStateLabel.textContent = isDay
-          ? content.finishes.dayLabel
-          : content.finishes.eveningLabel;
-      }
+      timeDialWrap.removeAttribute('aria-hidden');
+      timeRange.tabIndex = 0;
+      applyTimeOfDay(timeOfDayValue);
     } else {
-      activeLighting = 'evening';
-      rockerBtn.tabIndex = -1;
-      rockerBtn.setAttribute('aria-hidden', 'true');
-      rockerBtn.setAttribute('aria-checked', 'false');
-      if (lightStateLabel) {
-        lightStateLabel.textContent = content.finishes.eveningLabel;
-      }
+      timeDialWrap.setAttribute('aria-hidden', 'true');
+      timeRange.tabIndex = -1;
+      timeOfDayValue = 100;
+      applyTimeOfDay(100);
     }
   }
 
@@ -179,8 +221,6 @@ export function initFinishSwitcher(): void {
 
   function transitionRoomImage(
     swatch: FinishSwatchItem,
-    lighting: 'evening' | 'day',
-    mode: 'wipe' | 'bloom',
     originXPercent = 50,
     originYPercent = 50,
   ): void {
@@ -188,10 +228,9 @@ export function initFinishSwitcher(): void {
     const incoming = activeLayer === 'a' ? layerB! : layerA!;
     const outgoing = activeLayer === 'a' ? layerA! : layerB!;
 
-    const nextSrc = getFinishImageSrc(swatch.id, lighting);
-    const nextSrcSet = getFinishImageSrcSet(swatch.id, lighting);
-    const lightTag = lighting === 'day' ? 'daylight' : 'evening light';
-    const nextAlt = `${swatch.label} finish in ${lightTag} — ${swatch.description} (${content.demo.conceptRenderLabel})`;
+    const nextSrc = getFinishImageSrc(swatch.id, 'evening');
+    const nextSrcSet = getFinishImageSrcSet(swatch.id, 'evening');
+    const nextAlt = `${swatch.label} finish — ${swatch.description} (${content.demo.conceptRenderLabel})`;
 
     incoming.srcset = nextSrcSet;
     incoming.src = nextSrc;
@@ -201,10 +240,10 @@ export function initFinishSwitcher(): void {
       if (currentToken !== switchToken) return;
 
       const reduced = isReducedMotion();
-      incoming.classList.toggle('finish-layer--instant', reduced || mode === 'bloom');
-      outgoing.classList.toggle('finish-layer--instant', reduced || mode === 'bloom');
+      incoming.classList.toggle('finish-layer--instant', reduced);
+      outgoing.classList.toggle('finish-layer--instant', reduced);
 
-      if (!reduced && mode === 'wipe' && typeof incoming.animate === 'function') {
+      if (!reduced && typeof incoming.animate === 'function') {
         incoming.setAttribute('data-wiping', 'true');
         incoming.setAttribute('data-active', 'true');
 
@@ -225,16 +264,6 @@ export function initFinishSwitcher(): void {
       } else {
         incoming.setAttribute('data-active', 'true');
         outgoing.setAttribute('data-active', 'false');
-      }
-
-      if (!reduced && mode === 'bloom' && bloomEl && typeof bloomEl.animate === 'function') {
-        bloomEl.animate(
-          [
-            { opacity: 0.75, transform: 'scale(0.68)' },
-            { opacity: 0, transform: 'scale(1.35)' },
-          ],
-          { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-        );
       }
 
       activeLayer = activeLayer === 'a' ? 'b' : 'a';
@@ -269,14 +298,14 @@ export function initFinishSwitcher(): void {
 
     if (bounded === activeIndex) return;
     activeIndex = bounded;
-    activeLighting = 'evening';
+    timeOfDayValue = 100;
 
     applyPaletteTheme(swatch);
     updateCaption(swatch);
     animateWordmark(swatch.label);
     updatePerFinishChips(swatch.id);
     updateMaterialCard(activeMaterialId, swatch);
-    syncLightSwitchVisibility(swatch);
+    syncTimeDialVisibility(swatch);
 
     let ox = 50;
     let oy = 50;
@@ -288,7 +317,7 @@ export function initFinishSwitcher(): void {
       }
     }
 
-    transitionRoomImage(swatch, 'evening', 'wipe', ox, oy);
+    transitionRoomImage(swatch, ox, oy);
   }
 
   swatchButtons.forEach((btn, idx) => {
@@ -310,14 +339,14 @@ export function initFinishSwitcher(): void {
     });
   });
 
-  if (rockerBtn) {
-    rockerBtn.addEventListener('click', () => {
+  if (timeRange) {
+    const handleRange = () => {
       const swatch = availableSwatches[activeIndex];
       if (!swatch.dayImage) return;
-      activeLighting = activeLighting === 'evening' ? 'day' : 'evening';
-      syncLightSwitchVisibility(swatch);
-      transitionRoomImage(swatch, activeLighting, 'bloom');
-    });
+      applyTimeOfDay(Number(timeRange.value));
+    };
+    timeRange.addEventListener('input', handleRange);
+    timeRange.addEventListener('change', handleRange);
   }
 
   discButtons.forEach((btn) => {
@@ -329,23 +358,24 @@ export function initFinishSwitcher(): void {
     });
   });
 
-  // Desktop-only depth-weighted pointer parallax + gentle scroll drift on discs
+  // Desktop-only depth-weighted pointer parallax + gentle scroll drift on discs & finish wordmark
   {
     let pointerX = 0;
     let pointerY = 0;
     let scrollYOffset = 0;
     let inView = false;
 
-    const resetDiscTransforms = () => {
+    const resetMotionOffsets = () => {
       discWrappers.forEach((wrap) => {
         wrap.style.setProperty('--disc-tx', '0px');
         wrap.style.setProperty('--disc-ty', '0px');
       });
+      wordmarkEl?.style.setProperty('--word-drift-x', '0px');
     };
 
-    const applyDiscTransforms = () => {
+    const applyMotionOffsets = () => {
       if (isReducedMotion()) {
-        resetDiscTransforms();
+        resetMotionOffsets();
         return;
       }
       discWrappers.forEach((wrap) => {
@@ -355,13 +385,14 @@ export function initFinishSwitcher(): void {
         wrap.style.setProperty('--disc-tx', `${tx.toFixed(1)}px`);
         wrap.style.setProperty('--disc-ty', `${ty.toFixed(1)}px`);
       });
+      wordmarkEl?.style.setProperty('--word-drift-x', `${(scrollYOffset * -24).toFixed(1)}px`);
     };
 
     onMotionChange((reduced) => {
       if (reduced) {
         pointerX = 0;
         pointerY = 0;
-        resetDiscTransforms();
+        resetMotionOffsets();
       }
     });
 
@@ -373,7 +404,7 @@ export function initFinishSwitcher(): void {
           const rect = section.getBoundingClientRect();
           pointerX = ((ev.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
           pointerY = ((ev.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
-          applyDiscTransforms();
+          applyMotionOffsets();
         },
         { passive: true },
       );
@@ -382,7 +413,7 @@ export function initFinishSwitcher(): void {
         () => {
           pointerX = 0;
           pointerY = 0;
-          applyDiscTransforms();
+          applyMotionOffsets();
         },
         { passive: true },
       );
@@ -404,7 +435,7 @@ export function initFinishSwitcher(): void {
         const centerOffset =
           (rect.top + rect.height / 2 - window.innerHeight / 2) / Math.max(1, window.innerHeight);
         scrollYOffset = Math.max(-1, Math.min(1, centerOffset));
-        applyDiscTransforms();
+        applyMotionOffsets();
       },
       { passive: true },
     );
@@ -439,5 +470,5 @@ export function initFinishSwitcher(): void {
   applyPaletteTheme(availableSwatches[0]);
   updateCaption(availableSwatches[0]);
   updateMaterialCard(activeMaterialId, availableSwatches[0]);
-  syncLightSwitchVisibility(availableSwatches[0]);
+  syncTimeDialVisibility(availableSwatches[0]);
 }
