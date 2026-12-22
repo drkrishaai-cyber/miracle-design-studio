@@ -7,6 +7,7 @@ import { initFinishSwitcher } from './finishes';
 import { initHeroSequence } from './hero';
 import { initMotionToggle, isReducedMotion } from './motion';
 import { initPlanner } from './planner';
+import { initProcessTimelapse } from './process';
 import { initTrustCounters } from './trust';
 
 type ThemeMode = 'light' | 'dark';
@@ -182,6 +183,7 @@ function init(): void {
   initTrustCounters();
   initPlanner();
   initFinishSwitcher();
+  initProcessTimelapse();
 }
 
 init();

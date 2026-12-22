@@ -117,23 +117,29 @@ try {
           }
         });
 
-        // Test interactive controls (theme toggle, 4 finish swatches, 6 material discs, motion toggle)
+        // Test interactive controls (theme toggle, 4 finish swatches, 6 material discs, motion toggle, visible callout dots)
         const buttons = Array.from(document.querySelectorAll('button'));
         buttons.forEach((btn) => {
           if (btn.disabled) failures.push('Disabled button: ' + btn.textContent?.trim());
+          if (btn.classList.contains('timelapse-dot') && btn.getAttribute('data-stage-visible') === 'false') {
+            return;
+          }
           const beforeTheme = document.documentElement.getAttribute('data-theme');
           const beforePressed = btn.getAttribute('aria-pressed');
           const beforeChecked = btn.getAttribute('aria-checked');
+          const beforeExpanded = btn.getAttribute('aria-expanded');
           const beforeTitle = document.querySelector('[data-material-title]')?.textContent;
           btn.click();
           const afterTheme = document.documentElement.getAttribute('data-theme');
           const afterPressed = btn.getAttribute('aria-pressed');
           const afterChecked = document.querySelector('[data-material-title]') && btn.getAttribute('aria-checked');
+          const afterExpanded = btn.getAttribute('aria-expanded');
           const afterTitle = document.querySelector('[data-material-title]')?.textContent;
           const changed =
             beforeTheme !== afterTheme ||
             beforePressed !== afterPressed ||
             beforeChecked !== afterChecked ||
+            beforeExpanded !== afterExpanded ||
             beforeTitle !== afterTitle ||
             btn.hasAttribute('data-finish-id') ||
             btn.hasAttribute('data-material-id');
@@ -145,6 +151,7 @@ try {
             sessionStorage.removeItem('miracle-motion');
           }
         });
+        document.body.click();
 
         // Verify Time of Day dial hides on non-ivory finishes and shows & scrubs on ivory
         document.querySelector('[data-finish-id="camel"]')?.click();
@@ -343,16 +350,63 @@ try {
 
     await delay(1100);
 
-    const postScroll = await send('Runtime.evaluate', {
-      expression: `(() => {
+        const postScroll = await send('Runtime.evaluate', {
+      awaitPromise: true,
+      expression: `(async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         const trustValues = Array.from(document.querySelectorAll('[data-count-target]')).map((el) => el.textContent?.trim());
         const activeLayer = document.querySelector('.finish-layer[data-active="true"]');
         const discImgs = Array.from(document.querySelectorAll('.material-disc img')).filter((i) => getComputedStyle(i.closest('.disc-parallax')).display !== 'none');
+
+        const procFailures = [];
+        const procSec = document.querySelector('#process');
+        const stickyEl = procSec?.querySelector('.process-sticky');
+        const procImgs = Array.from(document.querySelectorAll('[data-timelapse-layer]'));
+        const weeksSeen = [];
+        const stagesSeen = [];
+        if (procSec && stickyEl) {
+          const rectTop = procSec.getBoundingClientRect().top + window.scrollY;
+          const maxTravel = Math.max(1, procSec.offsetHeight - stickyEl.offsetHeight);
+          for (const frac of [0, 0.36, 0.62, 1]) {
+            window.scrollTo({ top: Math.round(rectTop + maxTravel * frac), behavior: 'instant' });
+            await sleep(220);
+            const wk = document.querySelector('[data-timelapse-week]')?.textContent?.trim();
+            const st = document.querySelector('[data-timelapse-stage-label]')?.textContent?.trim();
+            weeksSeen.push(wk);
+            stagesSeen.push(st);
+            if (frac === 0.62) {
+              const dot = document.querySelector('.timelapse-dot[data-stage-visible="true"]');
+              if (!dot) {
+                procFailures.push('No visible callout dot at carpentry stage');
+              } else {
+                dot.click();
+                if (dot.getAttribute('aria-expanded') !== 'true') procFailures.push('Dot click did not expand');
+                document.body.click();
+                if (dot.getAttribute('aria-expanded') !== 'false') procFailures.push('Outside click did not close dot');
+                dot.focus();
+                if (dot.getAttribute('aria-expanded') !== 'true') procFailures.push('Dot focus did not expand');
+                dot.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+                if (dot.getAttribute('aria-expanded') !== 'false') procFailures.push('Escape key did not close dot');
+              }
+            }
+          }
+          if (weeksSeen[0] !== '1' || weeksSeen[weeksSeen.length - 1] !== '16') {
+            procFailures.push('Week counter did not span 1..16: ' + JSON.stringify(weeksSeen));
+          }
+          if (new Set(stagesSeen).size < 4) {
+            procFailures.push('Process timelapse did not hit all 4 stages: ' + JSON.stringify(stagesSeen));
+          }
+        }
+
         return {
           trustValues,
           finishImgOk: activeLayer ? (activeLayer.complete && activeLayer.naturalWidth > 0) : false,
           discImgsOk: discImgs.every((i) => i.complete && i.naturalWidth > 0),
-          visibleDiscs: discImgs.length
+          visibleDiscs: discImgs.length,
+          procImgsOk: procImgs.every((i) => i.complete && i.naturalWidth > 0),
+          weeksSeen,
+          stagesSeen,
+          procFailures
         };
       })()`,
       returnByValue: true,
@@ -377,6 +431,8 @@ try {
       data.contrastFailures.length > 0 ||
       !post.finishImgOk ||
       !post.discImgsOk ||
+      !post.procImgsOk ||
+      (post.procFailures && post.procFailures.length > 0) ||
       netFailures.length > 0 ||
       consoleErrors.length > 0
     ) {

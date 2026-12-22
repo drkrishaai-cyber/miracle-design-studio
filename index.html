@@ -720,85 +720,359 @@
         </div>
       </section>
 
-      <!-- Section 5: Process timeline -->
-      <section class="section section--sand" id="process" aria-labelledby="process-heading">
-        <div class="container">
+      <!-- Section 5: Process scroll-driven time-lapse (Phase B1) -->
+      <section
+        class="section section--sand process-timelapse"
+        id="process"
+        data-process-section
+        aria-labelledby="process-heading"
+      >
+        <div class="process-sticky">
+          <div class="container process-stage-view">
+            <div class="process-head">
+              <div class="section__header">
+                <h2 id="process-heading">From first brief to handover</h2>
+                <p class="section__lead">
+                  One Mumbai studio team manages design drawings, material sign-offs, site
+                  execution, and finishing.
+                </p>
+              </div>
+              <div class="timelapse-status">
+                <p class="timelapse-counter" aria-live="polite">
+                  Week <span data-timelapse-week>1</span> of 16
+                </p>
+                <span class="timelapse-stage-pill" data-timelapse-stage-label>Bare shell</span>
+              </div>
+            </div>
+
+            <div class="process-layout">
+              <ol class="process-cards" data-process-cards>
+                <li class="process-card" data-process-card data-active="true">
+                  <div class="process-card__head">
+                    <span class="process-card__num">01</span>
+                    <span class="process-card__weeks">Week 1</span>
+                  </div>
+                  <h3>Consultation and brief</h3>
+                  <p class="process-card__detail">
+                    Site visit, measurements, lifestyle mapping, and scope alignment.
+                  </p>
+                </li>
+                <li class="process-card" data-process-card data-active="false">
+                  <div class="process-card__head">
+                    <span class="process-card__num">02</span>
+                    <span class="process-card__weeks">Weeks 2 to 4</span>
+                  </div>
+                  <h3>Layout and 3D design</h3>
+                  <p class="process-card__detail">
+                    Furniture zoning, circulation planning, lighting layouts, and 3D views.
+                  </p>
+                </li>
+                <li class="process-card" data-process-card data-active="false">
+                  <div class="process-card__head">
+                    <span class="process-card__num">03</span>
+                    <span class="process-card__weeks">Weeks 5 to 6</span>
+                  </div>
+                  <h3>Approvals and materials</h3>
+                  <p class="process-card__detail">
+                    Final working drawings, veneer and laminate samples, stone selection, and BOQ
+                    sign-off.
+                  </p>
+                </li>
+                <li class="process-card" data-process-card data-active="false">
+                  <div class="process-card__head">
+                    <span class="process-card__num">04</span>
+                    <span class="process-card__weeks">Weeks 7 to 12</span>
+                  </div>
+                  <h3>Civil and carpentry</h3>
+                  <p class="process-card__detail">
+                    Electrical, plumbing, false ceiling, flooring, and custom woodwork on site.
+                  </p>
+                </li>
+                <li class="process-card" data-process-card data-active="false">
+                  <div class="process-card__head">
+                    <span class="process-card__num">05</span>
+                    <span class="process-card__weeks">Weeks 13 to 15</span>
+                  </div>
+                  <h3>Finishing and styling</h3>
+                  <p class="process-card__detail">
+                    Paint, polish, lighting fixtures, soft furnishings, and snag-list checks.
+                  </p>
+                </li>
+                <li class="process-card" data-process-card data-active="false">
+                  <div class="process-card__head">
+                    <span class="process-card__num">06</span>
+                    <span class="process-card__weeks">Week 16</span>
+                  </div>
+                  <h3>Handover</h3>
+                  <p class="process-card__detail">
+                    Final walkthrough, cleaning, and move-in readiness.
+                  </p>
+                </li>
+              </ol>
+
+              <div class="timelapse-panel">
+                <div class="timelapse-arch-wrap" data-timelapse-arch-wrap>
+                  <div class="timelapse-arch" data-timelapse-arch>
+                    <img
+                      class="timelapse-layer"
+                      data-timelapse-layer="0"
+                      data-active="true"
+                      src="/img/build-1-shell-941.webp"
+                      srcset="/img/build-1-shell-640.webp 640w, /img/build-1-shell-941.webp 941w"
+                      sizes="(min-width: 1024px) 38svh, 52vw"
+                      width="941"
+                      height="1671"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Bare concrete apartment shell before plastering and partitions (Concept render)"
+                    />
+                    <img
+                      class="timelapse-layer"
+                      data-timelapse-layer="1"
+                      data-active="false"
+                      src="/img/build-2-plaster-941.webp"
+                      srcset="/img/build-2-plaster-640.webp 640w, /img/build-2-plaster-941.webp 941w"
+                      sizes="(min-width: 1024px) 38svh, 52vw"
+                      width="941"
+                      height="1671"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Smooth POP wall plaster with concealed vertical electrical conduits and switch boxes (Concept render)"
+                    />
+                    <img
+                      class="timelapse-layer"
+                      data-timelapse-layer="2"
+                      data-active="false"
+                      src="/img/build-3-carpentry-941.webp"
+                      srcset="/img/build-3-carpentry-640.webp 640w, /img/build-3-carpentry-941.webp 941w"
+                      sizes="(min-width: 1024px) 38svh, 52vw"
+                      width="941"
+                      height="1671"
+                      loading="lazy"
+                      decoding="async"
+                      alt="False ceiling steel grid and fluted timber wall panelling installed with floor protection (Concept render)"
+                    />
+                    <img
+                      class="timelapse-layer"
+                      data-timelapse-layer="3"
+                      data-active="false"
+                      src="/img/finish-camel-941.webp"
+                      srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
+                      sizes="(min-width: 1024px) 38svh, 52vw"
+                      width="941"
+                      height="1672"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Completed warm contemporary Mumbai living room with concealed cove lighting and camel sofa (Concept render)"
+                    />
+
+                    <div class="timelapse-beam" data-timelapse-beam aria-hidden="true"></div>
+                    <div class="timelapse-dots" data-timelapse-dots></div>
+                    <span class="timelapse-tag">Concept render</span>
+                  </div>
+                </div>
+
+                <div class="timelapse-ruler" data-timelapse-ruler aria-hidden="true">
+                  <div class="timelapse-ruler__track">
+                    <span class="timelapse-ruler__rail">
+                      <span class="timelapse-ruler__slider">
+                        <span class="timelapse-ruler__marker"></span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="timelapse-ruler__ticks">
+                    <span>W1</span>
+                    <span>W4</span>
+                    <span>W8</span>
+                    <span>W12</span>
+                    <span>W16</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reduced motion & landscape stacked fallback (no sticky pinning) -->
+        <div class="container process-reduced-stack">
           <div class="section__header">
-            <h2 id="process-heading">From first brief to handover</h2>
+            <h2 class="process-reduced-title">From first brief to handover</h2>
             <p class="section__lead">
               One Mumbai studio team manages design drawings, material sign-offs, site execution,
-              and finishing.
+              and finishing across 16 weeks.
             </p>
           </div>
 
-          <ol class="process-list">
-            <li class="process-step">
-              <div class="process-step__head">
-                <span class="process-step__num">01</span>
-                <span class="process-step__weeks">Week 1</span>
+          <div class="process-reduced-grid">
+            <article class="process-stage-block">
+              <div class="timelapse-arch timelapse-arch--static">
+                <img
+                  class="timelapse-layer"
+                  data-active="true"
+                  src="/img/build-1-shell-941.webp"
+                  srcset="/img/build-1-shell-640.webp 640w, /img/build-1-shell-941.webp 941w"
+                  sizes="(min-width: 1024px) 22rem, 85vw"
+                  width="941"
+                  height="1671"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Bare concrete apartment shell before plastering and partitions (Concept render)"
+                />
+                <span class="timelapse-tag">Concept render</span>
               </div>
-              <h3>Consultation and brief</h3>
-              <p class="process-step__detail">
-                Site visit, measurements, lifestyle mapping, and scope alignment.
-              </p>
-            </li>
+              <div class="process-stage-block__steps">
+                <p class="process-stage-block__tag">Stage 1 · Bare shell · Weeks 1 to 4</p>
+                <div class="process-card process-card--static">
+                  <div class="process-card__head">
+                    <span class="process-card__num">01</span>
+                    <span class="process-card__weeks">Week 1</span>
+                  </div>
+                  <h3>Consultation and brief</h3>
+                  <p class="process-card__detail">
+                    Site visit, measurements, lifestyle mapping, and scope alignment.
+                  </p>
+                </div>
+                <div class="process-card process-card--static">
+                  <div class="process-card__head">
+                    <span class="process-card__num">02</span>
+                    <span class="process-card__weeks">Weeks 2 to 4</span>
+                  </div>
+                  <h3>Layout and 3D design</h3>
+                  <p class="process-card__detail">
+                    Furniture zoning, circulation planning, lighting layouts, and 3D views.
+                  </p>
+                </div>
+              </div>
+            </article>
 
-            <li class="process-step">
-              <div class="process-step__head">
-                <span class="process-step__num">02</span>
-                <span class="process-step__weeks">Weeks 2 to 4</span>
+            <article class="process-stage-block">
+              <div class="timelapse-arch timelapse-arch--static">
+                <img
+                  class="timelapse-layer"
+                  data-active="true"
+                  src="/img/build-2-plaster-941.webp"
+                  srcset="/img/build-2-plaster-640.webp 640w, /img/build-2-plaster-941.webp 941w"
+                  sizes="(min-width: 1024px) 22rem, 85vw"
+                  width="941"
+                  height="1671"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Smooth POP wall plaster with concealed vertical electrical conduits and switch boxes (Concept render)"
+                />
+                <span
+                  class="timelapse-static-callout"
+                  style="left: 20%; top: 50%"
+                  data-align="right"
+                >
+                  Conduits and switch boxes
+                </span>
+                <span class="timelapse-tag">Concept render</span>
               </div>
-              <h3>Layout and 3D design</h3>
-              <p class="process-step__detail">
-                Furniture zoning, circulation planning, lighting layouts, and 3D views.
-              </p>
-            </li>
+              <div class="process-stage-block__steps">
+                <p class="process-stage-block__tag">Stage 2 · Plaster &amp; wiring · Weeks 5 to 6</p>
+                <div class="process-card process-card--static">
+                  <div class="process-card__head">
+                    <span class="process-card__num">03</span>
+                    <span class="process-card__weeks">Weeks 5 to 6</span>
+                  </div>
+                  <h3>Approvals and materials</h3>
+                  <p class="process-card__detail">
+                    Final working drawings, veneer and laminate samples, stone selection, and BOQ
+                    sign-off.
+                  </p>
+                </div>
+              </div>
+            </article>
 
-            <li class="process-step">
-              <div class="process-step__head">
-                <span class="process-step__num">03</span>
-                <span class="process-step__weeks">Weeks 5 to 6</span>
+            <article class="process-stage-block">
+              <div class="timelapse-arch timelapse-arch--static">
+                <img
+                  class="timelapse-layer"
+                  data-active="true"
+                  src="/img/build-3-carpentry-941.webp"
+                  srcset="/img/build-3-carpentry-640.webp 640w, /img/build-3-carpentry-941.webp 941w"
+                  sizes="(min-width: 1024px) 22rem, 85vw"
+                  width="941"
+                  height="1671"
+                  loading="lazy"
+                  decoding="async"
+                  alt="False ceiling steel grid and fluted timber wall panelling installed with floor protection (Concept render)"
+                />
+                <span class="timelapse-static-callout" style="left: 42%; top: 18%">
+                  Ceiling framework
+                </span>
+                <span
+                  class="timelapse-static-callout"
+                  style="left: 78%; top: 42%"
+                  data-align="left"
+                >
+                  Timber slat frame
+                </span>
+                <span class="timelapse-tag">Concept render</span>
               </div>
-              <h3>Approvals and materials</h3>
-              <p class="process-step__detail">
-                Final working drawings, veneer and laminate samples, stone selection, and BOQ
-                sign-off.
-              </p>
-            </li>
+              <div class="process-stage-block__steps">
+                <p class="process-stage-block__tag">Stage 3 · Carpentry &amp; grid · Weeks 7 to 15</p>
+                <div class="process-card process-card--static">
+                  <div class="process-card__head">
+                    <span class="process-card__num">04</span>
+                    <span class="process-card__weeks">Weeks 7 to 12</span>
+                  </div>
+                  <h3>Civil and carpentry</h3>
+                  <p class="process-card__detail">
+                    Electrical, plumbing, false ceiling, flooring, and custom woodwork on site.
+                  </p>
+                </div>
+                <div class="process-card process-card--static">
+                  <div class="process-card__head">
+                    <span class="process-card__num">05</span>
+                    <span class="process-card__weeks">Weeks 13 to 15</span>
+                  </div>
+                  <h3>Finishing and styling</h3>
+                  <p class="process-card__detail">
+                    Paint, polish, lighting fixtures, soft furnishings, and snag-list checks.
+                  </p>
+                </div>
+              </div>
+            </article>
 
-            <li class="process-step">
-              <div class="process-step__head">
-                <span class="process-step__num">04</span>
-                <span class="process-step__weeks">Weeks 7 to 12</span>
+            <article class="process-stage-block">
+              <div class="timelapse-arch timelapse-arch--static">
+                <img
+                  class="timelapse-layer"
+                  data-active="true"
+                  src="/img/finish-camel-941.webp"
+                  srcset="/img/finish-camel-640.webp 640w, /img/finish-camel-941.webp 941w"
+                  sizes="(min-width: 1024px) 22rem, 85vw"
+                  width="941"
+                  height="1672"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Completed warm contemporary Mumbai living room with concealed cove lighting and camel sofa (Concept render)"
+                />
+                <span
+                  class="timelapse-static-callout"
+                  style="left: 68%; top: 29%"
+                  data-align="left"
+                >
+                  Concealed cove lighting
+                </span>
+                <span class="timelapse-tag">Concept render</span>
               </div>
-              <h3>Civil and carpentry</h3>
-              <p class="process-step__detail">
-                Electrical, plumbing, false ceiling, flooring, and custom woodwork on site.
-              </p>
-            </li>
-
-            <li class="process-step">
-              <div class="process-step__head">
-                <span class="process-step__num">05</span>
-                <span class="process-step__weeks">Weeks 13 to 15</span>
+              <div class="process-stage-block__steps">
+                <p class="process-stage-block__tag">Stage 4 · Finished room · Week 16</p>
+                <div class="process-card process-card--static">
+                  <div class="process-card__head">
+                    <span class="process-card__num">06</span>
+                    <span class="process-card__weeks">Week 16</span>
+                  </div>
+                  <h3>Handover</h3>
+                  <p class="process-card__detail">
+                    Final walkthrough, cleaning, and move-in readiness.
+                  </p>
+                </div>
               </div>
-              <h3>Finishing and styling</h3>
-              <p class="process-step__detail">
-                Paint, polish, lighting fixtures, soft furnishings, and snag-list checks.
-              </p>
-            </li>
-
-            <li class="process-step">
-              <div class="process-step__head">
-                <span class="process-step__num">06</span>
-                <span class="process-step__weeks">Week 16</span>
-              </div>
-              <h3>Handover</h3>
-              <p class="process-step__detail">
-                Final walkthrough, cleaning, and move-in readiness.
-              </p>
-            </li>
-          </ol>
+            </article>
+          </div>
         </div>
       </section>
     </main>

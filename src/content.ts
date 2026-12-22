@@ -28,11 +28,35 @@ export interface PlannerHomePlan {
   needAdvice: Record<PrimaryNeed, readonly [string, string, string]>;
 }
 
+export type BuildStageId = 'shell' | 'plaster' | 'carpentry' | 'finished';
+
 export interface ProcessStepItem {
   number: string;
   title: string;
   duration: string;
+  weekStart: number;
+  weekEnd: number;
+  stageIndex: number;
   detail: string;
+}
+
+export interface BuildCalloutItem {
+  id: string;
+  label: string;
+  xPct: number;
+  yPct: number;
+}
+
+export interface BuildStageItem {
+  id: BuildStageId;
+  label: string;
+  img941: string;
+  img640: string;
+  width: number;
+  height: number;
+  alt: string;
+  stepRangeText: string;
+  callouts: readonly BuildCalloutItem[];
 }
 
 export interface FinishSwatchItem {
@@ -171,7 +195,10 @@ export interface StudioContent {
   process: {
     heading: string;
     intro: string;
+    totalWeeks: number;
+    weekCounterTemplate: string;
     steps: readonly ProcessStepItem[];
+    stages: readonly BuildStageItem[];
   };
   navigation: {
     skipToContent: string;
@@ -618,42 +645,135 @@ export const content: StudioContent = {
     heading: 'From first brief to handover',
     intro:
       'One Mumbai studio team manages design drawings, material sign-offs, site execution, and finishing.',
+    totalWeeks: 16,
+    weekCounterTemplate: 'Week {week} of 16',
     steps: [
       {
         number: '01',
         title: 'Consultation and brief',
         duration: 'Week 1',
+        weekStart: 1,
+        weekEnd: 1,
+        stageIndex: 0,
         detail: 'Site visit, measurements, lifestyle mapping, and scope alignment.',
       },
       {
         number: '02',
         title: 'Layout and 3D design',
         duration: 'Weeks 2 to 4',
+        weekStart: 2,
+        weekEnd: 4,
+        stageIndex: 0,
         detail: 'Furniture zoning, circulation planning, lighting layouts, and 3D views.',
       },
       {
         number: '03',
         title: 'Approvals and materials',
         duration: 'Weeks 5 to 6',
+        weekStart: 5,
+        weekEnd: 6,
+        stageIndex: 1,
         detail: 'Final working drawings, veneer and laminate samples, stone selection, and BOQ sign-off.',
       },
       {
         number: '04',
         title: 'Civil and carpentry',
         duration: 'Weeks 7 to 12',
+        weekStart: 7,
+        weekEnd: 12,
+        stageIndex: 2,
         detail: 'Electrical, plumbing, false ceiling, flooring, and custom woodwork on site.',
       },
       {
         number: '05',
         title: 'Finishing and styling',
         duration: 'Weeks 13 to 15',
+        weekStart: 13,
+        weekEnd: 15,
+        stageIndex: 2,
         detail: 'Paint, polish, lighting fixtures, soft furnishings, and snag-list checks.',
       },
       {
         number: '06',
         title: 'Handover',
         duration: 'Week 16',
+        weekStart: 16,
+        weekEnd: 16,
+        stageIndex: 3,
         detail: 'Final walkthrough, cleaning, and move-in readiness.',
+      },
+    ],
+    stages: [
+      {
+        id: 'shell',
+        label: 'Bare shell',
+        img941: '/img/build-1-shell-941.webp',
+        img640: '/img/build-1-shell-640.webp',
+        width: 941,
+        height: 1671,
+        alt: 'Bare concrete apartment shell before plastering and partitions (Concept render)',
+        stepRangeText: 'Weeks 1 to 4',
+        callouts: [],
+      },
+      {
+        id: 'plaster',
+        label: 'Plaster & wiring',
+        img941: '/img/build-2-plaster-941.webp',
+        img640: '/img/build-2-plaster-640.webp',
+        width: 941,
+        height: 1671,
+        alt: 'Smooth POP wall plaster with concealed vertical electrical conduits and switch boxes (Concept render)',
+        stepRangeText: 'Weeks 5 to 6',
+        callouts: [
+          {
+            id: 'conduits',
+            label: 'Conduits and switch boxes',
+            xPct: 20,
+            yPct: 50,
+          },
+        ],
+      },
+      {
+        id: 'carpentry',
+        label: 'Carpentry & grid',
+        img941: '/img/build-3-carpentry-941.webp',
+        img640: '/img/build-3-carpentry-640.webp',
+        width: 941,
+        height: 1671,
+        alt: 'False ceiling steel grid and fluted timber wall panelling installed with floor protection (Concept render)',
+        stepRangeText: 'Weeks 7 to 15',
+        callouts: [
+          {
+            id: 'ceiling-grid',
+            label: 'Ceiling framework',
+            xPct: 42,
+            yPct: 18,
+          },
+          {
+            id: 'timber-slats',
+            label: 'Timber slat frame',
+            xPct: 78,
+            yPct: 42,
+          },
+        ],
+      },
+      {
+        id: 'finished',
+        label: 'Finished room',
+        img941: '/img/finish-camel-941.webp',
+        img640: '/img/finish-camel-640.webp',
+        width: 941,
+        height: 1672,
+        alt: 'Completed warm contemporary Mumbai living room with concealed cove lighting and camel sofa (Concept render)',
+        stepRangeText: 'Week 16',
+        callouts: [
+          {
+            id: 'cove-light',
+            label: 'Concealed cove lighting',
+            xPct: 68,
+            yPct: 29,
+          },
+        ],
       },
     ],
   },
