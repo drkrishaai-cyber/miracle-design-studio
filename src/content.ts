@@ -182,6 +182,7 @@ export interface StudioContent {
   finishes: {
     heading: string;
     intro: string;
+    chipHint: string;
     imageWidth: number;
     imageHeight: number;
     lightSwitchLabel: string;
@@ -197,6 +198,7 @@ export interface StudioContent {
     intro: string;
     totalWeeks: number;
     weekCounterTemplate: string;
+    skipToFinishedLabel: string;
     steps: readonly ProcessStepItem[];
     stages: readonly BuildStageItem[];
   };
@@ -495,6 +497,7 @@ export const content: StudioContent = {
     heading: 'Redress the room',
     intro:
       'Step through four calm material palettes on the same Mumbai living room — tap any finish or material chip.',
+    chipHint: 'Tap a material',
     imageWidth: 941,
     imageHeight: 1672,
     lightSwitchLabel: 'Time of day',
@@ -647,6 +650,7 @@ export const content: StudioContent = {
       'One Mumbai studio team manages design drawings, material sign-offs, site execution, and finishing.',
     totalWeeks: 16,
     weekCounterTemplate: 'Week {week} of 16',
+    skipToFinishedLabel: 'Skip to finished',
     steps: [
       {
         number: '01',

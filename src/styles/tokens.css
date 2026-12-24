@@ -18,6 +18,8 @@
   --color-cocoa-accent: #d3ae78;
   --color-text: #2a2420;
   --color-text-muted: #5e534a;
+  --color-cta-bg: #8a6a3f;
+  --color-cta-text: #ffffff;
   --color-accent: var(--palette-accent, #8a6a3f);
   --color-accent-text: var(--palette-accent-ink, #6e522d);
   --color-accent-contrast: #1b1613;
@@ -50,7 +52,7 @@
   --measure: 65ch;
   --container-max: 1280px;
   --gutter: clamp(1.125rem, 3.5vw, 2.75rem);
-  --section-space: clamp(5rem, 10vw, 9rem);
+  --section-space: clamp(3rem, 6vw, 5.5rem);
   --header-height: 4.5rem;
   --mobile-bar-height: 4.25rem;
 
@@ -76,6 +78,8 @@
     --color-sand: #44372d;
     --color-text: #f1e8da;
     --color-text-muted: #c6b9a8;
+    --color-cta-bg: #d3ae78;
+    --color-cta-text: #1b1613;
     --color-accent: var(--palette-accent, #d3ae78);
     --color-accent-text: var(--palette-accent, #d3ae78);
     --color-accent-contrast: #1b1613;
@@ -95,6 +99,8 @@
   --color-sand: #44372d;
   --color-text: #f1e8da;
   --color-text-muted: #c6b9a8;
+  --color-cta-bg: #d3ae78;
+  --color-cta-text: #1b1613;
   --color-accent: var(--palette-accent, #d3ae78);
   --color-accent-text: var(--palette-accent, #d3ae78);
   --color-accent-contrast: #1b1613;

@@ -609,6 +609,7 @@
 
             <div class="redress-center">
               <div class="redress-arch-stage">
+                <p class="redress-hint" data-redress-hint>Tap a material</p>
                 <div class="finish-frame" data-finish-frame>
                   <img
                     class="finish-layer"
@@ -738,75 +739,138 @@
                 </p>
               </div>
               <div class="timelapse-status">
-                <p class="timelapse-counter" aria-live="polite">
+                <p class="timelapse-counter" data-timelapse-counter tabindex="-1" aria-live="polite">
                   Week <span data-timelapse-week>1</span> of 16
                 </p>
                 <span class="timelapse-stage-pill" data-timelapse-stage-label>Bare shell</span>
+                <a class="process-skip-link" href="#process-end" data-process-skip>
+                  Skip to finished
+                </a>
               </div>
             </div>
 
             <div class="process-layout">
               <ol class="process-cards" data-process-cards>
-                <li class="process-card" data-process-card data-active="true">
-                  <div class="process-card__head">
+                <li
+                  class="process-card"
+                  data-process-card
+                  data-step-index="0"
+                  data-active="true"
+                  aria-current="step"
+                >
+                  <button
+                    type="button"
+                    class="process-card__btn"
+                    data-process-step-btn="0"
+                    aria-expanded="true"
+                  >
                     <span class="process-card__num">01</span>
+                    <span class="process-card__title">Consultation and brief</span>
                     <span class="process-card__weeks">Week 1</span>
+                  </button>
+                  <div class="process-card__detail-wrap">
+                    <div class="process-card__detail-inner">
+                      <p class="process-card__detail">
+                        Site visit, measurements, lifestyle mapping, and scope alignment.
+                      </p>
+                    </div>
                   </div>
-                  <h3>Consultation and brief</h3>
-                  <p class="process-card__detail">
-                    Site visit, measurements, lifestyle mapping, and scope alignment.
-                  </p>
                 </li>
-                <li class="process-card" data-process-card data-active="false">
-                  <div class="process-card__head">
+                <li class="process-card" data-process-card data-step-index="1" data-active="false">
+                  <button
+                    type="button"
+                    class="process-card__btn"
+                    data-process-step-btn="1"
+                    aria-expanded="false"
+                  >
                     <span class="process-card__num">02</span>
+                    <span class="process-card__title">Layout and 3D design</span>
                     <span class="process-card__weeks">Weeks 2 to 4</span>
+                  </button>
+                  <div class="process-card__detail-wrap">
+                    <div class="process-card__detail-inner">
+                      <p class="process-card__detail">
+                        Furniture zoning, circulation planning, lighting layouts, and 3D views.
+                      </p>
+                    </div>
                   </div>
-                  <h3>Layout and 3D design</h3>
-                  <p class="process-card__detail">
-                    Furniture zoning, circulation planning, lighting layouts, and 3D views.
-                  </p>
                 </li>
-                <li class="process-card" data-process-card data-active="false">
-                  <div class="process-card__head">
+                <li class="process-card" data-process-card data-step-index="2" data-active="false">
+                  <button
+                    type="button"
+                    class="process-card__btn"
+                    data-process-step-btn="2"
+                    aria-expanded="false"
+                  >
                     <span class="process-card__num">03</span>
+                    <span class="process-card__title">Approvals and materials</span>
                     <span class="process-card__weeks">Weeks 5 to 6</span>
+                  </button>
+                  <div class="process-card__detail-wrap">
+                    <div class="process-card__detail-inner">
+                      <p class="process-card__detail">
+                        Final working drawings, veneer and laminate samples, stone selection, and
+                        BOQ sign-off.
+                      </p>
+                    </div>
                   </div>
-                  <h3>Approvals and materials</h3>
-                  <p class="process-card__detail">
-                    Final working drawings, veneer and laminate samples, stone selection, and BOQ
-                    sign-off.
-                  </p>
                 </li>
-                <li class="process-card" data-process-card data-active="false">
-                  <div class="process-card__head">
+                <li class="process-card" data-process-card data-step-index="3" data-active="false">
+                  <button
+                    type="button"
+                    class="process-card__btn"
+                    data-process-step-btn="3"
+                    aria-expanded="false"
+                  >
                     <span class="process-card__num">04</span>
+                    <span class="process-card__title">Civil and carpentry</span>
                     <span class="process-card__weeks">Weeks 7 to 12</span>
+                  </button>
+                  <div class="process-card__detail-wrap">
+                    <div class="process-card__detail-inner">
+                      <p class="process-card__detail">
+                        Electrical, plumbing, false ceiling, flooring, and custom woodwork on site.
+                      </p>
+                    </div>
                   </div>
-                  <h3>Civil and carpentry</h3>
-                  <p class="process-card__detail">
-                    Electrical, plumbing, false ceiling, flooring, and custom woodwork on site.
-                  </p>
                 </li>
-                <li class="process-card" data-process-card data-active="false">
-                  <div class="process-card__head">
+                <li class="process-card" data-process-card data-step-index="4" data-active="false">
+                  <button
+                    type="button"
+                    class="process-card__btn"
+                    data-process-step-btn="4"
+                    aria-expanded="false"
+                  >
                     <span class="process-card__num">05</span>
+                    <span class="process-card__title">Finishing and styling</span>
                     <span class="process-card__weeks">Weeks 13 to 15</span>
+                  </button>
+                  <div class="process-card__detail-wrap">
+                    <div class="process-card__detail-inner">
+                      <p class="process-card__detail">
+                        Paint, polish, lighting fixtures, soft furnishings, and snag-list checks.
+                      </p>
+                    </div>
                   </div>
-                  <h3>Finishing and styling</h3>
-                  <p class="process-card__detail">
-                    Paint, polish, lighting fixtures, soft furnishings, and snag-list checks.
-                  </p>
                 </li>
-                <li class="process-card" data-process-card data-active="false">
-                  <div class="process-card__head">
+                <li class="process-card" data-process-card data-step-index="5" data-active="false">
+                  <button
+                    type="button"
+                    class="process-card__btn"
+                    data-process-step-btn="5"
+                    aria-expanded="false"
+                  >
                     <span class="process-card__num">06</span>
+                    <span class="process-card__title">Handover</span>
                     <span class="process-card__weeks">Week 16</span>
+                  </button>
+                  <div class="process-card__detail-wrap">
+                    <div class="process-card__detail-inner">
+                      <p class="process-card__detail">
+                        Final walkthrough, cleaning, and move-in readiness.
+                      </p>
+                    </div>
                   </div>
-                  <h3>Handover</h3>
-                  <p class="process-card__detail">
-                    Final walkthrough, cleaning, and move-in readiness.
-                  </p>
                 </li>
               </ol>
 
@@ -1074,6 +1138,9 @@
             </article>
           </div>
         </div>
+        <span id="process-end" class="sr-only" tabindex="-1" data-process-end>
+          Finished handover stage
+        </span>
       </section>
     </main>
 

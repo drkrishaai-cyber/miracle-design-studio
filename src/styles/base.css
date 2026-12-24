@@ -184,8 +184,8 @@ button {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  background-color: var(--color-accent);
-  color: var(--color-accent-contrast);
+  background-color: var(--color-cta-bg);
+  color: var(--color-cta-text);
   border-radius: var(--radius-control);
   font-weight: 600;
   text-decoration: none;
@@ -228,9 +228,9 @@ button {
 }
 
 .btn--primary {
-  background-color: var(--color-accent);
+  background-color: var(--color-cta-bg);
   border-color: rgba(42, 36, 32, 0.22);
-  color: var(--color-accent-contrast);
+  color: var(--color-cta-text);
 }
 
 .btn--secondary {

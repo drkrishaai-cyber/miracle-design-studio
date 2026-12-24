@@ -8,6 +8,11 @@ function stageSrc(stage: BuildStageItem): string {
 export function initProcessTimelapse(): void {
   const section = document.querySelector<HTMLElement>('[data-process-section]');
   const cardNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-process-card]'));
+  const stepButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-process-step-btn]'),
+  );
+  const skipLink = document.querySelector<HTMLAnchorElement>('[data-process-skip]');
+  const stackBlocks = Array.from(document.querySelectorAll<HTMLElement>('.process-stage-block'));
   const archWrap = document.querySelector<HTMLElement>('[data-timelapse-arch-wrap]');
   const archEl = document.querySelector<HTMLElement>('[data-timelapse-arch]');
   const stageImgs = Array.from(document.querySelectorAll<HTMLImageElement>('[data-timelapse-layer]'));
@@ -50,6 +55,9 @@ export function initProcessTimelapse(): void {
           btn.setAttribute('data-align', 'left');
         } else if (callout.xPct < 32) {
           btn.setAttribute('data-align', 'right');
+        }
+        if (callout.yPct < 28) {
+          btn.setAttribute('data-vpos', 'below');
         }
 
         const core = document.createElement('span');
@@ -231,21 +239,94 @@ export function initProcessTimelapse(): void {
     });
   }
 
+  const STEP_SCROLL_FRACTIONS = [0.04, 0.22, 0.4, 0.6, 0.8, 0.98];
+
   function resolveStepAndWeek(progress: number): { stepIdx: number; week: number } {
     let stepIdx = 0;
     if (progress >= 0.9) stepIdx = 5;
-    else if (progress >= 0.74) stepIdx = 4;
-    else if (progress >= 0.48) stepIdx = 3;
-    else if (progress >= 0.32) stepIdx = 2;
-    else if (progress >= 0.14) stepIdx = 1;
+    else if (progress >= 0.72) stepIdx = 4;
+    else if (progress >= 0.52) stepIdx = 3;
+    else if (progress >= 0.34) stepIdx = 2;
+    else if (progress >= 0.16) stepIdx = 1;
 
     const week = Math.max(1, Math.min(16, Math.round(1 + progress * 15)));
     return { stepIdx, week };
   }
 
+  function applyActiveStep(stepIdx: number): void {
+    cardNodes.forEach((card, idx) => {
+      const isActive = idx === stepIdx;
+      card.setAttribute('data-active', String(isActive));
+      if (isActive) {
+        card.setAttribute('aria-current', 'step');
+      } else {
+        card.removeAttribute('aria-current');
+      }
+    });
+    stepButtons.forEach((btn, idx) => {
+      const isActive = idx === stepIdx;
+      const isFocused = document.activeElement === btn;
+      btn.setAttribute('aria-expanded', String(isActive || isFocused));
+    });
+  }
+
+  function isStackedLayout(): boolean {
+    return (
+      isReducedMotion() ||
+      window.matchMedia('(max-height: 500px) and (orientation: landscape)').matches
+    );
+  }
+
+  function scrollToFraction(frac: number): void {
+    const rect = section!.getBoundingClientRect();
+    const scrollable = rect.height - window.innerHeight;
+    if (scrollable <= 1) return;
+    const rectTop = rect.top + window.scrollY;
+    const targetY = Math.round(rectTop + scrollable * Math.max(0, Math.min(1, frac)));
+    window.scrollTo({ top: targetY, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  stepButtons.forEach((btn, idx) => {
+    btn.addEventListener('focus', () => {
+      btn.setAttribute('aria-expanded', 'true');
+    });
+
+    btn.addEventListener('blur', () => {
+      btn.setAttribute('aria-expanded', String(idx === currentStepIdx));
+    });
+
+    btn.addEventListener('click', () => {
+      if (isStackedLayout()) {
+        const stIdx = steps[idx]?.stageIndex ?? 0;
+        const block = stackBlocks[stIdx];
+        block?.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
+      const frac = STEP_SCROLL_FRACTIONS[idx] ?? 0;
+      scrollToFraction(frac);
+    });
+  });
+
+  skipLink?.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    if (isStackedLayout()) {
+      const lastBlock = stackBlocks[stackBlocks.length - 1];
+      if (lastBlock) {
+        lastBlock.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        const focusTarget = lastBlock.querySelector<HTMLElement>('h3') ?? lastBlock;
+        focusTarget.setAttribute('tabindex', '-1');
+        focusTarget.focus({ preventScroll: true });
+      }
+      return;
+    }
+    scrollToFraction(1);
+    const finalStepBtn = stepButtons[stepButtons.length - 1];
+    finalStepBtn?.focus({ preventScroll: true });
+  });
+
   function updateFromScroll(): void {
     rafPending = false;
-    if (isReducedMotion() || window.matchMedia('(max-height: 500px) and (orientation: landscape)').matches) {
+    if (isStackedLayout()) {
       return;
     }
 
@@ -258,9 +339,7 @@ export function initProcessTimelapse(): void {
 
     if (stepIdx !== currentStepIdx) {
       currentStepIdx = stepIdx;
-      cardNodes.forEach((card, idx) => {
-        card.setAttribute('data-active', String(idx === stepIdx));
-      });
+      applyActiveStep(stepIdx);
     }
 
     if (week !== currentWeek) {
@@ -388,6 +467,7 @@ export function initProcessTimelapse(): void {
     }
   });
 
+  applyActiveStep(0);
   syncDotsForStage(0);
   updateFromScroll();
 }

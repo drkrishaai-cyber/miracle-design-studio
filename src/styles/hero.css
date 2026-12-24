@@ -3,7 +3,7 @@
 .hero-stage {
   position: relative;
   width: 100%;
-  min-height: 350svh;
+  min-height: 250svh;
   background-color: #1b1613;
 }
 
@@ -226,8 +226,8 @@
 }
 
 .hero-art__primary {
-  background-color: #8a6a3f;
-  color: #fffdf9;
+  background-color: var(--color-cta-bg);
+  color: var(--color-cta-text);
   text-shadow: none;
 }
 

@@ -124,6 +124,9 @@ try {
           if (btn.classList.contains('timelapse-dot') && btn.getAttribute('data-stage-visible') === 'false') {
             return;
           }
+          if (btn.hasAttribute('data-process-step-btn')) {
+            return;
+          }
           const beforeTheme = document.documentElement.getAttribute('data-theme');
           const beforePressed = btn.getAttribute('aria-pressed');
           const beforeChecked = btn.getAttribute('aria-checked');
@@ -328,10 +331,14 @@ try {
           sw.click();
           await sleep(600);
           const btnStyle = getComputedStyle(document.querySelector('#plan-my-flat .btn--primary'));
+          const trustStyle = getComputedStyle(document.querySelector('[data-trust-strip]'));
           const linkStyle = getComputedStyle(document.querySelector('.trust-item__link'));
           const sectionStyle = getComputedStyle(document.querySelector('[data-finish-section]'));
+          if (btnStyle.backgroundColor !== 'rgb(138, 106, 63)') {
+            contrastFailures.push({ id: sw.getAttribute('data-finish-id'), expectedBronze: 'rgb(138, 106, 63)', got: btnStyle.backgroundColor });
+          }
           const btnContrast = contrastRatio(parseRgb(btnStyle.color), parseRgb(btnStyle.backgroundColor));
-          const linkContrast = contrastRatio(parseRgb(linkStyle.color), [238, 230, 217]);
+          const linkContrast = contrastRatio(parseRgb(linkStyle.color), parseRgb(trustStyle.backgroundColor));
           const secContrast = contrastRatio(parseRgb(sectionStyle.color), parseRgb(sectionStyle.backgroundColor));
           if (btnContrast < 4.5 || linkContrast < 4.5 || secContrast < 4.5) {
             contrastFailures.push({ id: sw.getAttribute('data-finish-id'), btnContrast, linkContrast, secContrast });
@@ -395,6 +402,46 @@ try {
           }
           if (new Set(stagesSeen).size < 4) {
             procFailures.push('Process timelapse did not hit all 4 stages: ' + JSON.stringify(stagesSeen));
+          }
+
+          // Check inactive descriptions accessible to screen readers & focus expansion & step click & Skip to finished
+          window.scrollTo({ top: Math.round(rectTop), behavior: 'instant' });
+          await sleep(160);
+          const active0 = procSec.querySelector('[data-process-card][aria-current="step"]');
+          if (!active0 || active0.getAttribute('data-step-index') !== '0') {
+            procFailures.push('Initial aria-current="step" not on step 0');
+          }
+          const step4Btn = procSec.querySelector('[data-process-step-btn="3"]');
+          const step4Detail = step4Btn?.closest('.process-card')?.querySelector('.process-card__detail');
+          if (!step4Btn || !step4Detail) {
+            procFailures.push('Missing step 4 button or detail');
+          } else {
+            const detStyle = getComputedStyle(step4Detail);
+            if (detStyle.display === 'none' || detStyle.visibility === 'hidden') {
+              procFailures.push('Inactive step description hidden from screen readers');
+            }
+            step4Btn.focus();
+            if (step4Btn.getAttribute('aria-expanded') !== 'true') {
+              procFailures.push('Focusing inactive step row did not expand aria-expanded');
+            }
+            step4Btn.click();
+            await sleep(750);
+            const curActive = procSec.querySelector('[data-process-card][aria-current="step"]')?.getAttribute('data-step-index');
+            if (curActive !== '3') {
+              procFailures.push('Clicking step 4 did not scroll to step 4 (got ' + curActive + ')');
+            }
+          }
+          const skipBtn = procSec.querySelector('[data-process-skip]');
+          if (!skipBtn) {
+            procFailures.push('Missing Skip to finished link');
+          } else {
+            skipBtn.click();
+            await sleep(750);
+            const endWk = document.querySelector('[data-timelapse-week]')?.textContent?.trim();
+            const focusedStep = document.activeElement?.getAttribute('data-process-step-btn');
+            if (endWk !== '16' || focusedStep !== '5') {
+              procFailures.push('Skip to finished did not reach Week 16 + focus step 6 (wk=' + endWk + ', focus=' + focusedStep + ')');
+            }
           }
         }
 
