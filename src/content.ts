@@ -4,7 +4,7 @@ export const HERO_CROP_SCALE = 1;
 
 export type HomeType = '1BHK' | '2BHK' | '3BHK' | 'Villa';
 export type PrimaryNeed = 'Storage' | 'Work from home' | 'Pooja unit' | 'Entertaining';
-export type BudgetBand = 'Essential' | 'Signature' | 'Luxe';
+export type FinishLevel = 'Essential' | 'Signature' | 'Luxe';
 export type FinishId = 'camel' | 'ivory' | 'sage' | 'cocoa';
 export type MaterialId = 'sofa' | 'wall' | 'marble' | 'rug' | 'brass' | 'curtain';
 
@@ -14,13 +14,19 @@ export interface PlannerMeters {
   stoneAndMaterials: number;
 }
 
-export interface BudgetBandItem {
-  id: BudgetBand;
+export interface FinishLevelItem {
+  id: FinishLevel;
   promise: string;
   inclusions: readonly [string, string, string];
   meters: PlannerMeters;
   scope: string;
   typicalIncludes: string;
+}
+
+export interface PlannerStepMeta {
+  navLabel: string;
+  heading: string;
+  helper: string;
 }
 
 export interface PlannerHomePlan {
@@ -172,12 +178,13 @@ export interface StudioContent {
     intro: string;
     homeTypes: readonly HomeType[];
     needs: readonly PrimaryNeed[];
+    steps: readonly [PlannerStepMeta, PlannerStepMeta, PlannerStepMeta];
     titleTemplate: string;
     typicalTimeline: string;
     whatsappTemplate: string;
     byHome: Record<HomeType, PlannerHomePlan>;
     needZoneLabels: Record<PrimaryNeed, string>;
-    budgetBands: readonly BudgetBandItem[];
+    finishLevels: readonly FinishLevelItem[];
   };
   finishes: {
     heading: string;
@@ -332,13 +339,30 @@ export const content: StudioContent = {
   planner: {
     heading: 'Plan my flat',
     intro:
-      'Choose your home layout, primary need, and finish tier to prepare a clear brief for the studio.',
+      'Choose your home layout, primary need, and finish level to prepare a clear brief for the studio.',
     homeTypes: ['1BHK', '2BHK', '3BHK', 'Villa'],
     needs: ['Storage', 'Work from home', 'Pooja unit', 'Entertaining'],
+    steps: [
+      {
+        navLabel: 'Step 1 of 3: Your home',
+        heading: 'Your home',
+        helper: 'Pick the home layout we are planning around.',
+      },
+      {
+        navLabel: 'What matters most',
+        heading: 'What matters most',
+        helper: 'Choose the primary routine we should anchor first.',
+      },
+      {
+        navLabel: 'Finish level',
+        heading: 'Choose your level of finish',
+        helper: 'Each level goes deeper on joinery, lighting and materials.',
+      },
+    ],
     titleTemplate: 'Starting point for your {homeType}',
     typicalTimeline: 'Typical turnkey timeline: 16 weeks (Week 1 consultation to Week 16 handover).',
     whatsappTemplate:
-      'Hello Bhavisha and Paresh, I would like to discuss a {homeType} interior project in Mumbai focused on {primaryNeed} ({budgetBand} finish tier).',
+      'Hello Bhavisha and Paresh, I would like to discuss a {homeType} interior project in Mumbai focused on {primaryNeed} ({finishLevel} finish level).',
     needZoneLabels: {
       Storage: 'Wardrobe wall in Master Bedroom',
       'Work from home': 'Dedicated desk nook',
@@ -451,7 +475,7 @@ export const content: StudioContent = {
         },
       },
     },
-    budgetBands: [
+    finishLevels: [
       {
         id: 'Essential',
         promise: 'Clean, durable modular cabinetry with warm everyday lighting.',

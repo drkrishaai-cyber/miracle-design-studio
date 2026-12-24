@@ -1,7 +1,7 @@
 import {
   buildWhatsAppUrl,
   content,
-  type BudgetBand,
+  type FinishLevel,
   type HomeType,
   type PrimaryNeed,
 } from './content';
@@ -193,24 +193,86 @@ export function initPlanner(): void {
   const resultBox = document.querySelector<HTMLElement>('[data-planner-result]');
   const planSvg = document.querySelector<SVGSVGElement>('[data-plan-svg]');
   const planLegendLabel = document.querySelector<HTMLElement>('[data-plan-legend-label]');
-  const timelineStrip = document.querySelector<HTMLElement>('[data-planner-timeline]');
   const waButton = document.querySelector<HTMLAnchorElement>('[data-planner-whatsapp]');
+  const stepButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-planner-step-btn]'),
+  );
+  const stepPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-planner-step]'));
+  const backBtn = document.querySelector<HTMLButtonElement>('[data-planner-back]');
+  const nextBtn = document.querySelector<HTMLButtonElement>('[data-planner-next]');
+  const tierOptions = Array.from(document.querySelectorAll<HTMLElement>('[data-tier-option]'));
   const tierCards = Array.from(document.querySelectorAll<HTMLElement>('[data-tier-card]'));
+  const tierRadios = Array.from(
+    document.querySelectorAll<HTMLInputElement>('input[name="finishLevel"]'),
+  );
 
   if (!form || !resultBox || !waButton) return;
 
   let prevHomeType: HomeType | null = null;
+  let currentStep = 0;
+
+  function goToStep(nextStep: number, moveFocus: boolean): void {
+    const maxIdx = Math.max(0, stepPanels.length - 1);
+    currentStep = Math.max(0, Math.min(maxIdx, nextStep));
+
+    stepPanels.forEach((panel, idx) => {
+      panel.hidden = idx !== currentStep;
+    });
+
+    stepButtons.forEach((btn, idx) => {
+      const isCurrent = idx === currentStep;
+      btn.setAttribute('data-active', String(isCurrent));
+      if (isCurrent) {
+        btn.setAttribute('aria-current', 'step');
+      } else {
+        btn.removeAttribute('aria-current');
+      }
+    });
+
+    if (backBtn) {
+      backBtn.hidden = currentStep === 0;
+    }
+    if (nextBtn) {
+      nextBtn.hidden = currentStep === maxIdx;
+    }
+
+    if (moveFocus) {
+      const heading = stepPanels[currentStep]?.querySelector<HTMLElement>('[data-step-heading]');
+      heading?.focus({ preventScroll: true });
+    }
+  }
+
+  stepButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => goToStep(idx, true));
+  });
+
+  backBtn?.addEventListener('click', () => goToStep(currentStep - 1, true));
+  nextBtn?.addEventListener('click', () => goToStep(currentStep + 1, true));
+
+  tierRadios.forEach((radio) => {
+    const scrollCardIntoView = () => {
+      if (window.innerWidth >= 1024) return;
+      const optionEl = radio.closest<HTMLElement>('[data-tier-option]');
+      optionEl?.scrollIntoView({
+        behavior: isReducedMotion() ? 'auto' : 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    };
+    radio.addEventListener('focus', scrollCardIntoView);
+    radio.addEventListener('change', scrollCardIntoView);
+  });
 
   function readSelection(): {
     homeType: HomeType;
     primaryNeed: PrimaryNeed;
-    budgetBand: BudgetBand;
+    finishLevel: FinishLevel;
   } {
     const data = new FormData(form!);
     const homeType = (data.get('homeType') as HomeType) || '2BHK';
     const primaryNeed = (data.get('primaryNeed') as PrimaryNeed) || 'Storage';
-    const budgetBand = (data.get('budgetBand') as BudgetBand) || 'Signature';
-    return { homeType, primaryNeed, budgetBand };
+    const finishLevel = (data.get('finishLevel') as FinishLevel) || 'Signature';
+    return { homeType, primaryNeed, finishLevel };
   }
 
   function renderFloorPlan(homeType: HomeType, primaryNeed: PrimaryNeed, animateDraw: boolean): void {
@@ -258,7 +320,7 @@ export function initPlanner(): void {
         y: item.y,
         'text-anchor': 'middle',
         'dominant-baseline': 'middle',
-        'font-size': 15.5,
+        'font-size': 17.5,
       });
       t.textContent = item.text;
       labelsGroup.appendChild(t);
@@ -296,40 +358,20 @@ export function initPlanner(): void {
     }
   }
 
-  function syncTierCards(selectedBand: BudgetBand): void {
+  function syncTierCards(selectedLevel: FinishLevel): void {
     tierCards.forEach((card) => {
-      const bandId = card.getAttribute('data-tier-card') as BudgetBand | null;
-      const isSelected = bandId === selectedBand;
+      const levelId = card.getAttribute('data-tier-card') as FinishLevel | null;
+      const isSelected = levelId === selectedLevel;
       card.setAttribute('data-selected', String(isSelected));
     });
-  }
-
-  function renderTimelineStrip(): void {
-    if (!timelineStrip || timelineStrip.childElementCount > 0) return;
-    const items = content.process.steps.map((step) => {
-      const li = document.createElement('li');
-      li.className = 'planner-timeline-step';
-
-      const numEl = document.createElement('span');
-      numEl.className = 'planner-timeline-step__num';
-      numEl.textContent = step.number;
-
-      const titleEl = document.createElement('span');
-      titleEl.className = 'planner-timeline-step__title';
-      titleEl.textContent = step.title;
-
-      const weekEl = document.createElement('span');
-      weekEl.className = 'planner-timeline-step__week';
-      weekEl.textContent = step.duration;
-
-      li.append(numEl, titleEl, weekEl);
-      return li;
+    tierOptions.forEach((opt) => {
+      const levelId = opt.getAttribute('data-tier-option') as FinishLevel | null;
+      opt.setAttribute('data-selected', String(levelId === selectedLevel));
     });
-    timelineStrip.replaceChildren(...items);
   }
 
   function render(triggerReason: 'init' | 'change' = 'change'): void {
-    const { homeType, primaryNeed, budgetBand } = readSelection();
+    const { homeType, primaryNeed, finishLevel } = readSelection();
     const homeChanged = prevHomeType !== null && prevHomeType !== homeType;
     prevHomeType = homeType;
 
@@ -337,13 +379,12 @@ export function initPlanner(): void {
     const homePlan = content.planner.byHome[homeType];
     const title = content.planner.titleTemplate.replace('{homeType}', homeType);
     const suggestions = homePlan.needAdvice[primaryNeed];
-    const band =
-      content.planner.budgetBands.find((b) => b.id === budgetBand) ??
-      content.planner.budgetBands[0];
+    const level =
+      content.planner.finishLevels.find((b) => b.id === finishLevel) ??
+      content.planner.finishLevels[0];
 
     renderFloorPlan(homeType, primaryNeed, homeChanged || (triggerReason === 'init' && !reduced));
-    syncTierCards(budgetBand);
-    renderTimelineStrip();
+    syncTierCards(finishLevel);
 
     // Result heading with per-word mask slide-up
     const headingEl = document.createElement('h3');
@@ -378,17 +419,17 @@ export function initPlanner(): void {
       listEl.appendChild(li);
     });
 
-    const bandEl = document.createElement('p');
-    bandEl.className = 'planner-output__band';
-    bandEl.textContent = band.typicalIncludes;
+    const levelEl = document.createElement('p');
+    levelEl.className = 'planner-output__band';
+    levelEl.textContent = level.typicalIncludes;
 
-    resultBox!.replaceChildren(headingEl, summaryEl, listEl, bandEl);
+    resultBox!.replaceChildren(headingEl, summaryEl, listEl, levelEl);
 
-    // Short WhatsApp pre-fill: homeType, primaryNeed, budgetBand only (no long homeSummary)
+    // Short WhatsApp pre-fill: homeType, primaryNeed, finishLevel only
     const waText = content.planner.whatsappTemplate
       .replace('{homeType}', homeType)
       .replace('{primaryNeed}', primaryNeed)
-      .replace('{budgetBand}', budgetBand);
+      .replace('{finishLevel}', finishLevel);
     waButton!.href = buildWhatsAppUrl(waText);
   }
 
@@ -438,5 +479,6 @@ export function initPlanner(): void {
   });
 
   form.addEventListener('change', () => render('change'));
+  goToStep(0, false);
   render('init');
 }

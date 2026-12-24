@@ -127,6 +127,9 @@ try {
           if (btn.hasAttribute('data-process-step-btn')) {
             return;
           }
+          if (btn.hasAttribute('data-planner-step-btn') || btn.hasAttribute('data-planner-back') || btn.hasAttribute('data-planner-next')) {
+            return;
+          }
           const beforeTheme = document.documentElement.getAttribute('data-theme');
           const beforePressed = btn.getAttribute('aria-pressed');
           const beforeChecked = btn.getAttribute('aria-checked');
@@ -206,13 +209,29 @@ try {
           }
         }
 
-        // Verify Plan My Flat: all 16 home x need combinations, 4 distinct SVGs >= 11px labels, 3 budget cards, 6-step timeline
+        // Verify Plan My Flat: 3-step stepper navigation, 16 home x need combos, 4 distinct SVGs >= 11px labels, Finish level cards + <details>
         const homeIds = ['home-1bhk', 'home-2bhk', 'home-3bhk', 'home-villa'];
         const needIds = ['need-storage', 'need-wfh', 'need-pooja', 'need-entertaining'];
         const bulletSets = new Set();
         const planSignatures = new Set();
         let minLabelPx = Infinity;
 
+        const stepNavBtns = Array.from(document.querySelectorAll('[data-planner-step-btn]'));
+        const nextStepBtn = document.querySelector('[data-planner-next]');
+        const backStepBtn = document.querySelector('[data-planner-back]');
+        const plannerSection = document.getElementById('plan-my-flat');
+
+        if (stepNavBtns.length !== 3 || stepNavBtns[0].getAttribute('aria-current') !== 'step') {
+          failures.push('Planner stepper missing 3 tabs or initial aria-current="step"');
+        }
+        // Check default right-hand result before interaction
+        const initialTitle = document.querySelector('[data-planner-result]')?.textContent || '';
+        const initialWa = document.querySelector('[data-planner-whatsapp]')?.getAttribute('href') || '';
+        if (!initialTitle.includes('Starting point for your 2BHK') || !initialWa.includes('finish%20level')) {
+          failures.push('Planner default result/WhatsApp mismatch: ' + initialTitle + ' | ' + initialWa);
+        }
+
+        // Step 1 -> Step 2 (focus moves to heading)
         for (const hid of homeIds) {
           const hEl = document.getElementById(hid);
           hEl.checked = true;
@@ -229,6 +248,10 @@ try {
             minLabelPx = Math.min(minLabelPx, fs * ctmA);
           });
 
+          nextStepBtn?.click();
+          if (document.activeElement?.getAttribute('data-step-heading') === null) {
+            failures.push('Clicking Next did not move focus to Step 2 heading');
+          }
           for (const nid of needIds) {
             const nEl = document.getElementById(nid);
             nEl.checked = true;
@@ -238,6 +261,7 @@ try {
               .join(' || ');
             bulletSets.add(tips);
           }
+          backStepBtn?.click();
         }
         if (bulletSets.size !== 16) {
           failures.push('Expected 16 unique bullet combinations, got ' + bulletSets.size);
@@ -249,34 +273,71 @@ try {
           failures.push('Floor plan SVG label rendered below 11px: ' + minLabelPx.toFixed(2));
         }
 
+        // Test Step 3 Finish level cards, <details> preservation & growth <= 20svh, and Back/Next selection persistence
         const villa = document.getElementById('home-villa');
         const wfh = document.getElementById('need-wfh');
-        const luxe = document.getElementById('band-luxe');
+        const luxe = document.getElementById('level-luxe');
         villa.checked = true;
         villa.dispatchEvent(new Event('change', { bubbles: true }));
+        nextStepBtn?.click();
         wfh.checked = true;
         wfh.dispatchEvent(new Event('change', { bubbles: true }));
+        nextStepBtn?.click();
+
+        if (stepNavBtns[2].getAttribute('aria-current') !== 'step') {
+          failures.push('Step 3 not marked aria-current="step" after Next');
+        }
+        const beforeDetailsHeight = plannerSection?.getBoundingClientRect().height || 0;
+        const firstDetails = document.querySelector('.tier-inclusions');
+        const firstSummary = firstDetails?.querySelector('summary');
+        const beforeLevel = document.querySelector('input[name="finishLevel"]:checked')?.value;
+        firstSummary?.click();
+        const afterLevel = document.querySelector('input[name="finishLevel"]:checked')?.value;
+        if (beforeLevel !== afterLevel) {
+          failures.push('Opening What is included changed finish level selection');
+        }
+        const growSvh = ((plannerSection?.getBoundingClientRect().height || 0) - beforeDetailsHeight) / window.innerHeight * 100;
+        if (growSvh > 20.1) {
+          failures.push('Opening details grew section by > 20svh: ' + growSvh.toFixed(1));
+        }
+        firstSummary?.click();
+        const restoredHeight = plannerSection?.getBoundingClientRect().height || 0;
+        if (Math.abs(restoredHeight - beforeDetailsHeight) > 2) {
+          failures.push('Closing details did not restore planner height: ' + restoredHeight + ' vs ' + beforeDetailsHeight);
+        }
+
         luxe.checked = true;
         luxe.dispatchEvent(new Event('change', { bubbles: true }));
+        // Verify Back + Next preserves selections
+        backStepBtn?.click();
+        nextStepBtn?.click();
 
         const resultText = document.querySelector('[data-planner-result]')?.textContent || '';
         const summaryText = document.querySelector('.planner-output__summary')?.textContent?.trim() || '';
         const plannerHref = document.querySelector('[data-planner-whatsapp]')?.getAttribute('href') || '';
-        const timelineCount = document.querySelectorAll('[data-planner-timeline] li').length;
         const selectedCard = document.querySelector('[data-tier-card][data-selected="true"]')?.getAttribute('data-tier-card');
 
         if (!resultText.includes('Starting point for your Villa')) {
           failures.push('Planner title did not update for Villa');
         }
-        if (!plannerHref.includes('Villa') || !plannerHref.includes('Work%20from%20home') || !plannerHref.includes('Luxe')) {
-          failures.push('Planner WhatsApp href missing selected values: ' + plannerHref);
+        if (
+          !plannerHref.includes('Villa') ||
+          !plannerHref.includes('Work%20from%20home') ||
+          !plannerHref.includes('Luxe') ||
+          !plannerHref.includes('finish%20level') ||
+          plannerHref.includes('Budget') ||
+          plannerHref.includes('tier')
+        ) {
+          failures.push('Planner WhatsApp href mismatch: ' + plannerHref);
         }
         if (plannerHref.includes('multi-level%20villa')) {
           failures.push('Planner WhatsApp href should stay short without home summary');
         }
-        if (!summaryText.toLowerCase().includes('villa') || timelineCount !== 6 || selectedCard !== 'Luxe') {
-          failures.push('Missing planner summary/timeline/tier selection');
+        if (!summaryText.toLowerCase().includes('villa') || selectedCard !== 'Luxe') {
+          failures.push('Missing planner summary/finish-level selection');
         }
+        // Reset stepper cleanly back to Step 1
+        stepNavBtns[0]?.click();
 
         // Verify Finish Switcher arrow key navigation across all 4 swatches
         const swatches = Array.from(document.querySelectorAll('[data-finish-swatches] button'));

@@ -248,15 +248,45 @@
           <div class="section__header">
             <h2 id="planner-heading">Plan my flat</h2>
             <p class="section__lead">
-              Choose your home layout, primary need, and finish tier to prepare a clear brief for
+              Choose your home layout, primary need, and finish level to prepare a clear brief for
               the studio.
             </p>
           </div>
 
           <div class="planner-grid">
             <form class="planner-form" data-planner-form>
-              <fieldset class="planner-fieldset">
-                <legend>Home type</legend>
+              <nav class="planner-stepper" aria-label="Planner steps">
+                <button
+                  type="button"
+                  class="planner-step-tab"
+                  data-planner-step-btn="0"
+                  data-active="true"
+                  aria-current="step"
+                >
+                  Step 1 of 3: Your home
+                </button>
+                <button
+                  type="button"
+                  class="planner-step-tab"
+                  data-planner-step-btn="1"
+                  data-active="false"
+                >
+                  What matters most
+                </button>
+                <button
+                  type="button"
+                  class="planner-step-tab"
+                  data-planner-step-btn="2"
+                  data-active="false"
+                >
+                  Finish level
+                </button>
+              </nav>
+
+              <fieldset class="planner-fieldset planner-step" data-planner-step="0">
+                <legend class="sr-only">Your home</legend>
+                <h3 class="planner-step__heading" data-step-heading tabindex="-1">Your home</h3>
+                <p class="planner-step__helper">Pick the home layout we are planning around.</p>
                 <div class="choice-group">
                   <div class="choice-pill">
                     <input type="radio" id="home-1bhk" name="homeType" value="1BHK" />
@@ -277,8 +307,14 @@
                 </div>
               </fieldset>
 
-              <fieldset class="planner-fieldset">
-                <legend>Biggest need</legend>
+              <fieldset class="planner-fieldset planner-step" data-planner-step="1" hidden>
+                <legend class="sr-only">What matters most</legend>
+                <h3 class="planner-step__heading" data-step-heading tabindex="-1">
+                  What matters most
+                </h3>
+                <p class="planner-step__helper">
+                  Choose the primary routine we should anchor first.
+                </p>
                 <div class="choice-group">
                   <div class="choice-pill">
                     <input type="radio" id="need-storage" name="primaryNeed" value="Storage" checked />
@@ -299,23 +335,24 @@
                 </div>
               </fieldset>
 
-              <fieldset class="planner-fieldset">
-                <legend>Budget band</legend>
+              <fieldset class="planner-fieldset planner-step" data-planner-step="2" hidden>
+                <legend class="sr-only">Finish level</legend>
+                <h3 class="planner-step__heading" data-step-heading tabindex="-1">
+                  Choose your level of finish
+                </h3>
+                <p class="planner-step__helper">
+                  Each level goes deeper on joinery, lighting and materials.
+                </p>
                 <div class="tier-grid">
-                  <div class="tier-option">
-                    <input type="radio" id="band-essential" name="budgetBand" value="Essential" />
-                    <label class="tier-card" data-tier-card="Essential" data-selected="false" for="band-essential">
+                  <div class="tier-option" data-tier-option="Essential" data-selected="false">
+                    <input type="radio" id="level-essential" name="finishLevel" value="Essential" />
+                    <label class="tier-card" data-tier-card="Essential" data-selected="false" for="level-essential">
                       <div class="tier-card__head">
                         <span class="tier-card__name">Essential</span>
                         <span class="tier-card__promise">
                           Clean, durable modular cabinetry with warm everyday lighting.
                         </span>
                       </div>
-                      <ul class="tier-card__inclusions">
-                        <li>Marine-ply carcasses in matte &amp; textured laminates</li>
-                        <li>Clean false ceiling with warm functional LED grids</li>
-                        <li>Quartz counters &amp; reliable soft-close hardware</li>
-                      </ul>
                       <div class="tier-meters">
                         <div class="tier-meter">
                           <div class="tier-meter__row">
@@ -346,28 +383,31 @@
                         </div>
                       </div>
                     </label>
+                    <details class="tier-inclusions">
+                      <summary class="tier-inclusions__summary">What's included</summary>
+                      <ul class="tier-card__inclusions">
+                        <li>Marine-ply carcasses in matte &amp; textured laminates</li>
+                        <li>Clean false ceiling with warm functional LED grids</li>
+                        <li>Quartz counters &amp; reliable soft-close hardware</li>
+                      </ul>
+                    </details>
                   </div>
 
-                  <div class="tier-option">
+                  <div class="tier-option" data-tier-option="Signature" data-selected="true">
                     <input
                       type="radio"
-                      id="band-signature"
-                      name="budgetBand"
+                      id="level-signature"
+                      name="finishLevel"
                       value="Signature"
                       checked
                     />
-                    <label class="tier-card" data-tier-card="Signature" data-selected="true" for="band-signature">
+                    <label class="tier-card" data-tier-card="Signature" data-selected="true" for="level-signature">
                       <div class="tier-card__head">
                         <span class="tier-card__name">Signature</span>
                         <span class="tier-card__promise">
                           Tailored woodwork, layered ambient glow, and richer stone textures.
                         </span>
                       </div>
-                      <ul class="tier-card__inclusions">
-                        <li>Custom veneer cabinetry &amp; fluted wall panelling</li>
-                        <li>Dimmable cove, profile &amp; accent lighting scenes</li>
-                        <li>Curated engineered marble, brass accents &amp; custom drapes</li>
-                      </ul>
                       <div class="tier-meters">
                         <div class="tier-meter">
                           <div class="tier-meter__row">
@@ -398,22 +438,25 @@
                         </div>
                       </div>
                     </label>
+                    <details class="tier-inclusions">
+                      <summary class="tier-inclusions__summary">What's included</summary>
+                      <ul class="tier-card__inclusions">
+                        <li>Custom veneer cabinetry &amp; fluted wall panelling</li>
+                        <li>Dimmable cove, profile &amp; accent lighting scenes</li>
+                        <li>Curated engineered marble, brass accents &amp; custom drapes</li>
+                      </ul>
+                    </details>
                   </div>
 
-                  <div class="tier-option">
-                    <input type="radio" id="band-luxe" name="budgetBand" value="Luxe" />
-                    <label class="tier-card" data-tier-card="Luxe" data-selected="false" for="band-luxe">
+                  <div class="tier-option" data-tier-option="Luxe" data-selected="false">
+                    <input type="radio" id="level-luxe" name="finishLevel" value="Luxe" />
+                    <label class="tier-card" data-tier-card="Luxe" data-selected="false" for="level-luxe">
                       <div class="tier-card__head">
                         <span class="tier-card__name">Luxe</span>
                         <span class="tier-card__promise">
                           Full architectural millwork with natural stone and studio styling.
                         </span>
                       </div>
-                      <ul class="tier-card__inclusions">
-                        <li>Bespoke curved architectural joinery &amp; solid timber details</li>
-                        <li>Automated multi-scene architectural lighting design</li>
-                        <li>Book-matched natural travertine, marble &amp; curated decor</li>
-                      </ul>
                       <div class="tier-meters">
                         <div class="tier-meter">
                           <div class="tier-meter__row">
@@ -444,9 +487,26 @@
                         </div>
                       </div>
                     </label>
+                    <details class="tier-inclusions">
+                      <summary class="tier-inclusions__summary">What's included</summary>
+                      <ul class="tier-card__inclusions">
+                        <li>Bespoke curved architectural joinery &amp; solid timber details</li>
+                        <li>Automated multi-scene architectural lighting design</li>
+                        <li>Book-matched natural travertine, marble &amp; curated decor</li>
+                      </ul>
+                    </details>
                   </div>
                 </div>
               </fieldset>
+
+              <div class="planner-step-actions">
+                <button type="button" class="btn btn--secondary" data-planner-back hidden>
+                  Back
+                </button>
+                <button type="button" class="btn btn--secondary" data-planner-next>
+                  Next
+                </button>
+              </div>
             </form>
 
             <div class="planner-output">
@@ -471,12 +531,12 @@
                     <path class="plan-wall" d="M 284 190 H 344 M 284 190 V 230" />
                   </g>
                   <g class="plan-labels plan-labels--visible">
-                    <text class="plan-label" x="52" y="44" text-anchor="middle" dominant-baseline="middle" font-size="15.5">Foyer</text>
-                    <text class="plan-label" x="106" y="142" text-anchor="middle" dominant-baseline="middle" font-size="15.5">Living &amp; Dining</text>
-                    <text class="plan-label" x="67" y="202" text-anchor="middle" dominant-baseline="middle" font-size="15.5">Kitchen</text>
-                    <text class="plan-label" x="157" y="202" text-anchor="middle" dominant-baseline="middle" font-size="15.5">Bath</text>
-                    <text class="plan-label" x="238" y="92" text-anchor="middle" dominant-baseline="middle" font-size="15.5">Bed 2</text>
-                    <text class="plan-label" x="244" y="142" text-anchor="middle" dominant-baseline="middle" font-size="15.5">Master Bed</text>
+                    <text class="plan-label" x="52" y="44" text-anchor="middle" dominant-baseline="middle" font-size="17.5">Foyer</text>
+                    <text class="plan-label" x="106" y="142" text-anchor="middle" dominant-baseline="middle" font-size="17.5">Living &amp; Dining</text>
+                    <text class="plan-label" x="67" y="202" text-anchor="middle" dominant-baseline="middle" font-size="17.5">Kitchen</text>
+                    <text class="plan-label" x="157" y="202" text-anchor="middle" dominant-baseline="middle" font-size="17.5">Bath</text>
+                    <text class="plan-label" x="238" y="92" text-anchor="middle" dominant-baseline="middle" font-size="17.5">Bed 2</text>
+                    <text class="plan-label" x="244" y="142" text-anchor="middle" dominant-baseline="middle" font-size="17.5">Master Bed</text>
                   </g>
                 </svg>
                 <p class="plan-legend">
@@ -503,44 +563,11 @@
                 </p>
               </div>
 
-              <ol class="planner-timeline-strip" data-planner-timeline aria-label="Turnkey timeline stages">
-                <li class="planner-timeline-step">
-                  <span class="planner-timeline-step__num">01</span>
-                  <span class="planner-timeline-step__title">Consultation and brief</span>
-                  <span class="planner-timeline-step__week">Week 1</span>
-                </li>
-                <li class="planner-timeline-step">
-                  <span class="planner-timeline-step__num">02</span>
-                  <span class="planner-timeline-step__title">Layout and 3D design</span>
-                  <span class="planner-timeline-step__week">Weeks 2 to 4</span>
-                </li>
-                <li class="planner-timeline-step">
-                  <span class="planner-timeline-step__num">03</span>
-                  <span class="planner-timeline-step__title">Approvals and materials</span>
-                  <span class="planner-timeline-step__week">Weeks 5 to 6</span>
-                </li>
-                <li class="planner-timeline-step">
-                  <span class="planner-timeline-step__num">04</span>
-                  <span class="planner-timeline-step__title">Civil and carpentry</span>
-                  <span class="planner-timeline-step__week">Weeks 7 to 12</span>
-                </li>
-                <li class="planner-timeline-step">
-                  <span class="planner-timeline-step__num">05</span>
-                  <span class="planner-timeline-step__title">Finishing and styling</span>
-                  <span class="planner-timeline-step__week">Weeks 13 to 15</span>
-                </li>
-                <li class="planner-timeline-step">
-                  <span class="planner-timeline-step__num">06</span>
-                  <span class="planner-timeline-step__title">Handover</span>
-                  <span class="planner-timeline-step__week">Week 16</span>
-                </li>
-              </ol>
-
               <div>
                 <a
                   class="btn btn--primary"
                   data-planner-whatsapp
-                  href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20a%202BHK%20interior%20project%20in%20Mumbai%20focused%20on%20Storage%20(Signature%20finish%20tier)."
+                  href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20a%202BHK%20interior%20project%20in%20Mumbai%20focused%20on%20Storage%20(Signature%20finish%20level)."
                   target="_blank"
                   rel="noopener noreferrer"
                 >
