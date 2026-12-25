@@ -83,8 +83,10 @@ try {
   });
 
   for (const [w, h, mobile] of [
-    [1440, 900, false],
+    [347, 645, true],
+    [360, 640, true],
     [390, 844, true],
+    [1440, 900, false],
   ]) {
     events.length = 0;
     await send('Runtime.evaluate', { expression: "window.scrollTo({ top: 0, behavior: 'instant' })" });
@@ -189,17 +191,24 @@ try {
           }
         }
 
-        // Verify wordmark fits inside viewport and never overlaps left controls or time dial
+        // Verify wordmark fits inside viewport and never overlaps left controls, Concept render tag, or time dial
         const wordEl = document.querySelector('[data-finish-wordmark]');
+        const wordMaskEl = document.querySelector('.redress-wordmark-mask');
+        const tagEl = document.querySelector('.finish-frame__tag');
         const leftCol = document.querySelector('.redress-left');
-        if (wordEl && dialWrap) {
+        if (wordEl && wordMaskEl && dialWrap) {
           const wr = wordEl.getBoundingClientRect();
+          const mr = wordMaskEl.getBoundingClientRect();
           const dr = dialWrap.getBoundingClientRect();
+          const tr = tagEl?.getBoundingClientRect();
           if (wr.left < 0 || wr.right > window.innerWidth) {
             failures.push('Finish wordmark clipped outside viewport: ' + Math.round(wr.left) + '..' + Math.round(wr.right));
           }
-          if (dr.top < wr.bottom - 2) {
-            failures.push('Time dial (' + Math.round(dr.top) + ') overlaps finish wordmark (' + Math.round(wr.bottom) + ')');
+          if (dr.top < mr.bottom - 2) {
+            failures.push('Time dial (' + Math.round(dr.top) + ') overlaps finish wordmark (' + Math.round(mr.bottom) + ')');
+          }
+          if (tr && !(tr.right <= mr.left || mr.right <= tr.left || tr.bottom <= mr.top || mr.bottom <= tr.top)) {
+            failures.push('Concept render tag overlaps finish wordmark');
           }
           if (leftCol && window.innerWidth >= 1024) {
             const lr = leftCol.getBoundingClientRect();

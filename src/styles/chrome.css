@@ -63,11 +63,17 @@
   padding-block: 0.25rem;
   text-decoration: none;
   flex-shrink: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .brand-logo {
   height: 32px;
   width: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 @media (min-width: 768px) {
@@ -217,9 +223,18 @@
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 375px) {
+  .site-header__inner {
+    gap: 0.45rem;
+  }
+
+  .brand-logo {
+    height: 28px;
+  }
+
   .header-whatsapp {
-    padding-inline: 0.75rem;
+    padding-inline: 0.72rem;
+    font-size: 0.875rem;
   }
 }
 

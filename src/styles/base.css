@@ -54,6 +54,17 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: var(--palette-accent, var(--color-cocoa-accent));
+  color: var(--color-accent-contrast);
+}
+
+::-moz-selection {
+  background-color: var(--palette-accent, var(--color-cocoa-accent));
+  color: var(--color-accent-contrast);
 }
 
 html {
@@ -156,6 +167,7 @@ button {
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-user-drag: none;
 }
 
 :focus-visible {
@@ -220,6 +232,7 @@ button {
   white-space: nowrap;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-user-drag: none;
   transition:
     opacity var(--duration-fast) var(--ease-calm),
     background-color 480ms var(--ease-calm),

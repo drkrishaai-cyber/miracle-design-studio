@@ -21,6 +21,9 @@ export function initProcessTimelapse(): void {
   const weekNumEl = document.querySelector<HTMLElement>('[data-timelapse-week]');
   const stageLabelEl = document.querySelector<HTMLElement>('[data-timelapse-stage-label]');
   const rulerEl = document.querySelector<HTMLElement>('[data-timelapse-ruler]');
+  const captionStripEl = document.querySelector<HTMLElement>('[data-timelapse-callout-caption]');
+  const legendListEl = document.querySelector<HTMLElement>('[data-process-legend-list]');
+  const legendEmptyEl = document.querySelector<HTMLElement>('[data-process-legend-empty]');
 
   if (!section || !archEl || stageImgs.length === 0) return;
 
@@ -36,13 +39,69 @@ export function initProcessTimelapse(): void {
 
   // Build interactive callout dots for each stage inside .timelapse-dots
   const dotButtons: HTMLButtonElement[] = [];
+  const legendButtons: HTMLButtonElement[] = [];
+
+  function defaultCaptionForStage(stageIdx: number): string {
+    const st = stages[stageIdx];
+    if (!st) return '';
+    return st.callouts.length > 0
+      ? `${st.label}: tap a marker on the room`
+      : `${st.label} · ${st.stepRangeText}`;
+  }
+
+  function setCaptionText(text: string): void {
+    if (captionStripEl) captionStripEl.textContent = text;
+  }
+
+  function syncLegendForStage(stageIdx: number): void {
+    const hasVisible = legendButtons.some(
+      (b) => Number(b.getAttribute('data-dot-stage')) === stageIdx,
+    );
+    legendButtons.forEach((btn) => {
+      const belongs = Number(btn.getAttribute('data-dot-stage')) === stageIdx;
+      btn.hidden = !belongs;
+      btn.setAttribute('aria-pressed', 'false');
+    });
+    if (legendEmptyEl) {
+      legendEmptyEl.hidden = hasVisible;
+    }
+  }
+
+  function syncLegendSelection(calloutId: string | null): void {
+    legendButtons.forEach((btn) => {
+      const isMatch = Boolean(calloutId) && btn.getAttribute('data-callout-id') === calloutId;
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+  }
+
+  function openDot(targetBtn: HTMLButtonElement, toggleIfOpen: boolean): void {
+    const wasOpen = targetBtn.getAttribute('data-open') === 'true';
+    closeAllDots(targetBtn);
+    const nextOpen = toggleIfOpen ? !wasOpen : true;
+    targetBtn.setAttribute('aria-expanded', String(nextOpen));
+    const calloutId = targetBtn.getAttribute('data-callout-id');
+    const calloutLabel = targetBtn.getAttribute('data-callout-label') || '';
+    if (nextOpen) {
+      targetBtn.setAttribute('data-open', 'true');
+      setCaptionText(calloutLabel);
+      syncLegendSelection(calloutId);
+    } else {
+      targetBtn.removeAttribute('data-open');
+      setCaptionText(defaultCaptionForStage(currentStageIdx));
+      syncLegendSelection(null);
+    }
+  }
+
   if (dotsWrap) {
     stages.forEach((st, sIdx) => {
       st.callouts.forEach((callout) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'timelapse-dot';
+        btn.draggable = false;
         btn.setAttribute('data-dot-stage', String(sIdx));
+        btn.setAttribute('data-callout-id', callout.id);
+        btn.setAttribute('data-callout-label', callout.label);
         btn.setAttribute('data-stage-visible', String(sIdx === 0));
         btn.setAttribute('aria-expanded', 'false');
         btn.setAttribute('aria-label', `${callout.label} (${st.label})`);
@@ -70,9 +129,34 @@ export function initProcessTimelapse(): void {
 
         btn.append(core, lbl);
         dotButtons.push(btn);
+
+        if (legendListEl) {
+          const legendBtn = document.createElement('button');
+          legendBtn.type = 'button';
+          legendBtn.className = 'process-legend__item';
+          legendBtn.setAttribute('data-dot-stage', String(sIdx));
+          legendBtn.setAttribute('data-callout-id', callout.id);
+          legendBtn.setAttribute('aria-pressed', 'false');
+          legendBtn.hidden = sIdx !== 0;
+
+          const marker = document.createElement('span');
+          marker.className = 'process-legend__dot';
+          marker.setAttribute('aria-hidden', 'true');
+
+          const txt = document.createElement('span');
+          txt.textContent = callout.label;
+
+          legendBtn.append(marker, txt);
+          legendBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            openDot(btn, true);
+          });
+          legendButtons.push(legendBtn);
+        }
       });
     });
     dotsWrap.replaceChildren(...dotButtons);
+    if (legendListEl) legendListEl.replaceChildren(...legendButtons);
   }
 
   function closeAllDots(except?: HTMLButtonElement): void {
@@ -82,32 +166,28 @@ export function initProcessTimelapse(): void {
         btn.removeAttribute('data-open');
       }
     });
+    if (!except) {
+      setCaptionText(defaultCaptionForStage(currentStageIdx));
+      syncLegendSelection(null);
+    }
   }
 
   dotButtons.forEach((btn) => {
     btn.addEventListener('click', (ev) => {
       ev.stopPropagation();
-      const wasOpen = btn.getAttribute('data-open') === 'true';
-      closeAllDots(btn);
-      const nextOpen = !wasOpen;
-      btn.setAttribute('aria-expanded', String(nextOpen));
-      if (nextOpen) {
-        btn.setAttribute('data-open', 'true');
-      } else {
-        btn.removeAttribute('data-open');
-      }
+      openDot(btn, true);
     });
 
     btn.addEventListener('focus', () => {
-      closeAllDots(btn);
-      btn.setAttribute('aria-expanded', 'true');
-      btn.setAttribute('data-open', 'true');
+      openDot(btn, false);
     });
 
     btn.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape') {
         btn.setAttribute('aria-expanded', 'false');
         btn.removeAttribute('data-open');
+        setCaptionText(defaultCaptionForStage(currentStageIdx));
+        syncLegendSelection(null);
         btn.blur();
       }
     });
@@ -115,7 +195,7 @@ export function initProcessTimelapse(): void {
 
   document.addEventListener('click', (ev) => {
     const target = ev.target as Element | null;
-    if (!target || !target.closest('.timelapse-dot')) {
+    if (!target || (!target.closest('.timelapse-dot') && !target.closest('.process-legend__item'))) {
       closeAllDots();
     }
   });
@@ -164,6 +244,8 @@ export function initProcessTimelapse(): void {
         btn.removeAttribute('data-open');
       }
     });
+    syncLegendForStage(stageIdx);
+    setCaptionText(defaultCaptionForStage(stageIdx));
   }
 
   function activateStage(nextIdx: number): void {

@@ -105,6 +105,7 @@ export function initFinishSwitcher(): void {
     img.height = 280;
     img.loading = 'lazy';
     img.decoding = 'async';
+    img.draggable = false;
     img.alt = '';
     img.setAttribute('aria-hidden', 'true');
 
