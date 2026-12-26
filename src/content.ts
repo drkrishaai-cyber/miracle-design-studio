@@ -1,5 +1,5 @@
 export const DEMO_MODE = true;
-export const DEMO_LINK_NUMBER = '910000000000';
+export const DEMO_LINK_NUMBER = '919820093746';
 export const HERO_CROP_SCALE = 1;
 
 export type HomeType = '1BHK' | '2BHK' | '3BHK' | 'Villa';
@@ -260,7 +260,7 @@ export const content: StudioContent = {
   contact: {
     heading: 'Let’s plan your space.',
     lead: 'Write directly to Bhavisha and Paresh Kamdar on WhatsApp, or visit the Kandivali West studio.',
-    phoneDisplay: '+91 90000 00000',
+    phoneDisplay: '+91 98200 93746',
     linkNumber: DEMO_LINK_NUMBER,
     address: 'Unit 12, Demo Plaza, Mahavir Nagar, Kandivali West, Mumbai 400067',
     hours: 'Mon to Sat, 10 am to 7 pm',

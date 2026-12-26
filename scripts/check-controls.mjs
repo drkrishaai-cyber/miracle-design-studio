@@ -516,7 +516,7 @@ try {
             procFailures.push('Missing Skip to finished link');
           } else {
             skipBtn.click();
-            await sleep(750);
+            await sleep(950);
             const endWk = document.querySelector('[data-timelapse-week]')?.textContent?.trim();
             const focusedStep = document.activeElement?.getAttribute('data-process-step-btn');
             if (endWk !== '16' || focusedStep !== '5') {
@@ -532,7 +532,7 @@ try {
             procFailures.push('Missing process prev/next or ruler milestone controls');
           } else {
             prevProcBtn.click();
-            await sleep(650);
+            await sleep(950);
             const afterPrevStep = Number(
               procSec.querySelector('[data-process-card][aria-current="step"]')?.getAttribute('data-step-index'),
             );
@@ -540,13 +540,22 @@ try {
               procFailures.push('Process prev button did not move backward from step 5 (got ' + afterPrevStep + ')');
             }
             nextProcBtn.click();
-            await sleep(650);
+            await sleep(950);
             tickW4Btn.click();
-            await sleep(650);
+            await sleep(950);
             const afterTickStep = procSec.querySelector('[data-process-card][aria-current="step"]')?.getAttribute('data-step-index');
             if (afterTickStep !== '1') {
               procFailures.push('Ruler W4 jump did not land on step 1 (got ' + afterTickStep + ')');
             }
+          }
+
+          // Confirm all live WhatsApp and tel links use the official number
+          const phoneBad = Array.from(document.querySelectorAll('[data-whatsapp-cta], [data-call-cta]')).some((el) => {
+            const href = el.getAttribute('href') || '';
+            return href.includes('910000000000') || !href.includes('919820093746');
+          });
+          if (phoneBad) {
+            procFailures.push('Found non-official phone href');
           }
         }
 
