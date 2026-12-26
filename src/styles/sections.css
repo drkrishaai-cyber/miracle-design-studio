@@ -2539,7 +2539,12 @@ html[data-motion='reduced'] .timelapse-arch {
   }
 
   .timelapse-arch {
-    height: clamp(13.75rem, 35.5svh, 22rem);
+    height: clamp(
+      12.25rem,
+      calc(100svh - 22.25rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)),
+      36rem
+    );
+    max-width: 86vw;
   }
 
   .timelapse-ruler {
@@ -2595,10 +2600,6 @@ html[data-motion='reduced'] .timelapse-arch {
 
   .process-stage-view {
     gap: 0.22rem;
-  }
-
-  .timelapse-arch {
-    height: clamp(12.25rem, 35svh, 20rem);
   }
 
   .timelapse-ruler {

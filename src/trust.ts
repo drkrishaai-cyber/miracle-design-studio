@@ -49,7 +49,9 @@ export function initTrustCounters(): void {
     });
   };
 
-  if (isReducedMotion()) {
+  const initialRect = strip.getBoundingClientRect();
+  // Already scrolled past on initial load: lock final values cleanly without animation
+  if (isReducedMotion() || initialRect.bottom <= 0) {
     setFinalValues();
     return;
   }
@@ -59,6 +61,8 @@ export function initTrustCounters(): void {
   onMotionChange((reduced) => {
     if (reduced) {
       hasRun = true;
+      observer.disconnect();
+      window.removeEventListener('scroll', checkPastOrVisible);
       setFinalValues();
     }
   });
@@ -66,6 +70,8 @@ export function initTrustCounters(): void {
   const runAnimation = () => {
     if (hasRun) return;
     hasRun = true;
+    observer.disconnect();
+    window.removeEventListener('scroll', checkPastOrVisible);
     if (isReducedMotion()) {
       setFinalValues();
       return;
@@ -96,15 +102,35 @@ export function initTrustCounters(): void {
     requestAnimationFrame(step);
   };
 
+  const checkPastOrVisible = () => {
+    if (hasRun) return;
+    const rect = strip.getBoundingClientRect();
+    if (rect.bottom <= 0) {
+      hasRun = true;
+      observer.disconnect();
+      window.removeEventListener('scroll', checkPastOrVisible);
+      setFinalValues();
+    } else if (rect.top < window.innerHeight && rect.bottom > 0) {
+      runAnimation();
+    }
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       const entry = entries[0];
-      if (!entry?.isIntersecting) return;
-      observer.disconnect();
-      runAnimation();
+      if (!entry) return;
+      if (entry.isIntersecting) {
+        runAnimation();
+      } else if (entry.boundingClientRect.bottom <= 0) {
+        hasRun = true;
+        observer.disconnect();
+        window.removeEventListener('scroll', checkPastOrVisible);
+        setFinalValues();
+      }
     },
-    { threshold: 0.25 },
+    { threshold: 0.2 },
   );
 
   observer.observe(strip);
+  window.addEventListener('scroll', checkPastOrVisible, { passive: true });
 }

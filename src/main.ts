@@ -75,12 +75,18 @@ function initCompactHeader(): void {
 }
 
 function initActiveNav(): void {
-  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"]'));
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"], .mobile-nav-panel a[href^="#"]'),
+  );
   if (navLinks.length === 0) return;
 
-  const targetIds = navLinks
-    .map((a) => a.getAttribute('href')?.slice(1) ?? '')
-    .filter((id) => id.length > 0 && document.getElementById(id));
+  const targetIds = Array.from(
+    new Set(
+      navLinks
+        .map((a) => a.getAttribute('href')?.slice(1) ?? '')
+        .filter((id) => id.length > 0 && document.getElementById(id)),
+    ),
+  );
   if (targetIds.length === 0) return;
 
   const ratios = new Map<string, number>();
@@ -146,7 +152,9 @@ function initActiveNav(): void {
 
   // Top-of-page & logo links guarantee scrolling smoothly back to frame 0
   document
-    .querySelectorAll<HTMLAnchorElement>('.brand-link[href="#top"], .site-nav a[href="#top"]')
+    .querySelectorAll<HTMLAnchorElement>(
+      '.brand-link[href="#top"], .site-nav a[href="#top"], .mobile-nav-panel a[href="#top"]',
+    )
     .forEach((anchor) => {
       anchor.addEventListener('click', (ev) => {
         ev.preventDefault();
@@ -156,6 +164,65 @@ function initActiveNav(): void {
     });
 
   syncFromObservations();
+}
+
+function initMobileMenu(): void {
+  const menuBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-mobile-nav-panel]');
+  if (!menuBtn || !panel) return;
+
+  const links = Array.from(panel.querySelectorAll<HTMLAnchorElement>('a'));
+
+  const setOpen = (nextOpen: boolean, restoreFocus = false) => {
+    if (nextOpen) {
+      panel.hidden = false;
+      menuBtn.setAttribute('aria-expanded', 'true');
+      menuBtn.setAttribute('aria-label', 'Close menu');
+      requestAnimationFrame(() => {
+        links[0]?.focus({ preventScroll: true });
+      });
+    } else {
+      panel.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Open menu');
+      if (restoreFocus) {
+        menuBtn.focus({ preventScroll: true });
+      }
+    }
+  };
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    setOpen(!isOpen, isOpen);
+  });
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => {
+      setOpen(false, true);
+    });
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && !panel.hidden) {
+      ev.preventDefault();
+      setOpen(false, true);
+    }
+  });
+
+  document.addEventListener('click', (ev) => {
+    if (panel.hidden) return;
+    const target = ev.target as Node | null;
+    if (!target) return;
+    if (!panel.contains(target) && !menuBtn.contains(target)) {
+      setOpen(false, true);
+    }
+  });
+
+  window.matchMedia('(min-width: 640px)').addEventListener('change', (ev) => {
+    if (ev.matches && !panel.hidden) {
+      setOpen(false, false);
+    }
+  });
 }
 
 function hydrateContactLinks(): void {
@@ -178,6 +245,7 @@ function init(): void {
   hydrateContactLinks();
   initCompactHeader();
   initActiveNav();
+  initMobileMenu();
   initThemeToggle();
   initHeroSequence();
   initTrustCounters();

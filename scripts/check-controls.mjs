@@ -123,6 +123,9 @@ try {
         const buttons = Array.from(document.querySelectorAll('button'));
         buttons.forEach((btn) => {
           if (btn.disabled) failures.push('Disabled button: ' + btn.textContent?.trim());
+          if (getComputedStyle(btn).display === 'none') {
+            return;
+          }
           if (btn.classList.contains('timelapse-dot') && btn.getAttribute('data-stage-visible') === 'false') {
             return;
           }
