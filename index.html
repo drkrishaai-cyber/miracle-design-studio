@@ -52,20 +52,26 @@
     <header class="site-header" data-header data-scrolled="false">
       <div class="container site-header__inner">
         <a class="brand-link" href="#top" aria-label="Miracle Design Studio home">
-          <img
-            class="brand-logo brand-logo--light"
-            src="/brand/miracle-logo-compact-light.svg"
-            width="116"
-            height="40"
-            alt="Miracle Design Studio"
-          />
-          <img
-            class="brand-logo brand-logo--dark"
-            src="/brand/miracle-logo-compact.svg"
-            width="116"
-            height="40"
-            alt="Miracle Design Studio"
-          />
+          <svg
+            class="brand-mark"
+            viewBox="12 10 96 94"
+            width="33"
+            height="32"
+            aria-hidden="true"
+          >
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 100V62a21 21 0 0 1 42 0V100" />
+              <path d="M60 100V62a21 21 0 0 1 42 0V100" />
+            </g>
+            <path d="M60 14l3.2 8.8L72 26l-8.8 3.2L60 38l-3.2-8.8L48 26l8.8-3.2z" fill="currentColor" />
+          </svg>
+          <span class="brand-wordmark">Miracle</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
@@ -1000,21 +1006,47 @@
                   Bare shell: measurements and layout mapping
                 </p>
 
-                <div class="timelapse-ruler" data-timelapse-ruler aria-hidden="true">
-                  <div class="timelapse-ruler__track">
-                    <span class="timelapse-ruler__rail">
-                      <span class="timelapse-ruler__slider">
-                        <span class="timelapse-ruler__marker"></span>
+                <div class="timelapse-ruler-row">
+                  <button
+                    type="button"
+                    class="process-nav-btn"
+                    data-process-prev
+                    aria-label="Previous process step"
+                    aria-disabled="true"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+
+                  <div class="timelapse-ruler" data-timelapse-ruler>
+                    <div class="timelapse-ruler__track">
+                      <span class="timelapse-ruler__rail">
+                        <span class="timelapse-ruler__slider">
+                          <span class="timelapse-ruler__marker"></span>
+                        </span>
                       </span>
-                    </span>
+                    </div>
+                    <div class="timelapse-ruler__ticks">
+                      <button type="button" class="timelapse-tick-btn" data-ruler-step="0" aria-label="Jump to Week 1">W1</button>
+                      <button type="button" class="timelapse-tick-btn" data-ruler-step="1" aria-label="Jump to Week 4">W4</button>
+                      <button type="button" class="timelapse-tick-btn" data-ruler-step="3" aria-label="Jump to Week 8">W8</button>
+                      <button type="button" class="timelapse-tick-btn" data-ruler-step="4" aria-label="Jump to Week 12">W12</button>
+                      <button type="button" class="timelapse-tick-btn" data-ruler-step="5" aria-label="Jump to Week 16">W16</button>
+                    </div>
                   </div>
-                  <div class="timelapse-ruler__ticks">
-                    <span>W1</span>
-                    <span>W4</span>
-                    <span>W8</span>
-                    <span>W12</span>
-                    <span>W16</span>
-                  </div>
+
+                  <button
+                    type="button"
+                    class="process-nav-btn"
+                    data-process-next
+                    aria-label="Next process step"
+                    aria-disabled="false"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
                 </div>
               </div>
 
@@ -1222,71 +1254,199 @@
 
     <footer class="site-footer" id="contact">
       <div class="container">
-        <div class="site-footer__grid">
-          <div>
-            <div class="site-footer__brand">
-              <img
-                class="footer-logo footer-logo--dark"
-                src="/brand/miracle-logo.svg"
-                width="136"
-                height="48"
-                alt="Miracle Design Studio"
-              />
-              <img
-                class="footer-logo footer-logo--light"
-                src="/brand/miracle-logo-light.svg"
-                width="136"
-                height="48"
-                alt="Miracle Design Studio"
+        <div class="contact-showcase">
+          <div class="contact-brief-card">
+            <div class="contact-brief-card__head">
+              <h2>Let’s plan your space.</h2>
+              <p class="contact-lead">
+                Write directly to Bhavisha and Paresh Kamdar on WhatsApp, or call the Kandivali
+                West studio during studio hours.
+              </p>
+            </div>
+
+            <div class="contact-scopes" role="group" aria-label="Project type">
+              <button
+                type="button"
+                class="contact-scope-btn"
+                data-contact-scope="Residential"
+                aria-pressed="true"
+              >
+                Residential
+              </button>
+              <button
+                type="button"
+                class="contact-scope-btn"
+                data-contact-scope="Commercial"
+                aria-pressed="false"
+              >
+                Commercial
+              </button>
+              <button
+                type="button"
+                class="contact-scope-btn"
+                data-contact-scope="Turnkey"
+                aria-pressed="false"
+              >
+                Turnkey
+              </button>
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-name">Your name (optional)</label>
+              <input
+                id="contact-name"
+                type="text"
+                autocomplete="name"
+                placeholder="e.g. Ananya"
+                data-contact-name
               />
             </div>
-            <p class="site-footer__text">
-              Residential, commercial, and turnkey interiors in Mumbai, led by Bhavisha Kamdar and
-              Paresh Kamdar. Serving Mumbai since 2011 · 300+ projects.
+
+            <p class="contact-preview" data-contact-preview aria-live="polite">
+              Hello Bhavisha and Paresh, I would like to discuss a Residential interior project in
+              Mumbai.
             </p>
-            <p class="site-footer__text" style="margin-top: 0.75rem">
-              Philosophy: “Let the function of a space regulate its form.”
-            </p>
+
+            <div class="contact-actions">
+              <a
+                class="btn btn--primary"
+                data-contact-whatsapp
+                data-whatsapp-cta
+                href="https://wa.me/910000000000?text=Hello%20Bhavisha%20and%20Paresh%2C%20I%20would%20like%20to%20discuss%20a%20Residential%20interior%20project%20in%20Mumbai."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Message us on WhatsApp
+              </a>
+              <a class="btn contact-btn-outline" data-call-cta href="tel:+910000000000">
+                Call the studio
+              </a>
+              <button
+                type="button"
+                class="btn contact-btn-ghost"
+                data-contact-copy
+                aria-live="polite"
+              >
+                <span data-copy-label>Copy number</span>
+              </button>
+            </div>
           </div>
 
-          <div>
-            <p class="site-footer__title">Studio contact</p>
-            <ul class="site-footer__list">
-              <li>
-                Phone &amp; WhatsApp: <a data-call-cta href="tel:+910000000000">+91 90000 00000</a>
-              </li>
-              <li>Studio: Unit 12, Demo Plaza, Mahavir Nagar, Kandivali West, Mumbai 400067</li>
-              <li>Hours: Mon to Sat, 10 am to 7 pm</li>
-            </ul>
-          </div>
+          <aside class="contact-map-card" data-contact-map-card aria-label="Mumbai studio location">
+            <div class="contact-map-arch" aria-hidden="true">
+              <svg class="contact-map-svg" viewBox="0 0 360 220" fill="none">
+                <path
+                  d="M0 44h360M0 98h360M0 158h360M68 0v220M148 0v220M252 0v220"
+                  stroke="rgba(211,174,120,0.22)"
+                  stroke-width="1"
+                />
+                <path
+                  d="M22 186C92 146 138 118 206 98c44-13 96-30 138-64"
+                  stroke="rgba(241,232,218,0.34)"
+                  stroke-width="2"
+                  stroke-dasharray="4 4"
+                />
+                <rect
+                  x="156"
+                  y="102"
+                  width="88"
+                  height="48"
+                  rx="4"
+                  stroke="rgba(211,174,120,0.45)"
+                  fill="rgba(211,174,120,0.08)"
+                />
+                <text
+                  x="76"
+                  y="90"
+                  fill="rgba(241,232,218,0.62)"
+                  font-family="Instrument Sans, sans-serif"
+                  font-size="11"
+                >
+                  Mahavir Nagar
+                </text>
+                <text
+                  x="258"
+                  y="150"
+                  fill="rgba(241,232,218,0.52)"
+                  font-family="Instrument Sans, sans-serif"
+                  font-size="10"
+                >
+                  Link Road
+                </text>
+              </svg>
+              <span class="contact-map-pin" aria-hidden="true">
+                <span class="contact-map-pin__pulse"></span>
+                <span class="contact-map-pin__dot"></span>
+              </span>
+              <span class="contact-map-coords">19.208° N, 72.842° E · Kandivali West</span>
+            </div>
 
-          <div>
-            <p class="site-footer__title">Profiles &amp; privacy</p>
-            <ul class="site-footer__list">
-              <li>
+            <div class="contact-map-body">
+              <div class="contact-studio-status" data-studio-status data-open="true">
+                <span class="contact-studio-status__dot" aria-hidden="true"></span>
+                <span data-studio-status-text>Mon to Sat, 10 am to 7 pm</span>
+              </div>
+
+              <p class="contact-map-address">
+                Unit 12, Demo Plaza, Mahavir Nagar, Kandivali West, Mumbai 400067
+              </p>
+
+              <div class="contact-map-links">
+                <a class="contact-map-phone" data-call-cta href="tel:+910000000000">
+                  +91 90000 00000
+                </a>
                 <a
-                  href="https://www.youtube.com/@MiracleDesignStudio"
+                  class="contact-map-open"
+                  href="https://www.google.com/maps/search/?api=1&query=Miracle+Design+Studio+Kandivali+West+Mumbai"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  YouTube @MiracleDesignStudio
+                  Open in Google Maps
                 </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.google.com/search?q=Miracle+Design+Studio+Mumbai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google Reviews (5.0 / 44)
-                </a>
-              </li>
-            </ul>
-            <p class="site-footer__text" style="margin-top: 0.75rem">
-              No personal data is stored on this site. Enquiry links open WhatsApp or your phone
-              dialler directly.
-            </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="site-footer__meta">
+          <div class="site-footer__brand">
+            <img
+              class="footer-logo"
+              src="/brand/miracle-logo-light.svg"
+              width="136"
+              height="48"
+              alt="Miracle Design Studio"
+            />
           </div>
+          <p class="site-footer__text">
+            Residential, commercial, and turnkey interiors in Mumbai, led by Bhavisha Kamdar and
+            Paresh Kamdar. Serving Mumbai since 2011 · 300+ projects. Philosophy: “Let the function
+            of a space regulate its form.”
+          </p>
+          <ul class="site-footer__links">
+            <li>
+              <a
+                href="https://www.youtube.com/@MiracleDesignStudio"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YouTube @MiracleDesignStudio
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.google.com/search?q=Miracle+Design+Studio+Mumbai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Reviews (5.0 / 44)
+              </a>
+            </li>
+          </ul>
+          <p class="site-footer__text">
+            No personal data is stored on this site. Enquiry links open WhatsApp or your phone
+            dialler directly.
+          </p>
         </div>
 
         <div class="site-footer__bottom">

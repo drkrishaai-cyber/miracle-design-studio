@@ -3,6 +3,7 @@ import './styles/base.css';
 import './styles/chrome.css';
 import './styles/hero.css';
 import { buildCallHref, buildWhatsAppUrl, content, HERO_CROP_SCALE } from './content';
+import { initContactSection } from './contact';
 import { initFinishSwitcher } from './finishes';
 import { initHeroSequence } from './hero';
 import { initMotionToggle, isReducedMotion } from './motion';
@@ -252,6 +253,7 @@ function init(): void {
   initPlanner();
   initFinishSwitcher();
   initProcessTimelapse();
+  initContactSection();
 }
 
 init();

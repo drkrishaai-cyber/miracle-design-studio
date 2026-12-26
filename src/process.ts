@@ -7,9 +7,15 @@ function stageSrc(stage: BuildStageItem): string {
 
 export function initProcessTimelapse(): void {
   const section = document.querySelector<HTMLElement>('[data-process-section]');
+  const stickyEl = section?.querySelector<HTMLElement>('.process-sticky') ?? null;
   const cardNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-process-card]'));
   const stepButtons = Array.from(
     document.querySelectorAll<HTMLButtonElement>('[data-process-step-btn]'),
+  );
+  const prevBtn = document.querySelector<HTMLButtonElement>('[data-process-prev]');
+  const nextBtn = document.querySelector<HTMLButtonElement>('[data-process-next]');
+  const tickButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-ruler-step]'),
   );
   const skipLink = document.querySelector<HTMLAnchorElement>('[data-process-skip]');
   const stackBlocks = Array.from(document.querySelectorAll<HTMLElement>('.process-stage-block'));
@@ -248,6 +254,20 @@ export function initProcessTimelapse(): void {
     setCaptionText(defaultCaptionForStage(stageIdx));
   }
 
+  function cancelLayerAnimations(): void {
+    stageImgs.forEach((img) => {
+      if (typeof img.getAnimations === 'function') {
+        img.getAnimations().forEach((anim) => anim.cancel());
+      }
+      img.removeAttribute('data-wiping');
+      img.style.clipPath = '';
+    });
+    if (beamEl && typeof beamEl.getAnimations === 'function') {
+      beamEl.getAnimations().forEach((anim) => anim.cancel());
+      beamEl.removeAttribute('data-sweeping');
+    }
+  }
+
   function activateStage(nextIdx: number): void {
     if (nextIdx === currentStageIdx) return;
     const prevIdx = currentStageIdx;
@@ -267,33 +287,31 @@ export function initProcessTimelapse(): void {
       const outgoing = stageImgs[prevIdx];
       if (!incoming) return;
 
+      cancelLayerAnimations();
       stageImgs.forEach((el, idx) => {
         if (idx !== nextIdx && idx !== prevIdx) {
           el.setAttribute('data-active', 'false');
-          el.removeAttribute('data-wiping');
-          el.style.clipPath = '';
         }
       });
 
       const reduced = isReducedMotion() || typeof incoming.animate !== 'function';
       if (reduced) {
-        if (outgoing) {
+        if (outgoing && outgoing !== incoming) {
           outgoing.setAttribute('data-active', 'false');
-          outgoing.removeAttribute('data-wiping');
-          outgoing.style.clipPath = '';
         }
         incoming.setAttribute('data-active', 'true');
-        incoming.removeAttribute('data-wiping');
-        incoming.style.clipPath = '';
         return;
       }
 
+      if (outgoing && outgoing !== incoming) {
+        outgoing.setAttribute('data-active', 'true');
+      }
       incoming.setAttribute('data-wiping', 'true');
       incoming.setAttribute('data-active', 'true');
 
       const wipeAnim = incoming.animate(
         [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }],
-        { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+        { duration: 580, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       );
 
       if (beamEl && typeof beamEl.animate === 'function') {
@@ -305,7 +323,7 @@ export function initProcessTimelapse(): void {
             { opacity: 0.95, transform: 'translate3d(0, 0px, 0)' },
             { opacity: 0, transform: 'translate3d(0, -4px, 0)' },
           ],
-          { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+          { duration: 580, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
         ).onfinish = () => {
           beamEl.removeAttribute('data-sweeping');
         };
@@ -315,8 +333,9 @@ export function initProcessTimelapse(): void {
         if (token !== wipeToken) return;
         incoming.removeAttribute('data-wiping');
         incoming.style.clipPath = '';
-        if (outgoing) outgoing.setAttribute('data-active', 'false');
-        wipeAnim.cancel();
+        if (outgoing && outgoing !== incoming) {
+          outgoing.setAttribute('data-active', 'false');
+        }
       };
     });
   }
@@ -350,6 +369,12 @@ export function initProcessTimelapse(): void {
       const isFocused = document.activeElement === btn;
       btn.setAttribute('aria-expanded', String(isActive || isFocused));
     });
+    if (prevBtn) prevBtn.setAttribute('aria-disabled', String(stepIdx <= 0));
+    if (nextBtn) nextBtn.setAttribute('aria-disabled', String(stepIdx >= steps.length - 1));
+    tickButtons.forEach((tickBtn) => {
+      const targetIdx = Number(tickBtn.getAttribute('data-ruler-step'));
+      tickBtn.setAttribute('data-active', String(targetIdx === stepIdx));
+    });
   }
 
   function isStackedLayout(): boolean {
@@ -359,13 +384,35 @@ export function initProcessTimelapse(): void {
     );
   }
 
+  function getScrollableDistance(): number {
+    const rect = section!.getBoundingClientRect();
+    const pinnedHeight =
+      stickyEl && stickyEl.offsetHeight > 0 ? stickyEl.offsetHeight : window.innerHeight;
+    return Math.max(1, rect.height - pinnedHeight);
+  }
+
   function scrollToFraction(frac: number): void {
     const rect = section!.getBoundingClientRect();
-    const scrollable = rect.height - window.innerHeight;
+    const scrollable = getScrollableDistance();
     if (scrollable <= 1) return;
     const rectTop = rect.top + window.scrollY;
     const targetY = Math.round(rectTop + scrollable * Math.max(0, Math.min(1, frac)));
     window.scrollTo({ top: targetY, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  function goToStep(stepIdx: number, focusStep = false): void {
+    const clamped = Math.max(0, Math.min(steps.length - 1, stepIdx));
+    if (isStackedLayout()) {
+      const stIdx = steps[clamped]?.stageIndex ?? 0;
+      const block = stackBlocks[stIdx];
+      block?.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    const frac = STEP_SCROLL_FRACTIONS[clamped] ?? 0;
+    scrollToFraction(frac);
+    if (focusStep) {
+      stepButtons[clamped]?.focus({ preventScroll: true });
+    }
   }
 
   stepButtons.forEach((btn, idx) => {
@@ -378,14 +425,40 @@ export function initProcessTimelapse(): void {
     });
 
     btn.addEventListener('click', () => {
-      if (isStackedLayout()) {
-        const stIdx = steps[idx]?.stageIndex ?? 0;
-        const block = stackBlocks[stIdx];
-        block?.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-        return;
+      goToStep(idx);
+    });
+
+    btn.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') {
+        ev.preventDefault();
+        goToStep(idx + 1, true);
+      } else if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        goToStep(idx - 1, true);
+      } else if (ev.key === 'Home') {
+        ev.preventDefault();
+        goToStep(0, true);
+      } else if (ev.key === 'End') {
+        ev.preventDefault();
+        goToStep(steps.length - 1, true);
       }
-      const frac = STEP_SCROLL_FRACTIONS[idx] ?? 0;
-      scrollToFraction(frac);
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    goToStep(currentStepIdx - 1);
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    goToStep(currentStepIdx + 1);
+  });
+
+  tickButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-ruler-step'));
+      if (Number.isFinite(idx)) {
+        goToStep(idx);
+      }
     });
   });
 
@@ -413,7 +486,7 @@ export function initProcessTimelapse(): void {
     }
 
     const rect = section!.getBoundingClientRect();
-    const scrollable = rect.height - window.innerHeight;
+    const scrollable = getScrollableDistance();
     if (scrollable <= 1) return;
 
     const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
@@ -430,8 +503,8 @@ export function initProcessTimelapse(): void {
     }
 
     if (rulerEl) {
-      const markerPct = ((week - 1) / 15) * 100;
-      rulerEl.style.setProperty('--ruler-pct', markerPct.toFixed(2));
+      // Glide smoothly across 0..100% with actual scroll progress
+      rulerEl.style.setProperty('--ruler-pct', (progress * 100).toFixed(2));
     }
 
     const nextStageIdx = steps[stepIdx]?.stageIndex ?? 0;
@@ -467,7 +540,13 @@ export function initProcessTimelapse(): void {
   preloadObserver.observe(section);
 
   window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-  window.addEventListener('resize', updateFromScroll, { passive: true });
+  let resizeTimer = 0;
+  const handleViewportChange = () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(updateFromScroll, 90);
+  };
+  window.addEventListener('resize', handleViewportChange, { passive: true });
+  window.addEventListener('orientationchange', handleViewportChange, { passive: true });
 
   // Desktop-only pointer tilt (<= 5deg) on step cards + <= 8px arch shift
   const supportsFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;

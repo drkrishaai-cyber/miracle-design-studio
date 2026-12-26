@@ -129,7 +129,13 @@ try {
           if (btn.classList.contains('timelapse-dot') && btn.getAttribute('data-stage-visible') === 'false') {
             return;
           }
-          if (btn.hasAttribute('data-process-step-btn')) {
+          if (
+            btn.hasAttribute('data-process-step-btn') ||
+            btn.hasAttribute('data-process-prev') ||
+            btn.hasAttribute('data-process-next') ||
+            btn.hasAttribute('data-ruler-step') ||
+            btn.hasAttribute('data-contact-copy')
+          ) {
             return;
           }
           if (btn.hasAttribute('data-planner-step-btn') || btn.hasAttribute('data-planner-back') || btn.hasAttribute('data-planner-next')) {
@@ -153,7 +159,8 @@ try {
             beforeExpanded !== afterExpanded ||
             beforeTitle !== afterTitle ||
             btn.hasAttribute('data-finish-id') ||
-            btn.hasAttribute('data-material-id');
+            btn.hasAttribute('data-material-id') ||
+            btn.hasAttribute('data-contact-scope');
           if (!changed) {
             failures.push('Button click had no observable effect: ' + (btn.getAttribute('aria-label') || btn.textContent?.trim()));
           }
@@ -516,6 +523,61 @@ try {
               procFailures.push('Skip to finished did not reach Week 16 + focus step 6 (wk=' + endWk + ', focus=' + focusedStep + ')');
             }
           }
+
+          // Test Process Prev/Next buttons and ruler milestone jump buttons
+          const prevProcBtn = procSec.querySelector('[data-process-prev]');
+          const nextProcBtn = procSec.querySelector('[data-process-next]');
+          const tickW4Btn = procSec.querySelector('[data-ruler-step="1"]');
+          if (!prevProcBtn || !nextProcBtn || !tickW4Btn) {
+            procFailures.push('Missing process prev/next or ruler milestone controls');
+          } else {
+            prevProcBtn.click();
+            await sleep(650);
+            const afterPrevStep = Number(
+              procSec.querySelector('[data-process-card][aria-current="step"]')?.getAttribute('data-step-index'),
+            );
+            if (afterPrevStep > 4) {
+              procFailures.push('Process prev button did not move backward from step 5 (got ' + afterPrevStep + ')');
+            }
+            nextProcBtn.click();
+            await sleep(650);
+            tickW4Btn.click();
+            await sleep(650);
+            const afterTickStep = procSec.querySelector('[data-process-card][aria-current="step"]')?.getAttribute('data-step-index');
+            if (afterTickStep !== '1') {
+              procFailures.push('Ruler W4 jump did not land on step 1 (got ' + afterTickStep + ')');
+            }
+          }
+        }
+
+        // Test interactive Contact showcase (scope buttons, name input, preview & WhatsApp href sync, copy button)
+        const residentialBtn = document.querySelector('[data-contact-scope="Residential"]');
+        const commercialBtn = document.querySelector('[data-contact-scope="Commercial"]');
+        const nameInput = document.querySelector('[data-contact-name]');
+        const contactWa = document.querySelector('[data-contact-whatsapp]');
+        const copyBtn = document.querySelector('[data-contact-copy]');
+        if (residentialBtn && commercialBtn && nameInput && contactWa && copyBtn) {
+          commercialBtn.click();
+          if (commercialBtn.getAttribute('aria-pressed') !== 'true') {
+            procFailures.push('Commercial scope button did not activate');
+          }
+          nameInput.value = 'Meera';
+          nameInput.dispatchEvent(new Event('input', { bubbles: true }));
+          const href = contactWa.getAttribute('href') || '';
+          if (!href.includes('Meera') || !href.includes('Commercial')) {
+            procFailures.push('Contact WhatsApp href did not update with scope & name: ' + href);
+          }
+          residentialBtn.click();
+          if (residentialBtn.getAttribute('aria-pressed') !== 'true') {
+            procFailures.push('Residential scope button did not reactivate');
+          }
+          copyBtn.click();
+          await sleep(100);
+          if (copyBtn.getAttribute('data-copied') !== 'true') {
+            procFailures.push('Copy number button did not update copied state');
+          }
+        } else {
+          procFailures.push('Missing interactive contact controls');
         }
 
         return {

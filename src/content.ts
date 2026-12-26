@@ -118,10 +118,14 @@ export interface StudioContent {
     conceptRenderLabel: string;
   };
   contact: {
+    heading: string;
+    lead: string;
     phoneDisplay: string;
     linkNumber: string;
     address: string;
     hours: string;
+    coordinatesLabel: string;
+    projectScopes: readonly string[];
     googleMapsUrl: string;
     googleListingUrl: string;
     defaultWhatsAppGreeting: string;
@@ -254,10 +258,14 @@ export const content: StudioContent = {
     conceptRenderLabel: 'Concept render',
   },
   contact: {
+    heading: 'Let’s plan your space.',
+    lead: 'Write directly to Bhavisha and Paresh Kamdar on WhatsApp, or visit the Kandivali West studio.',
     phoneDisplay: '+91 90000 00000',
     linkNumber: DEMO_LINK_NUMBER,
     address: 'Unit 12, Demo Plaza, Mahavir Nagar, Kandivali West, Mumbai 400067',
     hours: 'Mon to Sat, 10 am to 7 pm',
+    coordinatesLabel: '19.208° N, 72.842° E · Kandivali West',
+    projectScopes: ['Residential', 'Commercial', 'Turnkey'],
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Miracle+Design+Studio+Kandivali+West+Mumbai',
     googleListingUrl: 'https://www.google.com/search?q=Miracle+Design+Studio+Mumbai',

@@ -1674,14 +1674,12 @@
   opacity: 0;
   z-index: 3;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--color-accent) 28%,
-    #f5e6cb 50%,
-    var(--color-accent) 72%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--color-accent) 28%,
+      #f5e6cb 50%,
+      var(--color-accent) 72%,
+      transparent 100%);
   box-shadow: 0 0 18px 4px rgba(211, 174, 120, 0.75);
 }
 
@@ -1848,10 +1846,52 @@
   user-select: none;
 }
 
-.timelapse-ruler {
-  width: min(100%, 24rem);
+.timelapse-ruler-row {
   display: grid;
-  gap: 0.35rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+  width: min(100%, 27rem);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.process-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-control);
+  border: var(--hairline);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text);
+  transition:
+    opacity var(--duration-fast) var(--ease-calm),
+    border-color 200ms var(--ease-calm);
+}
+
+.process-nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.process-nav-btn[aria-disabled='true'] {
+  opacity: 0.42;
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  .process-nav-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.timelapse-ruler {
+  width: 100%;
+  display: grid;
+  gap: 0.25rem;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -1897,6 +1937,22 @@
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.timelapse-tick-btn {
+  padding: 0.15rem 0.2rem;
+  min-height: 24px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.1;
+  transition: color 180ms var(--ease-calm);
+}
+
+.timelapse-tick-btn[data-active='true'] {
+  color: var(--color-accent-text);
+  font-weight: 600;
 }
 
 .process-cards {
@@ -1945,11 +2001,9 @@
   pointer-events: none;
   opacity: var(--spot-active, 0);
   transition: opacity 220ms var(--ease-calm);
-  background: radial-gradient(
-    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in srgb, var(--color-accent) 16%, transparent),
-    transparent 65%
-  );
+  background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in srgb, var(--color-accent) 16%, transparent),
+      transparent 65%);
 }
 
 .process-card__btn {
@@ -2075,7 +2129,11 @@
   }
 
   .timelapse-arch {
-    height: min(70svh, calc(100svh - var(--header-height) - env(safe-area-inset-top, 0px) - 5.25rem));
+    height: min(
+      70svh,
+      calc(100svh - var(--header-height) - env(safe-area-inset-top, 0px) - 5.25rem),
+      calc(46vw * 1.776)
+    );
   }
 }
 
@@ -2165,7 +2223,11 @@
   }
 
   .timelapse-arch {
-    height: min(70svh, calc(100svh - var(--header-height) - env(safe-area-inset-top, 0px) - 5.25rem));
+    height: min(
+      70svh,
+      calc(100svh - var(--header-height) - env(safe-area-inset-top, 0px) - 5.25rem),
+      calc(38vw * 1.776)
+    );
   }
 }
 
@@ -2541,7 +2603,7 @@ html[data-motion='reduced'] .timelapse-arch {
   .timelapse-arch {
     height: clamp(
       12.25rem,
-      calc(100svh - 22.25rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)),
+      calc(100svh - 23.15rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)),
       36rem
     );
     max-width: 86vw;
